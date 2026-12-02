@@ -1,0 +1,28 @@
+model_key,model,config,hardware,metric,depth_tokens,tok_s_low,tok_s_high,engine,quant,speculation,context,source,note
+lfm2.5-24b-a2b,LFM2.5-24B-A2B,,rtx-3090,decode,,191,191,llama.cpp (mainline),Q4_K_M,none,131072,models/lfm2.5-24b-a2b.md,Flat across every battery leg (187.8-192.9)
+spark-x2.5-4b,Spark-X2.5-4B,,rtx-3090,decode,,185,185,llama.cpp b10828+,Q4_K_M,not stated,65536,models/spark-x2.5-4b.md,
+inkling-2-mini-maya,Inkling 2 Mini,,rtx-3090,decode,,173,173,Project Maya ik2,UD-Q4_K_XL,drafter on,131072,models/inkling-2-mini-maya.md,Battery legs ran at 131072; the server was launched at 240K. Per-leg 157.7-175.7 on the six knowledge and code legs
+nemotron-cascade-2-30b,Nemotron Cascade 2 30B A3B,,rtx-3090,decode,,140,186,llama.cpp,Q3_K_M,not stated,32768,models/nemotron-cascade-2-30b.md,Page gives a range
+nemotron-3.5-bolt-74b-a9b,Nemotron 3.5 Bolt 74B-A9B,,rtx-3090,decode,,77,82,llama.cpp b11670,IQ2_XXS,not stated,65536,models/nemotron-3.5-bolt-74b-a9b.md,Battery ran at 64K; 262K also fits
+mirai-s-qwen3-8-27b,Mirai S Qwen3.8-27B,,rtx-3090,decode,,54,54,Mirai S-ada (llama.cpp fork),2.4 bpw trellis,MTP,262144,models/mirai-s-qwen3-8-27b.md,Page says 54 flat across context sizes; later legs logged 69-71 tok/s
+muse-glimmer-30b,Muse Glimmer 30B,,rtx-3090,decode,,41,43,llama.cpp (build-muse-glimmer),Q4_K_M,not stated,32768,models/muse-glimmer-30b.md,Flash attention must be off; on it drops to 5 tok/s
+nanbeige4.3-33b,Nanbeige4.3-33B,,rtx-3090,decode,,34.6,34.6,llama.cpp (build-muse),Q4_K_S,not stated,32768,models/nanbeige4.3-33b.md,From the reasoning bench JSON; the battery server had no --metrics
+arete-27b,Arete-27B,,rtx-3090,decode,,32,39,llama.cpp,Q4_K_M,not stated,131072,models/arete-27b.md,Page gives a range
+qwen3.8-27b-turbofcfusion,Qwen3.8-27B-TurboFCFusion,,rtx-3090,decode,,31,31,llama.cpp,Q4_K_M,not stated,8192,models/qwen3.8-27b-turbofcfusion.md,Tested at 8K context
+coder390-efficientthink,Coder390-EfficientThink,,rtx-3090,decode,,31,31,llama.cpp,Q3LynnStyle-Q8MTP,not stated,131072,models/coder390-efficientthink.md,Quoted as Q3 decode speed in the GPQA section
+holo4-27b,Holo4-27B,,rtx-3090,decode,,23.1,23.1,llama.cpp (prismML build),Q4_K_M,not stated,131072,models/holo4-27b.md,Q8 KV cache. The first 262K FP16 KV run was 3.2 tok/s and is not used
+orcasaq2-27b,OrcaSAQ-2-27B,,rtx-3090,decode,,11.6,11.6,vLLM OrcaSAQ2-kernel,not stated,not stated,262144,models/orcasaq2-27b.md,fp8 KV. The page says llama.cpp GGUFs of similar models run 20-25 tok/s
+glm-5.3-flash-maya-s24,GLM-5.3-Flash-Maya-S24,,rtx-3090,decode,,4.5,4.5,llama.cpp (--n-cpu-moe 38),IQ2_XXS_S experts / Q4_K attention,not stated,8192,models/glm-5.3-flash-maya-s24.md,Speed probe only. Experts spill to CPU and the 94.7 GB file does not fit the card
+qwen3.8-flash-next-gsq-rco,Qwen3.8-Flash-Next,,rtx-3080-20gb-dual-mod,decode,,100,165,Strata 0.1.57,IQ3_XXS,DFlash2,65536,models/qwen3.8-flash-next-gsq-rco.md,Full battery range; IFEval leg 105.4 tok/s
+gsq-rco-iq3_s-mtp,GSQ-RCO IQ3_S,baseline,rtx-3090,decode,32768,34.6,34.6,llama.cpp b10909,IQ3_S,none,not stated,rtx-3090/test/test_spec-decode-mtp-vs-dflash.md,200-token generation; 2 reps; q4_0 KV
+gsq-rco-iq3_s-mtp,GSQ-RCO IQ3_S,MTP,rtx-3090,decode,32768,80.1,80.1,llama.cpp b10909,IQ3_S,MTP,not stated,rtx-3090/test/test_spec-decode-mtp-vs-dflash.md,200-token generation; 2 reps; q4_0 KV
+gsq-rco-iq3_s-mtp,GSQ-RCO IQ3_S,DFlash2,rtx-3090,decode,32768,83.4,83.4,llama.cpp b10909,IQ3_S,DFlash2,not stated,rtx-3090/test/test_spec-decode-mtp-vs-dflash.md,200-token generation; 2 reps; q4_0 KV
+gsq-rco-iq3_s-mtp,GSQ-RCO IQ3_S,baseline,rtx-3090,prefill,32768,1128,1128,llama.cpp b10909,IQ3_S,none,not stated,rtx-3090/test/test_spec-decode-mtp-vs-dflash.md,rep 0
+gsq-rco-iq3_s-mtp,GSQ-RCO IQ3_S,MTP,rtx-3090,prefill,32768,1064,1064,llama.cpp b10909,IQ3_S,MTP,not stated,rtx-3090/test/test_spec-decode-mtp-vs-dflash.md,rep 0
+gsq-rco-iq3_s-mtp,GSQ-RCO IQ3_S,DFlash2,rtx-3090,prefill,32768,1010,1010,llama.cpp b10909,IQ3_S,DFlash2,not stated,rtx-3090/test/test_spec-decode-mtp-vs-dflash.md,rep 0
+inkling-2-mini-maya,Inkling 2 Mini,240K window,rtx-3090,decode,32768,110.3,110.3,Project Maya ik2,UD-Q4_K_XL,drafter on,245760,rtx-3090/test/test_context-depth-speed.md,Prose task; 1024-token decode; median of valid trials
+inkling-2-mini-maya,Inkling 2 Mini,240K window,rtx-3090,prefill,32768,2026,2026,Project Maya ik2,UD-Q4_K_XL,drafter on,245760,rtx-3090/test/test_context-depth-speed.md,Prose task; median of valid trials
+inkling-2-mini-maya,Inkling 2 Mini,1M window,rtx-3090,decode,32768,83.2,83.2,Project Maya ik2,UD-Q4_K_XL,drafter on,1048576,rtx-3090/test/test_context-depth-speed.md,Prose task; 1024-token decode; median of valid trials
+inkling-2-mini-maya,Inkling 2 Mini,1M window,rtx-3090,prefill,32768,743,743,Project Maya ik2,UD-Q4_K_XL,drafter on,1048576,rtx-3090/test/test_context-depth-speed.md,Prose task; median of valid trials
+glm-5.3-flash-maya-s24,GLM-5.3-Flash-Maya-S24,294-token prompt,rtx-3090,prefill,294,8.7,8.7,llama.cpp (--n-cpu-moe 38),IQ2_XXS_S experts / Q4_K attention,not stated,8192,models/glm-5.3-flash-maya-s24.md,Probe on a short prompt; not comparable with the 32K rows
+exl3-qwen3.8-27b,Qwen3.8-27B EXL3,,rtx-3090,decode,,105,105,exllamav3,EXL3 3.5bpw,not stated,not stated,models/exl3-qwen3.8-27b.md,Page says about 4x the GGUF build (105 vs 27 tok/s). Always reasons. Context and speculation not stated
