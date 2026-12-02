@@ -2,6 +2,8 @@
 
 **Last updated:** 2026-11-09
 
+Speed rankings (decode and prefill tok/s) are on the [speed page](../speed/README.md#2x-rtx-3080-20-gb-modded).
+
 ## TL;DR
 
 **Qwen3.8-Flash-Next (GSQ-RCO IQ3_XXS) is the first full battery on this box** — a 125B-parameter MoE with 6B active, served by Strata with DFlash2 speculative decode at 64K context. It runs the whole battery in under five hours of wall time at **~100–165 tok/s**, and its strong legs are the ones that matter for agentic use: **GPQA-D 78.3%**, **MATH-500 91.0%**, **MMLU 91.0%** — all on [thinking-on reruns](#fn-thinkon), since this model's reasoning legs were depressed with thinking off — plus **LiveCodeBench 62.0% on a full 100-problem run**, **tool-eval 90/100 ★★★★★ with the safety gate passed**, Instruction v2 20/20, reasoning bench 8/8, and a **perfect harmful-refusal profile (20/20)** with low over-refusal (4/30 benign). HermesAgent-20 lands at 13/20 pass@1 (**14/20 or 70% best-of-3**), zero runaway loops, 469,498 tokens — a lean agentic profile.

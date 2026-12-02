@@ -1,6 +1,6 @@
 # Models
 
-Every model tested, one row each, with the hardware it was tested on. Hardware-first views live in [rtx-3090](../rtx-3090/README.md) and [rtx-3080-20gb-dual-mod](../rtx-3080-20gb-dual-mod/README.md). Per-model pages carry the full results, timing, and caveats.
+Every model tested, one row each, with the hardware it was tested on. Hardware-first views live in [rtx-3090](../rtx-3090/README.md) and [rtx-3080-20gb-dual-mod](../rtx-3080-20gb-dual-mod/README.md). Per-model pages carry the full results, timing, and caveats. Speed rankings live on the [speed page](../speed/README.md).
 
 Scores are not always comparable across rows. Different hardware, engines, context sizes and thinking settings are involved, and some rows carry footnotes that say so. Read the footnote links before ranking.
 

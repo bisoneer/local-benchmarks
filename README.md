@@ -11,6 +11,8 @@ Devices are added as they're tested.
 
 Or start from the models: [models/](./models/README.md) lists every model tested with the hardware it ran on.
 
+Or start from speed: [speed/](./speed/README.md) rank-orders models by decode and prefill tok/s for each hardware.
+
 ## License
 
 Prose and benchmark data are licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) — share and adapt, including commercially, with attribution. © 2026 Justin Brock.

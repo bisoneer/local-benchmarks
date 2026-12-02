@@ -2,6 +2,8 @@
 
 **Last updated:** 2026-11-24
 
+Speed rankings (decode and prefill tok/s) are on the [speed page](../speed/README.md#rtx-3090-24-gb).
+
 ## TL;DR
 
 **NVIDIA Nemotron 3.5 Bolt 74B-A9B now takes three of the eight legs** — MATH-500 96.4%, HumanEval+ 96.3%, GPQA-D 77.8% — from a 22 GB IQ2_XXS file that fits the full 262K context on this card at 77-82 tok/s. It gave up MMLU 88.2% to Arete-27B's 88.4% this round, and it gives back instruction following (IFEval 76.2 / 83.3%, Instr v2 19/20), its tool-eval safety gate failed, and LiveCodeBench was killed at 54/100 generated and never scored. That last point is the argument: LCB is Mirai S's headline win, and it is the one leg Bolt has no number for. Details in [its model page](../models/nemotron-3.5-bolt-74b-a9b.md).
