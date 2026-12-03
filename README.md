@@ -2,6 +2,8 @@
 
 Results from running standardized LLM benchmarks on local hardware — MATH-500, HumanEval+, MMLU, LiveCodeBench, GPQA-Diamond, IFEval, tool-eval-bench, HermesAgent-20, refusal, instruction following, and speculative decode comparisons.
 
+Methodology: [jbrck/local-model-battery](https://github.com/jbrck/local-model-battery). See [Methodology](#methodology) below for the runner and the caveats.
+
 Each system tested gets its own directory under [hardware/](hardware/):
 
 - [rtx-3090](hardware/rtx-3090/README.md) — RTX 3090, i7-8700K, 64 GB, Ubuntu 24.04
