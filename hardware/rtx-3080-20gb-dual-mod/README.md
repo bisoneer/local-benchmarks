@@ -31,7 +31,7 @@ The model spans both cards (~19.4 GB VRAM each). No ComfyUI-style shared-VRAM bu
 
 ## What's tested
 
-Each benchmark evaluates a specific capability. The harness and conventions match the [rtx-3090 section](../rtx-3090/README.md); scoring code lives in the same repo.
+Each benchmark evaluates a specific capability. The harness and conventions match the [rtx-3090 section](../rtx-3090/README.md); scoring code lives in the same repo. Serving layouts, run settings and known gaps are on the [methodology page](methodology.md).
 
 | Test | What it measures | Items |
 |---|---|---|

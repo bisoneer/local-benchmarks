@@ -19,7 +19,7 @@ Or start from a question:
 
 ## Methodology
 
-The battery itself lives in [jbrck/local-model-battery](https://github.com/jbrck/local-model-battery). Its runner is `scripts/run_battery.py`. The automation layer, the caveats, and the outside harnesses used alongside the battery are covered in [hardware/rtx-3090/methodology.md](hardware/rtx-3090/methodology.md).
+The battery itself lives in [jbrck/local-model-battery](https://github.com/jbrck/local-model-battery). Its runner is `scripts/run_battery.py`. The automation layer, the caveats, and the outside harnesses used alongside the battery are covered in [hardware/rtx-3090/methodology.md](hardware/rtx-3090/methodology.md). The dual RTX 3080 box has its own page: [hardware/rtx-3080-20gb-dual-mod/methodology.md](hardware/rtx-3080-20gb-dual-mod/methodology.md).
 
 ## License
 
