@@ -18,6 +18,7 @@
 | Nanbeige4.3-33B (Q4_K_S) | China | 15/20 (75%) pass@k | 20 | 0 | 554,338 | 56.8 min | strict-totals grading 12/20; thinking disabled |
 | **Arete-27B** (Q4_K_M) | China (US pub.) | **17/20 (85%) pass@k** | 20 | 0 | 441,682 | 28.2 min | **best recorded** — beats Nanbeige; 47.5% fewer tokens |
 | **Inkling 2 Mini** (UD-Q4_K_XL, Project Maya) | USA | 14/20 (70%) | 20 | 0 | 26,735 | 7.4 min | |
+| **Inkling 2 Mini** (FITQ 2.89 bpw, TensorFold) | USA | 15/20 (75%) pass@k | 20 | 0 | 25,258 | 8.4 min | thinking on, 80.5 tok/s; misses HA-05, HA-13, HA-16, HA-19, HA-20 failed all 3 attempts; first attempt never ran (HTTP 403 from the Docker bridge), rerun after `--allowed-host 172.17.0.1` |
 
 Blank means not run. The backfill plan lives in `hermes/docs/benchmarks/hermesagent-20-backfill-plan.md`.
 

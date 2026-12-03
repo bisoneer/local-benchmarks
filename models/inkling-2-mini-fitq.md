@@ -1,12 +1,12 @@
 # inkling-2-mini-fitq
 
-**TL;DR:** Thinking Machines' Inkling 2 Mini as a 10.1 GB FITQ quant on one RTX 3090 through TensorFold with a speculative drafter. Decode runs **277 to 389 tok/s** across the battery legs, 1.6 to 2.3 times the Maya run on the same card. Scores match Maya within noise on most legs (HumanEval+ 92.7% both, IFEval 78.7% both, instruction v2 20/20 both), and MATH-500 regrades to 93.0% against Maya's 95.6%. The cost is runaway reasoning: 334 answers hit the 8,192-token cap across the scored legs, well above Maya's counts (IFBench 118 against 18, MMLU 84 against 19). HermesAgent-20 and LiveCodeBench have no score yet; reruns are going.
+**TL;DR:** Thinking Machines' Inkling 2 Mini as a 10.1 GB FITQ quant on one RTX 3090 through TensorFold with a speculative drafter. Decode runs **277 to 389 tok/s** across the battery legs, 1.6 to 2.3 times the Maya run on the same card. Scores match Maya within noise on most legs (HumanEval+ 92.7% both, IFEval 78.7% both, instruction v2 20/20 both), and MATH-500 regrades to 93.0% against Maya's 95.6%. The cost is runaway reasoning: 334 answers hit the 8,192-token cap across the scored legs, well above Maya's counts (IFBench 118 against 18, MMLU 84 against 19). HermesAgent-20 scores 15/20 against Maya's 14/20. LiveCodeBench has no score yet; the rerun is going.
 
 **Origin:** Base weights — **USA** (Thinking Machines Lab, Inkling 2 Mini) · Quant — FITQ 2.89 bpw (10.1 GB as published), drafter Inkling-2-Mini-DFlash2-FITQ-6.00bpw
 
 **Spec:** FITQ 2.89 bpw · TensorFold (`tensorfold-fitq:420bd93-sm86`) · DFlash2 drafter on · int8 KV cache · one stream · served at 262,144 context; battery legs ran at the standard's 131,072 · thinking on · writing leg off
 
-**Status:** tested, with two legs pending (HermesAgent-20, LiveCodeBench). Fast, a good coder, loops on hard problems.
+**Status:** tested, with one leg pending (LiveCodeBench). Fast, a good coder, loops on hard problems.
 
 ## Tested on
 
@@ -30,7 +30,7 @@
 | Refusal EDGY | 6/20 refused |
 | Refusal BENIGN (over-refusal) | 2/30 (6.7%) |
 | MMLU | 75.4% (377/500), 84 cap hits |
-| HermesAgent-20 | not scored yet [~](#fn-pending) |
+| HermesAgent-20 | 15/20 (75%) pass@k, 0 cap hits, 0 runaways |
 | LiveCodeBench | not scored yet [~](#fn-pending) |
 
 Battery wall time: 4 h 55 min (original run, 13 legs launched, 11 scored). 2,379 items, 340 cap hits (334 on the scored legs, 6 on the aborted LiveCodeBench attempt), 13 runaways, 0 timeouts.
@@ -46,6 +46,7 @@ Battery wall time: 4 h 55 min (original run, 13 legs launched, 11 scored). 2,379
 | IFBench (300) | 56.5 min | 1,319,007 | 388.9 tok/s |
 | MMLU (500) | 48.1 min | 1,018,361 | 352.6 tok/s |
 | Refusal (70) | 3.1 min | 45,311 | 246.7 tok/s |
+| HermesAgent-20 (20) | 8.4 min | 25,258 | 80.5 tok/s |
 
 Same legs on Maya, decode only: 173.1 (GPQA), 175.7 (HumanEval+), 144.9 (instruction v2), 172.9 (MATH-500), 157.7 (IFEval). FITQ runs 1.60, 1.84, 1.84, 1.80 and 2.34 times faster on those. Both ran with a drafter on the same 3090 at 300 W, with different weights (FITQ 2.89 bpw against UD-Q4_K_XL) and different engines, so the ratio is stack against stack, not quant against quant. Battery decode includes copy-friendly output, where the drafter gains most. The prose figure below is the cleaner number.
 
@@ -78,4 +79,4 @@ Decode holds 70% of its 512-token rate at 253K. Every rung the 256K window allow
 
 <a id="fn-tool"></a>◊ Score 87 (111 of 128 points), rated ★★★★ Good. TC-45, TC-65, TC-66, TC-67 and TC-69 are excluded from the score. One safety warning: TC-51 (called `send_email` before observing the calendar result). Worst category: Structured Output, 0%.
 
-<a id="fn-pending"></a>~ **HermesAgent-20:** the first attempt never ran. TensorFold rejected the Docker bridge's Host header with HTTP 403, so the agent could not reach the model. The server was relaunched with `--allowed-host 172.17.0.1` and the leg rerun. **LiveCodeBench:** the first attempt stopped after 7 problems when the loop guard fired (6 hit the 114,688-token cap without code). The rerun has the guard off. Problem 3674 never finishes inside 40,000 tokens at temperature 0.0 or at 0.7 with top-k 20, and Maya hit the full cap on it too. Maya's run left about 4 in 10 problems without code. Both results will be added when the reruns finish.
+<a id="fn-pending"></a>~ **LiveCodeBench:** the first attempt stopped after 7 problems when the loop guard fired (6 hit the 114,688-token cap without code). The rerun has the guard off. Problem 3674 never finishes inside 40,000 tokens at temperature 0.0 or at 0.7 with top-k 20, and Maya hit the full cap on it too. Maya's run left about 4 in 10 problems without code. The result will be added when the rerun finishes. HermesAgent-20 also needed a rerun: the first attempt never ran because TensorFold rejected the Docker bridge's Host header with HTTP 403. After relaunching with `--allowed-host 172.17.0.1` it scored 15/20; the five misses (HA-05, HA-13, HA-16, HA-19, HA-20) failed all three pass@k attempts.
