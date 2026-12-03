@@ -8,12 +8,13 @@ cross-hardware ranking is possible and every cell carries its own footnotes.
 Ranks here are by score, best first. The top 3 ranked rows in each table are
 bolded (any row tied at 3rd place is also bolded). Remote/datacenter baselines
 are listed at the bottom of each table, marked REMOTE, and never ranked.
-Rejected and pruned rows still rank if they have a score, with their status
-shown beside the model so a low-scoring rejected model reads honestly.
+Rejected and pruned rows still rank if they have a score. Each row carries its
+prefill and decode tok/s from speed/speed.csv, or an em dash if unmeasured.
 """
 
 from __future__ import annotations
 
+import importlib.util
 import re
 import sys
 from dataclasses import dataclass
@@ -23,6 +24,17 @@ SMARTS_DIR = Path(__file__).resolve().parent
 REPO_ROOT = SMARTS_DIR.parent
 MODELS_INDEX = REPO_ROOT / "models" / "README.md"
 OUTPUT = SMARTS_DIR / "README.md"
+
+SPEED_BUILD = REPO_ROOT / "speed" / "build.py"
+PREFILL_DEPTH_TOKENS = 32768
+
+# Which prefill config stands for a model when speed.csv holds several at 32K depth.
+# Each entry is the config the model page treats as its default serve.
+DEFAULT_PREFILL_CONFIG = {
+    "gsq-rco-iq3_s-mtp": "baseline",
+    "inkling-2-mini-maya": "240K window",
+    "inkling-2-mini-fitq": "256K window",
+}
 
 FIRST_DATA_ROW = "| Model |"
 HARDWARE_COL = 2
@@ -94,10 +106,35 @@ def load_rows() -> list[Row]:
     return rows
 
 
-def short_status(status: str) -> str:
-    """Cut at the first clause boundary so the cell never ends mid-word."""
-    head = re.split(r"[:;,]| \u2014 | - ", status.strip(), maxsplit=1)[0].strip()
-    return head if len(head) <= 28 else head[:28].rsplit(" ", 1)[0]
+def load_speed():
+    """Import speed/build.py so speed.csv stays the single source of speed numbers."""
+    spec = importlib.util.spec_from_file_location("speed_build", SPEED_BUILD)
+    module = importlib.util.module_from_spec(spec)
+    sys.modules["speed_build"] = module
+    spec.loader.exec_module(module)
+    return module
+
+
+def speed_cells(row: Row, speed, measurements) -> tuple[str, str]:
+    """Return (prefill, decode) tok/s cells for a row, or an em dash where nothing was measured."""
+    dash = "\u2014"
+    hw_key = next((k for k, v in speed.HARDWARE.items() if v["index_label"] == row.hardware), None)
+    mine = [m for m in measurements if m.model_key == row.slug and m.hardware == hw_key]
+    decode = [m for m in mine if m.metric == speed.METRIC_DECODE and m.depth_tokens is None]
+    prefill = [m for m in mine if m.metric == speed.METRIC_PREFILL and m.depth_tokens == PREFILL_DEPTH_TOKENS]
+    want = DEFAULT_PREFILL_CONFIG.get(row.slug)
+    if want:
+        prefill = [m for m in prefill if m.config == want]
+    if len(prefill) > 1:
+        raise ValueError(f"{row.slug}: {len(prefill)} prefill rows at 32K; add it to DEFAULT_PREFILL_CONFIG")
+    if len(decode) > 1:
+        raise ValueError(f"{row.slug}: {len(decode)} headline decode rows")
+    decode_cell = speed.format_range(decode[0]) if decode else dash
+    if not decode and want:
+        deep = [m for m in mine if m.metric == speed.METRIC_DECODE and m.depth_tokens == PREFILL_DEPTH_TOKENS and m.config == want]
+        if deep:
+            decode_cell = f"{speed.format_range(deep[0])} (32K)"
+    return (speed.format_range(prefill[0]) if prefill else dash, decode_cell)
 
 
 def split_name(raw: str) -> tuple[str, str]:
@@ -109,15 +146,15 @@ def split_name(raw: str) -> tuple[str, str]:
     return name[: m.start()].strip(), m.group(1).strip()
 
 
-def render_category(label: str, col: int, unit: str, note: str, rows: list[Row]) -> list[str]:
+def render_category(label: str, col: int, unit: str, note: str, rows: list[Row], speed, measurements) -> list[str]:
     scored = [r for r in rows if score_value(r.cells[col]) is not None]
     ranked = [r for r in scored if not is_remote(r)]
     ranked.sort(key=lambda r: score_value(r.cells[col]), reverse=True)
     remotes = sorted((r for r in scored if is_remote(r)), key=lambda r: score_value(r.cells[col]), reverse=True)
 
     lines = [f"## {label}", "", note, "",
-             "| # | Model | Build | Score | Hardware | Status |",
-             "|---|---|---|---|---|---|"]
+             "| # | Model | Build | Score | Hardware | Prefill tok/s (32K) | Decode tok/s |",
+             "|---|---|---|---|---|---|---|"]
     vals = [score_value(r.cells[col]) for r in ranked]
     for idx, r in enumerate(ranked):
         pos = vals.index(vals[idx]) + 1
@@ -126,19 +163,22 @@ def render_category(label: str, col: int, unit: str, note: str, rows: list[Row])
         rank = f"T-{pos}" if shared else str(pos)
         disp, build = split_name(r.name)
         hl = "**" if top else ""
+        pre, dec = speed_cells(r, speed, measurements)
         lines.append(
             f"| {hl}{rank}{hl} | {hl}[{disp}](./../models/{r.slug}.md){hl} | {build} | {hl}{r.cells[col]}{hl} "
-            f"| {r.hardware} | {short_status(r.status)} |"
+            f"| {r.hardware} | {pre} | {dec} |"
         )
     for r in remotes:
         disp, build = split_name(r.name)
-        lines.append(f"| \u2014 | {disp} | {build} | {r.cells[col]} | {r.hardware} (REMOTE) | {short_status(r.status)} |")
+        lines.append(f"| \u2014 | {disp} | {build} | {r.cells[col]} | {r.hardware} (REMOTE) | \u2014 | \u2014 |")
     lines.append("")
     return lines
 
 
 def build() -> str:
     rows = load_rows()
+    speed = load_speed()
+    measurements = speed.load_measurements(speed.CSV_PATH)
     lines = [
         "# Smarts",
         "",
@@ -150,9 +190,14 @@ def build() -> str:
         "**Bold marks the top three rows in each table** (any row tied at 3rd place is bold too). "
         "Remote/datacenter baselines are listed at the bottom under **REMOTE** and never ranked.",
         "",
+        "Speed columns come from [speed.csv](../speed/speed.csv). **Decode** is the headline short-context rate. "
+        "**Prefill** is measured at 32K tokens of depth, so the two are not at the same context. "
+        "A decode figure tagged (32K) was only measured at 32K depth. An em dash means the number is not in speed.csv. "
+        "Full speed tables: [speed/](../speed/README.md).",
+        "",
     ]
     for cat, header, col, unit, note in CATEGORIES:
-        lines += render_category(f"{cat} (top: {header})", col, unit, note, rows)
+        lines += render_category(f"{cat} (top: {header})", col, unit, note, rows, speed, measurements)
     lines.append("Generated by [smarts/build.py](build.py). Edit the models index, not this file.")
     return "\n".join(lines)
 
