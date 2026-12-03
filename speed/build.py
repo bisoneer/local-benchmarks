@@ -373,7 +373,9 @@ def render_bench_tables(readings: list[BenchReading], hardware: str) -> list[str
         return []
     lines = [f"### {info['title']} throughput by benchmark", "",
              "Whole-run throughput: completion tokens over wall clock. It runs a little under raw decode "
-             "because it includes prompt time, tool calls and grading waits.", ""]
+             "because it includes prompt time, tool calls and grading waits.", "",
+             "**The data is thin.** Most tables have two or three rows because only a few models logged a "
+             "throughput per leg. A model missing here was not timed, it is not slow. Backfill is pending.", ""]
     singles: list[str] = []
     for test in BENCH_ORDER:
         rows = sorted((r for r in mine if r.test == test), key=lambda r: r.tok_s, reverse=True)

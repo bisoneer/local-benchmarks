@@ -117,6 +117,8 @@ Prompt processing speed on a 32K-token prompt.
 
 Whole-run throughput: completion tokens over wall clock. It runs a little under raw decode because it includes prompt time, tool calls and grading waits.
 
+**The data is thin.** Most tables have two or three rows because only a few models logged a throughput per leg. A model missing here was not timed, it is not slow. Backfill is pending.
+
 #### MATH-500
 
 | Rank | Model | Throughput tok/s | Run |
@@ -230,6 +232,8 @@ No figures for this test on this hardware yet.
 ### 2x RTX 3080 20 GB (modded) throughput by benchmark
 
 Whole-run throughput: completion tokens over wall clock. It runs a little under raw decode because it includes prompt time, tool calls and grading waits.
+
+**The data is thin.** Most tables have two or three rows because only a few models logged a throughput per leg. A model missing here was not timed, it is not slow. Backfill is pending.
 
 Only one reading each, so not ranked: IFEval (Qwen3.8-Flash-Next, 105 tok/s); LiveCodeBench (Qwen3.8-Flash-Next, 143 tok/s); Reasoning bench (Qwen3.8-Flash-Next, 78.5 tok/s); Tool-eval bench (Qwen3.8-Flash-Next, 133 tok/s).
 
