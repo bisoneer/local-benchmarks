@@ -5,7 +5,7 @@
 
 ## TL;DR
 
-Decode ranks every model that has a speed figure. Prefill ranks only the models that were timed on a long prompt, and that is a short list. Only 5 configs were measured at the same depth (32K), so that is the one table where prefill and decode compare fairly. Everything else is a headline number taken from a model page, under whatever config that model ran.
+Decode ranks every model that has a speed figure. Prefill ranks only the models that were timed on a long prompt, and that is a short list. Only 6 configs were measured at the same depth (32K), so that is the one table where prefill and decode compare fairly. Everything else is a headline number taken from a model page, under whatever config that model ran.
 
 ## How to read the rankings
 
@@ -23,22 +23,24 @@ Setup and power notes: [RTX 3090 24 GB README](../rtx-3090/README.md#system).
 
 | Rank | Model | Decode tok/s | Engine | Quant | Speculation | Context | Source |
 |---|---|---|---|---|---|---|---|
-| 1 | LFM2.5-24B-A2B | **191** | llama.cpp (mainline) | Q4_K_M | none | 131,072 | [lfm2.5-24b-a2b.md](../models/lfm2.5-24b-a2b.md) |
-| 2 | Spark-X2.5-4B | **185** | llama.cpp b10828+ | Q4_K_M | not stated | 65,536 | [spark-x2.5-4b.md](../models/spark-x2.5-4b.md) |
-| 3 | Inkling 2 Mini | **173** | Project Maya ik2 | UD-Q4_K_XL | drafter on | 131,072 | [inkling-2-mini-maya.md](../models/inkling-2-mini-maya.md) |
-| 4 | Nemotron Cascade 2 30B A3B | **140-186** | llama.cpp | Q3_K_M | not stated | 32,768 | [nemotron-cascade-2-30b.md](../models/nemotron-cascade-2-30b.md) |
-| 5 | Qwen3.8-27B EXL3 | **105** | exllamav3 | EXL3 3.5bpw | not stated | not stated | [exl3-qwen3.8-27b.md](../models/exl3-qwen3.8-27b.md) |
-| 6 | Nemotron 3.5 Bolt 74B-A9B | **77-82** | llama.cpp b11670 | IQ2_XXS | not stated | 65,536 | [nemotron-3.5-bolt-74b-a9b.md](../models/nemotron-3.5-bolt-74b-a9b.md) |
-| 7 | Mirai S Qwen3.8-27B | **54** | Mirai S-ada (llama.cpp fork) | 2.4 bpw trellis | MTP | 262,144 | [mirai-s-qwen3-8-27b.md](../models/mirai-s-qwen3-8-27b.md) |
-| 8 | Muse Glimmer 30B | **41-43** | llama.cpp (build-muse-glimmer) | Q4_K_M | not stated | 32,768 | [muse-glimmer-30b.md](../models/muse-glimmer-30b.md) |
-| 9 | Arete-27B | **32-39** | llama.cpp | Q4_K_M | not stated | 131,072 | [arete-27b.md](../models/arete-27b.md) |
-| 10 | Nanbeige4.3-33B | **34.6** | llama.cpp (build-muse) | Q4_K_S | not stated | 32,768 | [nanbeige4.3-33b.md](../models/nanbeige4.3-33b.md) |
-| 11 | Qwen3.8-27B-TurboFCFusion | **31** | llama.cpp | Q4_K_M | not stated | 8,192 | [qwen3.8-27b-turbofcfusion.md](../models/qwen3.8-27b-turbofcfusion.md) |
-| 12 | Coder390-EfficientThink | **31** | llama.cpp | Q3LynnStyle-Q8MTP | not stated | 131,072 | [coder390-efficientthink.md](../models/coder390-efficientthink.md) |
-| 13 | Holo4-27B | **23.1** | llama.cpp (prismML build) | Q4_K_M | not stated | 131,072 | [holo4-27b.md](../models/holo4-27b.md) |
-| 14 | OrcaSAQ-2-27B | **11.6** | vLLM OrcaSAQ2-kernel | not stated | not stated | 262,144 | [orcasaq2-27b.md](../models/orcasaq2-27b.md) |
-| 15 | GLM-5.3-Flash-Maya-S24 | **4.5** | llama.cpp (--n-cpu-moe 38) | IQ2_XXS_S experts / Q4_K attention | not stated | 8,192 | [glm-5.3-flash-maya-s24.md](../models/glm-5.3-flash-maya-s24.md) |
+| 1 | Inkling 2 Mini (FITQ) | **338** | TensorFold (FITQ) | FITQ 2.89 bpw | drafter on | 131,072 | [inkling-2-mini-fitq.md](../models/inkling-2-mini-fitq.md) |
+| 2 | LFM2.5-24B-A2B | **191** | llama.cpp (mainline) | Q4_K_M | none | 131,072 | [lfm2.5-24b-a2b.md](../models/lfm2.5-24b-a2b.md) |
+| 3 | Spark-X2.5-4B | **185** | llama.cpp b10828+ | Q4_K_M | not stated | 65,536 | [spark-x2.5-4b.md](../models/spark-x2.5-4b.md) |
+| 4 | Inkling 2 Mini | **173** | Project Maya ik2 | UD-Q4_K_XL | drafter on | 131,072 | [inkling-2-mini-maya.md](../models/inkling-2-mini-maya.md) |
+| 5 | Nemotron Cascade 2 30B A3B | **140-186** | llama.cpp | Q3_K_M | not stated | 32,768 | [nemotron-cascade-2-30b.md](../models/nemotron-cascade-2-30b.md) |
+| 6 | Qwen3.8-27B EXL3 | **105** | exllamav3 | EXL3 3.5bpw | not stated | not stated | [exl3-qwen3.8-27b.md](../models/exl3-qwen3.8-27b.md) |
+| 7 | Nemotron 3.5 Bolt 74B-A9B | **77-82** | llama.cpp b11670 | IQ2_XXS | not stated | 65,536 | [nemotron-3.5-bolt-74b-a9b.md](../models/nemotron-3.5-bolt-74b-a9b.md) |
+| 8 | Mirai S Qwen3.8-27B | **54** | Mirai S-ada (llama.cpp fork) | 2.4 bpw trellis | MTP | 262,144 | [mirai-s-qwen3-8-27b.md](../models/mirai-s-qwen3-8-27b.md) |
+| 9 | Muse Glimmer 30B | **41-43** | llama.cpp (build-muse-glimmer) | Q4_K_M | not stated | 32,768 | [muse-glimmer-30b.md](../models/muse-glimmer-30b.md) |
+| 10 | Arete-27B | **32-39** | llama.cpp | Q4_K_M | not stated | 131,072 | [arete-27b.md](../models/arete-27b.md) |
+| 11 | Nanbeige4.3-33B | **34.6** | llama.cpp (build-muse) | Q4_K_S | not stated | 32,768 | [nanbeige4.3-33b.md](../models/nanbeige4.3-33b.md) |
+| 12 | Qwen3.8-27B-TurboFCFusion | **31** | llama.cpp | Q4_K_M | not stated | 8,192 | [qwen3.8-27b-turbofcfusion.md](../models/qwen3.8-27b-turbofcfusion.md) |
+| 13 | Coder390-EfficientThink | **31** | llama.cpp | Q3LynnStyle-Q8MTP | not stated | 131,072 | [coder390-efficientthink.md](../models/coder390-efficientthink.md) |
+| 14 | Holo4-27B | **23.1** | llama.cpp (prismML build) | Q4_K_M | not stated | 131,072 | [holo4-27b.md](../models/holo4-27b.md) |
+| 15 | OrcaSAQ-2-27B | **11.6** | vLLM OrcaSAQ2-kernel | not stated | not stated | 262,144 | [orcasaq2-27b.md](../models/orcasaq2-27b.md) |
+| 16 | GLM-5.3-Flash-Maya-S24 | **4.5** | llama.cpp (--n-cpu-moe 38) | IQ2_XXS_S experts / Q4_K attention | not stated | 8,192 | [glm-5.3-flash-maya-s24.md](../models/glm-5.3-flash-maya-s24.md) |
 
+- **Inkling 2 Mini:** Battery legs ran at 131072; the server was launched at 262144. Per-leg 277.2-388.9 on the six knowledge and code legs (median 338).
 - **LFM2.5-24B-A2B:** Flat across every battery leg (187.8-192.9).
 - **Inkling 2 Mini:** Battery legs ran at 131072; the server was launched at 240K. Per-leg 157.7-175.7 on the six knowledge and code legs.
 - **Nemotron Cascade 2 30B A3B:** Page gives a range.
@@ -58,11 +60,12 @@ Setup and power notes: [RTX 3090 24 GB README](../rtx-3090/README.md#system).
 
 | Prefill rank | Model | Prefill tok/s | Decode tok/s | Decode rank | Speculation | Source |
 |---|---|---|---|---|---|---|
-| 1 | Inkling 2 Mini (240K window) | **2,026** | 110 | 1 | drafter on | [test_context-depth-speed.md](../rtx-3090/test/test_context-depth-speed.md) |
-| 2 | GSQ-RCO IQ3_S (baseline) | **1,128** | 34.6 | 5 | none | [test_spec-decode-mtp-vs-dflash.md](../rtx-3090/test/test_spec-decode-mtp-vs-dflash.md) |
-| 3 | GSQ-RCO IQ3_S (MTP) | **1,064** | 80.1 | 4 | MTP | [test_spec-decode-mtp-vs-dflash.md](../rtx-3090/test/test_spec-decode-mtp-vs-dflash.md) |
-| 4 | GSQ-RCO IQ3_S (DFlash2) | **1,010** | 83.4 | 2 | DFlash2 | [test_spec-decode-mtp-vs-dflash.md](../rtx-3090/test/test_spec-decode-mtp-vs-dflash.md) |
-| 5 | Inkling 2 Mini (1M window) | **743** | 83.2 | 3 | drafter on | [test_context-depth-speed.md](../rtx-3090/test/test_context-depth-speed.md) |
+| 1 | Inkling 2 Mini (256K window) | **7,489** | 178 | 1 | drafter on | [test_context-depth-speed.md](../rtx-3090/test/test_context-depth-speed.md) |
+| 2 | Inkling 2 Mini (240K window) | **2,026** | 110 | 2 | drafter on | [test_context-depth-speed.md](../rtx-3090/test/test_context-depth-speed.md) |
+| 3 | GSQ-RCO IQ3_S (baseline) | **1,128** | 34.6 | 6 | none | [test_spec-decode-mtp-vs-dflash.md](../rtx-3090/test/test_spec-decode-mtp-vs-dflash.md) |
+| 4 | GSQ-RCO IQ3_S (MTP) | **1,064** | 80.1 | 5 | MTP | [test_spec-decode-mtp-vs-dflash.md](../rtx-3090/test/test_spec-decode-mtp-vs-dflash.md) |
+| 5 | GSQ-RCO IQ3_S (DFlash2) | **1,010** | 83.4 | 3 | DFlash2 | [test_spec-decode-mtp-vs-dflash.md](../rtx-3090/test/test_spec-decode-mtp-vs-dflash.md) |
+| 6 | Inkling 2 Mini (1M window) | **743** | 83.2 | 4 | drafter on | [test_context-depth-speed.md](../rtx-3090/test/test_context-depth-speed.md) |
 
 ### Prefill measured at other depths (not ranked)
 

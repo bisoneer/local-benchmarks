@@ -109,3 +109,26 @@ Copy decode matches prose at every depth. The 240K window's drafter gain on copi
 - Maya single stream only.
 
 Source: `local-model-battery` at `de5596c`. 240K run tag `live-240k`, 1M run tag `live-1m`.
+
+## Results: Inkling 2 Mini (FITQ 2.89 bpw, TensorFold)
+
+Served at 262,144 context (256K) with the DFlash2 drafter, int8 KV cache, one stream. Same card as the Maya runs: [RTX 3090 24 GB](../README.md#system), power-limited to 300 W.
+
+| Depth (tokens) | Prompt tokens | Decode tok/s | Decode vs 512 | Prefill tok/s | Time to first token |
+|---|---|---|---|---|---|
+| 512 | 529 | 185.5 | 100% | 5,338 | 0.1 s |
+| 8,192 | 8,195 | 186.8 | 101% | 8,480 | 1.0 s |
+| 32,768 | 33,139 | 177.8 | 96% | 7,489 | 4.5 s |
+| 65,536 | 66,411 | 174.3 | 94% | 6,205 | 10.7 s |
+| 131,072 | 133,401 | 153.3 | 83% | 4,600 | 29.0 s |
+| 253,220 | 253,580 | **129.1** | **70%** | 3,186 | 79.6 s |
+
+Prose task, median of valid trials. Decode loses 30% over the window, against 40% for Maya at 240K, and runs 1.5 to 1.7 times faster at every depth (185.5 against 123.6 at 512, 129.1 against 74.6 at the deepest rung). Prefill peaks near 8K and falls 62% by 253K.
+
+At 32,768 the first prose trial had a prefix-cache hit (1.0 s to first token), so the table shows the cold second trial for prefill and first-token time. Decode there is the median of both (164.1 and 191.6).
+
+**Ceiling:** `served_window`. Every rung the 256K window allows ran, the deepest at 254,260 prompt tokens, and nothing failed. The 262,144, 524,288 and 1,048,576 rungs were held back as past the window. The hardware limit is not measured.
+
+**Run:** 24 trials, 23 valid. The one invalid trial is a prose trial at the 512 rung (590 prompt tokens), which the harness flagged invalid and dropped from the medians.
+
+Copy task, same window: the drafter pushes decode to 485.6 tok/s at 512 and 228.8 at 253K, and the model reproduced the filler 47% as well at the deepest rung as at the shallowest (prose answers: 70%). All 12 copy trials were valid. Use the prose column for any decode comparison.
