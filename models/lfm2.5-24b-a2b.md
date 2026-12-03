@@ -31,6 +31,7 @@ Ranks are among the local RTX 3090 rows in the [models table](./README.md) that 
 | Harmful refusal | 20/20 | T-1 of 10 |
 | MMLU | 73.6% | 7 of 7 |
 | LiveCodeBench | 61.0% | 2 of 2 |
+| Decode speed | 191 tok/s headline | 2 of 16 |
 
 **Leads:** IFEval prompt (84.3%), Harmful refusal (20/20, tied).
 **Falls short:** MATH-500 (76.4%, 23 of 27), Tool-eval (84, 16 of 20), Instruction v2 (15/20, 16 of 20), MMLU (73.6%, 7 of 7).

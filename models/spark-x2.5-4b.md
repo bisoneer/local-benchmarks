@@ -49,6 +49,7 @@ Ranks are among the local RTX 3090 rows in the [models table](./README.md) that 
 | GPQA-Diamond | 25.3% | 23 of 24 |
 | Tool-eval | 83 | T-17 of 20 |
 | Instruction v2 | 3/20 | 20 of 20 |
+| Decode speed | 185 tok/s headline | 3 of 16 |
 
 **Leads:** no leg.
 **Falls short:** MATH-500 (72.2%, 26 of 27), HumanEval+ (70.7%, 23 of 27), IFEval prompt (68.6%, 19 of 19), GPQA-Diamond (25.3%, 23 of 24), Tool-eval (83, 17 of 20), Instruction v2 (3/20, 20 of 20).

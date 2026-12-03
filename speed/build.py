@@ -13,6 +13,7 @@ from pathlib import Path
 SPEED_DIR = Path(__file__).resolve().parent
 REPO_ROOT = SPEED_DIR.parent
 CSV_PATH = SPEED_DIR / "speed.csv"
+BENCH_CSV_PATH = SPEED_DIR / "benchmarks.csv"
 OUTPUT_PATH = SPEED_DIR / "README.md"
 MODELS_INDEX_PATH = REPO_ROOT / "models" / "README.md"
 
@@ -301,8 +302,96 @@ def render_not_measured(
     return [f"{len(missing)} models have no speed figure on this hardware: {names}."]
 
 
+BENCH_COLUMNS = ("model_key", "model", "config", "hardware", "test", "tok_s", "source", "note")
+BENCH_ORDER = (
+    "MATH-500", "HumanEval+", "GPQA-Diamond", "MMLU", "IFEval", "IFBench",
+    "LiveCodeBench", "HermesAgent-20", "Refusal", "Reasoning bench", "Tool-eval bench",
+)
+BENCH_MIN_ROWS = 2
+
+
+@dataclass(frozen=True)
+class BenchReading:
+    """Whole-run throughput for one benchmark leg: completion tokens over wall clock."""
+
+    model: str
+    config: str
+    hardware: str
+    test: str
+    tok_s: float
+    source: str
+    note: str
+
+    @property
+    def midpoint(self) -> float:
+        """Rank key. Shares its name with Measurement so rank_rows works on both."""
+        return self.tok_s
+
+    @property
+    def label(self) -> str:
+        """Model name with its config, when one is set."""
+        return f"{self.model} ({self.config})" if self.config else self.model
+
+
+def _quoted_in(source: str, value: str) -> bool:
+    """True when the source page quotes this throughput, at full or rounded precision."""
+    text = (REPO_ROOT / source).read_text(encoding="utf-8")
+    number = float(value)
+    forms = {value, f"{number:.1f}", f"{number:.0f}"}
+    return any(re.search(rf"(?<![\d.]){re.escape(form)}(?![\d])", text) for form in forms)
+
+
+def load_bench_readings(path: Path) -> list[BenchReading]:
+    """Read and validate every row in benchmarks.csv."""
+    with path.open(newline="", encoding="utf-8") as handle:
+        reader = csv.DictReader(handle)
+        missing = [column for column in BENCH_COLUMNS if column not in (reader.fieldnames or [])]
+        if missing:
+            raise ValueError(f"benchmarks.csv missing columns: {missing}")
+        readings: list[BenchReading] = []
+        for line_number, row in enumerate(reader, start=2):
+            if row["hardware"] not in HARDWARE:
+                raise ValueError(f"benchmarks.csv line {line_number}: unknown hardware {row['hardware']!r}")
+            if row["test"] not in BENCH_ORDER:
+                raise ValueError(f"benchmarks.csv line {line_number}: unknown test {row['test']!r}")
+            if not (REPO_ROOT / row["source"]).is_file():
+                raise ValueError(f"benchmarks.csv line {line_number}: source file not found: {row['source']}")
+            tok_s = float(row["tok_s"])
+            if tok_s <= 0:
+                raise ValueError(f"benchmarks.csv line {line_number}: bad tok/s {tok_s}")
+            if not _quoted_in(row["source"], row["tok_s"]):
+                raise ValueError(f"benchmarks.csv line {line_number}: {row['tok_s']} tok/s not found in {row['source']}")
+            readings.append(BenchReading(row["model"], row["config"], row["hardware"], row["test"], tok_s, row["source"], row["note"]))
+    return readings
+
+
+def render_bench_tables(readings: list[BenchReading], hardware: str) -> list[str]:
+    """Render one ranked throughput table per benchmark, top 3 bold. Single-reading tests get a one-line mention."""
+    info = HARDWARE[hardware]
+    mine = [r for r in readings if r.hardware == hardware]
+    if not mine:
+        return []
+    lines = [f"### {info['title']} throughput by benchmark", "",
+             "Whole-run throughput: completion tokens over wall clock. It runs a little under raw decode "
+             "because it includes prompt time, tool calls and grading waits.", ""]
+    singles: list[str] = []
+    for test in BENCH_ORDER:
+        rows = sorted((r for r in mine if r.test == test), key=lambda r: r.tok_s, reverse=True)
+        if len(rows) < BENCH_MIN_ROWS:
+            singles += [f"{r.test} ({r.label}, {format_number(r.tok_s)} tok/s)" for r in rows]
+            continue
+        lines += [f"#### {test}", "", "| Rank | Model | Throughput tok/s | Run |", "|---|---|---|---|"]
+        for r, (rank, top) in zip(rows, rank_rows(rows)):
+            hl = "**" if top else ""
+            lines.append(f"| {hl}{rank}{hl} | {hl}{model_link(r.label, r.source)}{hl} | **{format_number(r.tok_s)}** | {r.note} |")
+        lines.append("")
+    if singles:
+        lines += ["Only one reading each, so not ranked: " + "; ".join(singles) + ".", ""]
+    return lines
+
+
 def render_hardware_section(
-    measurements: list[Measurement], indexed: list[IndexedModel], hardware: str
+    measurements: list[Measurement], indexed: list[IndexedModel], readings: list[BenchReading], hardware: str
 ) -> list[str]:
     """Render one hardware's full section: overview, then one table per test."""
     info = HARDWARE[hardware]
@@ -313,6 +402,7 @@ def render_hardware_section(
         lines += [f"### {info['title']} {test.title}", "", test.blurb, ""]
         lines += render_test_table(measurements, hardware, test) + [""]
     lines += render_other_prefill(measurements, hardware)
+    lines += render_bench_tables(readings, hardware)
     lines += ["### Not measured", ""]
     lines += render_not_measured(measurements, indexed, hardware) + [""]
     return lines
@@ -325,7 +415,7 @@ def render_excluded() -> list[str]:
     return lines + [""]
 
 
-def render_page(measurements: list[Measurement], indexed: list[IndexedModel]) -> str:
+def render_page(measurements: list[Measurement], indexed: list[IndexedModel], readings: list[BenchReading]) -> str:
     """Render the whole speed page."""
     lines = [
         "<!-- Generated by speed/build.py from speed/speed.csv. Edit the CSV, not this file. -->",
@@ -337,7 +427,8 @@ def render_page(measurements: list[Measurement], indexed: list[IndexedModel]) ->
         "",
         "Each hardware has an overview (average and median per test) and one ranked table per test: short-context decode, "
         f"decode at {COMPARISON_DEPTH_LABEL}, and prefill at {COMPARISON_DEPTH_LABEL}. Short-context decode covers the most models. "
-        f"Only a handful of configs were measured at {COMPARISON_DEPTH_LABEL}, so those two tables are short.",
+        f"Only a handful of configs were measured at {COMPARISON_DEPTH_LABEL}, so those two tables are short. "
+        "After them, one table per benchmark ranks whole-run throughput from the battery legs (MATH-500, HumanEval+, MMLU and the rest).",
         "",
         "## How to read the rankings",
         "",
@@ -348,17 +439,19 @@ def render_page(measurements: list[Measurement], indexed: list[IndexedModel]) ->
         "- **Ranges** (for example 140-186) are what the page reported. Rank uses the middle of the range. Equal figures share a T- rank.",
         f"- **{COMPARISON_DEPTH_LABEL} tables** are the like-for-like view. Two tests supply them, with different decode lengths "
         "(200 tokens for the spec-decode test, 1,024 for ctxspeed), so decode there is close but not identical.",
+        "- **Benchmark tables** rank throughput over a whole battery leg, not raw decode. Legs differ in thinking mode, token budget and item count, and only the models that logged a throughput are listed. A model missing from a table was not timed, it is not slow. A benchmark with one reading is mentioned, not ranked.",
         "- **Blank means unmeasured.** A model with no prefill figure is not slow at prefill. It was never timed.",
         "- **Power cap:** every RTX 3090 figure was taken at a 300 W limit, about 15-20% under what the card does at its 350 W default.",
         "",
     ]
     for hardware in HARDWARE:
-        lines += render_hardware_section(measurements, indexed, hardware)
+        lines += render_hardware_section(measurements, indexed, readings, hardware)
     lines += render_excluded()
     lines += [
         "## Where the data comes from",
         "",
         "[speed.csv](speed.csv) holds one measured fact per row, each with the page it was read from. "
+        "[benchmarks.csv](benchmarks.csv) does the same for per-benchmark throughput. "
         "[build.py](build.py) turns it into this page: `python3 -I speed/build.py` writes it and `python3 -I speed/build.py --check` fails if the page is stale. "
         "Full depth curves live in the [context-depth speed test](../hardware/rtx-3090/test/test_context-depth-speed.md) "
         "and the [MTP vs DFlash2 test](../hardware/rtx-3090/test/test_spec-decode-mtp-vs-dflash.md).",
@@ -372,7 +465,7 @@ def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--check", action="store_true", help="exit 1 if speed/README.md is out of date")
     args = parser.parse_args()
-    page = render_page(load_measurements(CSV_PATH), load_indexed_models(MODELS_INDEX_PATH))
+    page = render_page(load_measurements(CSV_PATH), load_indexed_models(MODELS_INDEX_PATH), load_bench_readings(BENCH_CSV_PATH))
     if args.check:
         current = OUTPUT_PATH.read_text(encoding="utf-8") if OUTPUT_PATH.exists() else ""
         if current != page:

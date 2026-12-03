@@ -58,11 +58,18 @@ def rank_table(rows):
 
 
 def speed_ranks():
+    """Rank and headline tok/s per model, read from the short-context decode tables only (ranks may be bold or T-tied)."""
     out = {}
+    in_headline = False
     for line in (ROOT / 'speed/README.md').read_text().splitlines():
-        match = re.match(r'\| (\d+) \| ([^|]+) \| \*\*([^*]+)\*\* \|.*\(\.\./models/([^)]+)\.md\)', line)
-        if match and match.group(4) not in out:
-            out[match.group(4)] = (int(match.group(1)), match.group(3))
+        if line.startswith('#'):
+            in_headline = line.endswith('Decode, short context')
+            continue
+        if not in_headline:
+            continue
+        match = re.match(r'\| \**(?:T-)?(\d+)\** \| \**\[[^\]]+\]\(\.\./models/([^)]+)\.md\)\** \| \*\*([^*]+)\*\* \|', line)
+        if match and match.group(2) not in out:
+            out[match.group(2)] = (int(match.group(1)), match.group(3))
     total = max((r for r, _ in out.values()), default=0)
     return out, total
 

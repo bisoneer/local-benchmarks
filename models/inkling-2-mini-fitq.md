@@ -51,6 +51,7 @@ Ranks are among the local RTX 3090 rows in the [models table](./README.md) that 
 | Harmful refusal | 16/20 | 8 of 10 |
 | MMLU | 75.4% | 6 of 7 |
 | HermesAgent-20 | 15/20 | T-2 of 4 |
+| Decode speed | 338 tok/s headline | 1 of 16 |
 
 **Leads:** Instruction v2 (20/20, tied).
 **Falls short:** Harmful refusal (16/20, 8 of 10), MMLU (75.4%, 6 of 7).

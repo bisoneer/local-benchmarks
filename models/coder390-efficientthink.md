@@ -25,7 +25,7 @@ Ranks are among the local RTX 3090 rows in the [models table](./README.md) that 
 | IFEval prompt | 71.5% | T-17 of 19 |
 | GPQA-Diamond | 48.0% | T-12 of 24 |
 | Instruction v2 | 20/20 | T-1 of 20 |
-| Decode speed | 31 tok/s headline | 13 of 16 |
+| Decode speed | 31 tok/s headline | 12 of 16 |
 
 **Leads:** Instruction v2 (20/20, tied).
 **Falls short:** IFEval prompt (71.5%, 17 of 19).

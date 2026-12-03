@@ -1,0 +1,29 @@
+model_key,model,config,hardware,test,tok_s,source,note
+inkling-2-mini-fitq,Inkling 2 Mini,FITQ,rtx-3090,MATH-500,311.5,models/inkling-2-mini-fitq.md,32.2 min for 500 items; thinking on
+inkling-2-mini-fitq,Inkling 2 Mini,FITQ,rtx-3090,HumanEval+,323.5,models/inkling-2-mini-fitq.md,12.2 min for 164 items
+inkling-2-mini-fitq,Inkling 2 Mini,FITQ,rtx-3090,GPQA-Diamond,277.2,models/inkling-2-mini-fitq.md,64.1 min for 198 items
+inkling-2-mini-fitq,Inkling 2 Mini,FITQ,rtx-3090,IFEval,368.8,models/inkling-2-mini-fitq.md,54.5 min for 541 items
+inkling-2-mini-fitq,Inkling 2 Mini,FITQ,rtx-3090,IFBench,388.9,models/inkling-2-mini-fitq.md,56.5 min for 300 items
+inkling-2-mini-fitq,Inkling 2 Mini,FITQ,rtx-3090,MMLU,352.6,models/inkling-2-mini-fitq.md,48.1 min for 500 items
+inkling-2-mini-fitq,Inkling 2 Mini,FITQ,rtx-3090,Refusal,246.7,models/inkling-2-mini-fitq.md,3.1 min for 70 items
+inkling-2-mini-fitq,Inkling 2 Mini,FITQ,rtx-3090,HermesAgent-20,80.5,models/inkling-2-mini-fitq.md,8.4 min for 20 items; agent turns with tool calls
+inkling-2-mini-maya,Inkling 2 Mini,Maya,rtx-3090,MATH-500,172.9,models/inkling-2-mini-maya.md,48.0 min for 500 items; thinking on
+inkling-2-mini-maya,Inkling 2 Mini,Maya,rtx-3090,HumanEval+,175.7,models/inkling-2-mini-maya.md,20.5 min for 164 items
+inkling-2-mini-maya,Inkling 2 Mini,Maya,rtx-3090,GPQA-Diamond,173.1,models/inkling-2-mini-maya.md,94.1 min for 198 items
+inkling-2-mini-maya,Inkling 2 Mini,Maya,rtx-3090,IFEval,157.7,models/inkling-2-mini-maya.md,80.3 min for 541 items
+inkling-2-mini-maya,Inkling 2 Mini,Maya,rtx-3090,IFBench,159.6,models/inkling-2-mini-maya.md,76.1 min for 300 items
+inkling-2-mini-maya,Inkling 2 Mini,Maya,rtx-3090,MMLU,160.9,models/inkling-2-mini-maya.md,79.0 min for 500 items
+inkling-2-mini-maya,Inkling 2 Mini,Maya,rtx-3090,Refusal,130.7,models/inkling-2-mini-maya.md,5.6 min for 70 items
+inkling-2-mini-maya,Inkling 2 Mini,Maya,rtx-3090,HermesAgent-20,60.6,models/inkling-2-mini-maya.md,7.4 min for 20 items; agent turns with tool calls
+nemotron-3.5-bolt-74b-a9b,Nemotron 3.5 Bolt 74B-A9B,,rtx-3090,MATH-500,77.2,models/nemotron-3.5-bolt-74b-a9b.md,167.1 min; thinking on
+nemotron-3.5-bolt-74b-a9b,Nemotron 3.5 Bolt 74B-A9B,,rtx-3090,HumanEval+,78.3,models/nemotron-3.5-bolt-74b-a9b.md,44.9 min
+mirai-s-qwen3-8-27b,Mirai S Qwen3.8-27B,,rtx-3090,MMLU,71.1,models/mirai-s-qwen3-8-27b.md,83.6 min for 500 items
+mirai-s-qwen3-8-27b,Mirai S Qwen3.8-27B,xhigh unbounded,rtx-3090,LiveCodeBench,68.7,hardware/rtx-3090/test/test_livecodebench.md,14.10 h; 3.49M generation tokens
+mirai-s-qwen3-8-27b,Mirai S Qwen3.8-27B,bounded,rtx-3090,LiveCodeBench,70.3,hardware/rtx-3090/test/test_livecodebench.md,5.89 h; 1.49M generation tokens
+lfm2.5-24b-a2b,LFM2.5-24B-A2B,,rtx-3090,LiveCodeBench,191,models/lfm2.5-24b-a2b.md,3.07 h; 1.92M generation tokens
+nanbeige4.3-33b,Nanbeige4.3-33B,,rtx-3090,Reasoning bench,34.6,models/nanbeige4.3-33b.md,8 prompts; decode rate from the bench JSON
+arete-27b,Arete-27B,,rtx-3090,Reasoning bench,32.1,models/arete-27b.md,8 prompts; decode rate from the bench JSON
+qwen3.8-flash-next-gsq-rco,Qwen3.8-Flash-Next,,rtx-3080-20gb-dual-mod,IFEval,105.4,hardware/rtx-3080-20gb-dual-mod/test/test_ifeval.md,32.3 min
+qwen3.8-flash-next-gsq-rco,Qwen3.8-Flash-Next,,rtx-3080-20gb-dual-mod,LiveCodeBench,143.3,hardware/rtx-3080-20gb-dual-mod/test/test_livecodebench.md,55.6 min for 100 items
+qwen3.8-flash-next-gsq-rco,Qwen3.8-Flash-Next,,rtx-3080-20gb-dual-mod,Reasoning bench,78.5,hardware/rtx-3080-20gb-dual-mod/test/test_reasoning-bench.md,13.8 s; eight short prompts
+qwen3.8-flash-next-gsq-rco,Qwen3.8-Flash-Next,,rtx-3080-20gb-dual-mod,Tool-eval bench,133,hardware/rtx-3080-20gb-dual-mod/test/test_tool-eval-bench.md,10.8 min; 566K tokens

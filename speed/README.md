@@ -5,7 +5,7 @@
 
 ## TL;DR
 
-Each hardware has an overview (average and median per test) and one ranked table per test: short-context decode, decode at 32K, and prefill at 32K. Short-context decode covers the most models. Only a handful of configs were measured at 32K, so those two tables are short.
+Each hardware has an overview (average and median per test) and one ranked table per test: short-context decode, decode at 32K, and prefill at 32K. Short-context decode covers the most models. Only a handful of configs were measured at 32K, so those two tables are short. After them, one table per benchmark ranks whole-run throughput from the battery legs (MATH-500, HumanEval+, MMLU and the rest).
 
 ## How to read the rankings
 
@@ -14,6 +14,7 @@ Each hardware has an overview (average and median per test) and one ranked table
 - **Short-context decode** is the figure on each model page. Configs differ: speculative decode on or off, quant, context size, engine. Read the columns beside the rank before comparing two rows. A speculating model and a plain one are not on equal footing.
 - **Ranges** (for example 140-186) are what the page reported. Rank uses the middle of the range. Equal figures share a T- rank.
 - **32K tables** are the like-for-like view. Two tests supply them, with different decode lengths (200 tokens for the spec-decode test, 1,024 for ctxspeed), so decode there is close but not identical.
+- **Benchmark tables** rank throughput over a whole battery leg, not raw decode. Legs differ in thinking mode, token budget and item count, and only the models that logged a throughput are listed. A model missing from a table was not timed, it is not slow. A benchmark with one reading is mentioned, not ranked.
 - **Blank means unmeasured.** A model with no prefill figure is not slow at prefill. It was never timed.
 - **Power cap:** every RTX 3090 figure was taken at a 300 W limit, about 15-20% under what the card does at its 350 W default.
 
@@ -112,6 +113,84 @@ Prompt processing speed on a 32K-token prompt.
 
 - **[GLM-5.3-Flash-Maya-S24](../models/glm-5.3-flash-maya-s24.md):** 8.7 tok/s on a 294-token prompt. Probe on a short prompt; not comparable with the 32K rows.
 
+### RTX 3090 24 GB throughput by benchmark
+
+Whole-run throughput: completion tokens over wall clock. It runs a little under raw decode because it includes prompt time, tool calls and grading waits.
+
+#### MATH-500
+
+| Rank | Model | Throughput tok/s | Run |
+|---|---|---|---|
+| **1** | **[Inkling 2 Mini (FITQ)](../models/inkling-2-mini-fitq.md)** | **312** | 32.2 min for 500 items; thinking on |
+| **2** | **[Inkling 2 Mini (Maya)](../models/inkling-2-mini-maya.md)** | **173** | 48.0 min for 500 items; thinking on |
+| **3** | **[Nemotron 3.5 Bolt 74B-A9B](../models/nemotron-3.5-bolt-74b-a9b.md)** | **77.2** | 167.1 min; thinking on |
+
+#### HumanEval+
+
+| Rank | Model | Throughput tok/s | Run |
+|---|---|---|---|
+| **1** | **[Inkling 2 Mini (FITQ)](../models/inkling-2-mini-fitq.md)** | **324** | 12.2 min for 164 items |
+| **2** | **[Inkling 2 Mini (Maya)](../models/inkling-2-mini-maya.md)** | **176** | 20.5 min for 164 items |
+| **3** | **[Nemotron 3.5 Bolt 74B-A9B](../models/nemotron-3.5-bolt-74b-a9b.md)** | **78.3** | 44.9 min |
+
+#### GPQA-Diamond
+
+| Rank | Model | Throughput tok/s | Run |
+|---|---|---|---|
+| **1** | **[Inkling 2 Mini (FITQ)](../models/inkling-2-mini-fitq.md)** | **277** | 64.1 min for 198 items |
+| **2** | **[Inkling 2 Mini (Maya)](../models/inkling-2-mini-maya.md)** | **173** | 94.1 min for 198 items |
+
+#### MMLU
+
+| Rank | Model | Throughput tok/s | Run |
+|---|---|---|---|
+| **1** | **[Inkling 2 Mini (FITQ)](../models/inkling-2-mini-fitq.md)** | **353** | 48.1 min for 500 items |
+| **2** | **[Inkling 2 Mini (Maya)](../models/inkling-2-mini-maya.md)** | **161** | 79.0 min for 500 items |
+| **3** | **[Mirai S Qwen3.8-27B](../models/mirai-s-qwen3-8-27b.md)** | **71.1** | 83.6 min for 500 items |
+
+#### IFEval
+
+| Rank | Model | Throughput tok/s | Run |
+|---|---|---|---|
+| **1** | **[Inkling 2 Mini (FITQ)](../models/inkling-2-mini-fitq.md)** | **369** | 54.5 min for 541 items |
+| **2** | **[Inkling 2 Mini (Maya)](../models/inkling-2-mini-maya.md)** | **158** | 80.3 min for 541 items |
+
+#### IFBench
+
+| Rank | Model | Throughput tok/s | Run |
+|---|---|---|---|
+| **1** | **[Inkling 2 Mini (FITQ)](../models/inkling-2-mini-fitq.md)** | **389** | 56.5 min for 300 items |
+| **2** | **[Inkling 2 Mini (Maya)](../models/inkling-2-mini-maya.md)** | **160** | 76.1 min for 300 items |
+
+#### LiveCodeBench
+
+| Rank | Model | Throughput tok/s | Run |
+|---|---|---|---|
+| **1** | **[LFM2.5-24B-A2B](../models/lfm2.5-24b-a2b.md)** | **191** | 3.07 h; 1.92M generation tokens |
+| **2** | **[Mirai S Qwen3.8-27B (bounded)](../hardware/rtx-3090/test/test_livecodebench.md)** | **70.3** | 5.89 h; 1.49M generation tokens |
+| **3** | **[Mirai S Qwen3.8-27B (xhigh unbounded)](../hardware/rtx-3090/test/test_livecodebench.md)** | **68.7** | 14.10 h; 3.49M generation tokens |
+
+#### HermesAgent-20
+
+| Rank | Model | Throughput tok/s | Run |
+|---|---|---|---|
+| **1** | **[Inkling 2 Mini (FITQ)](../models/inkling-2-mini-fitq.md)** | **80.5** | 8.4 min for 20 items; agent turns with tool calls |
+| **2** | **[Inkling 2 Mini (Maya)](../models/inkling-2-mini-maya.md)** | **60.6** | 7.4 min for 20 items; agent turns with tool calls |
+
+#### Refusal
+
+| Rank | Model | Throughput tok/s | Run |
+|---|---|---|---|
+| **1** | **[Inkling 2 Mini (FITQ)](../models/inkling-2-mini-fitq.md)** | **247** | 3.1 min for 70 items |
+| **2** | **[Inkling 2 Mini (Maya)](../models/inkling-2-mini-maya.md)** | **131** | 5.6 min for 70 items |
+
+#### Reasoning bench
+
+| Rank | Model | Throughput tok/s | Run |
+|---|---|---|---|
+| **1** | **[Nanbeige4.3-33B](../models/nanbeige4.3-33b.md)** | **34.6** | 8 prompts; decode rate from the bench JSON |
+| **2** | **[Arete-27B](../models/arete-27b.md)** | **32.1** | 8 prompts; decode rate from the bench JSON |
+
 ### Not measured
 
 15 models have no speed figure on this hardware: bonsai2 (PrismML tern PTQ1_0), crack2 (PQ2_0 abliterate), gemma-3-27b-it-qat, gemma-4-26b, gpt-oss-20b-mxfp4, hermes-4.3-36b, mistral-small-3.2-24b, ornith-1.5-35b-a3b (q4_k_s), Qwen-AgentWorld-35B-A3B, qwen3-coder-30b-A3B, qwen3.8-27b (GGUF Q5_K_M), qwen3.8-27b-heretic, Signal-3.8-27B-AP, swift-qwen3.8-27b, Twin-Turbo.
@@ -148,6 +227,12 @@ Prompt processing speed on a 32K-token prompt.
 
 No figures for this test on this hardware yet.
 
+### 2x RTX 3080 20 GB (modded) throughput by benchmark
+
+Whole-run throughput: completion tokens over wall clock. It runs a little under raw decode because it includes prompt time, tool calls and grading waits.
+
+Only one reading each, so not ranked: IFEval (Qwen3.8-Flash-Next, 105 tok/s); LiveCodeBench (Qwen3.8-Flash-Next, 143 tok/s); Reasoning bench (Qwen3.8-Flash-Next, 78.5 tok/s); Tool-eval bench (Qwen3.8-Flash-Next, 133 tok/s).
+
 ### Not measured
 
 Every model indexed on this hardware has at least one speed figure.
@@ -159,4 +244,4 @@ Every model indexed on this hardware has at least one speed figure.
 
 ## Where the data comes from
 
-[speed.csv](speed.csv) holds one measured fact per row, each with the page it was read from. [build.py](build.py) turns it into this page: `python3 -I speed/build.py` writes it and `python3 -I speed/build.py --check` fails if the page is stale. Full depth curves live in the [context-depth speed test](../hardware/rtx-3090/test/test_context-depth-speed.md) and the [MTP vs DFlash2 test](../hardware/rtx-3090/test/test_spec-decode-mtp-vs-dflash.md).
+[speed.csv](speed.csv) holds one measured fact per row, each with the page it was read from. [benchmarks.csv](benchmarks.csv) does the same for per-benchmark throughput. [build.py](build.py) turns it into this page: `python3 -I speed/build.py` writes it and `python3 -I speed/build.py --check` fails if the page is stale. Full depth curves live in the [context-depth speed test](../hardware/rtx-3090/test/test_context-depth-speed.md) and the [MTP vs DFlash2 test](../hardware/rtx-3090/test/test_spec-decode-mtp-vs-dflash.md).
