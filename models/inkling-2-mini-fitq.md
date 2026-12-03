@@ -12,7 +12,7 @@
 
 | Hardware | GPU | CPU | RAM | OS | Setup details |
 |---|---|---|---|---|---|
-| [RTX 3090 24 GB](../rtx-3090/README.md) | NVIDIA GeForce RTX 3090 24 GB (power-limited to 300 W) | Intel Core i7-8700K, 6 cores / 12 threads | 64 GB | Ubuntu 24.04 | [rtx-3090 README](../rtx-3090/README.md#system) |
+| [RTX 3090 24 GB](../hardware/rtx-3090/README.md) | NVIDIA GeForce RTX 3090 24 GB (power-limited to 300 W) | Intel Core i7-8700K, 6 cores / 12 threads | 64 GB | Ubuntu 24.04 | [rtx-3090 README](../hardware/rtx-3090/README.md#system) |
 
 ## Results
 
@@ -51,7 +51,6 @@ Ranks are among the local RTX 3090 rows in the [models table](./README.md) that 
 | Harmful refusal | 16/20 | 8 of 10 |
 | MMLU | 75.4% | 6 of 7 |
 | HermesAgent-20 | 15/20 | T-2 of 4 |
-| Decode speed | 338 tok/s headline | 1 of 16 |
 
 **Leads:** Instruction v2 (20/20, tied).
 **Falls short:** Harmful refusal (16/20, 8 of 10), MMLU (75.4%, 6 of 7).
@@ -89,7 +88,7 @@ Served at 262,144 context, prose task, 1,024-token decode, median of valid trial
 | 131,072 | 153.3 | 4,600 | 29.0 s |
 | 253,220 | **129.1** | 3,186 | 79.6 s |
 
-Decode holds 70% of its 512-token rate at 253K. Every rung the 256K window allows ran and nothing failed, so the ceiling reported is the served window. The 1M rung was not attempted. Full table, copy-task numbers and run notes: [test page](../rtx-3090/test/test_context-depth-speed.md).
+Decode holds 70% of its 512-token rate at 253K. Every rung the 256K window allows ran and nothing failed, so the ceiling reported is the served window. The 1M rung was not attempted. Full table, copy-task numbers and run notes: [test page](../hardware/rtx-3090/test/test_context-depth-speed.md).
 
 ## Caveats
 

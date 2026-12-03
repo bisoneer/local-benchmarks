@@ -23,7 +23,7 @@
 
 | Hardware | GPU | CPU | RAM | OS | Setup details |
 |---|---|---|---|---|---|
-| [RTX 3090 24 GB](../rtx-3090/README.md) | NVIDIA GeForce RTX 3090 24 GB (power-limited to 300 W) | Intel Core i7-8700K, 6 cores / 12 threads | 64 GB | Ubuntu 24.04 | [rtx-3090 README](../rtx-3090/README.md#system) |
+| [RTX 3090 24 GB](../hardware/rtx-3090/README.md) | NVIDIA GeForce RTX 3090 24 GB (power-limited to 300 W) | Intel Core i7-8700K, 6 cores / 12 threads | 64 GB | Ubuntu 24.04 | [rtx-3090 README](../hardware/rtx-3090/README.md#system) |
 
 ## Results
 

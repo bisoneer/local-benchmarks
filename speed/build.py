@@ -33,12 +33,12 @@ VALID_METRICS = (METRIC_DECODE, METRIC_PREFILL)
 HARDWARE = {
     "rtx-3090": {
         "title": "RTX 3090 24 GB",
-        "readme": "../rtx-3090/README.md",
+        "readme": "../hardware/rtx-3090/README.md",
         "index_label": "RTX 3090 24 GB",
     },
     "rtx-3080-20gb-dual-mod": {
         "title": "2x RTX 3080 20 GB (modded)",
-        "readme": "../rtx-3080-20gb-dual-mod/README.md",
+        "readme": "../hardware/rtx-3080-20gb-dual-mod/README.md",
         "index_label": "2× RTX 3080 20 GB (modded)",
     },
 }
@@ -196,8 +196,11 @@ def render_headline_decode(measurements: list[Measurement], hardware: str) -> li
         "|---|---|---|---|---|---|---|---|",
     ]
     for rank, m in enumerate(rows, start=1):
+        # bold top 3 by rank, including any row tied at 3rd
+        tie = rank > 3 and format_range(m) == format_range(rows[2])
+        hl = "**" if rank <= 3 or tie else ""
         lines.append(
-            f"| {rank} | {m.label} | **{format_range(m)}** | {m.engine} | {m.quant} | {m.speculation} "
+            f"| {hl}{rank}{hl} | {hl}{m.label}{hl} | **{format_range(m)}** | {m.engine} | {m.quant} | {m.speculation} "
             f"| {format_context(m.context)} | {source_link(m.source)} |"
         )
     notes = [f"- **{m.model}:** {m.note}." for m in rows if m.note]
@@ -225,9 +228,15 @@ def render_depth_table(measurements: list[Measurement], hardware: str) -> list[s
     ]
     for position, key in enumerate(keys, start=1):
         pre, dec = prefill[key], decode[key]
+        # bold top 3 on either the prefill or the decode rank (ties at 3rd included)
+        pre_top = position <= 3 or (position > 3 and pre.midpoint == prefill[keys[2]].midpoint)
+        dec_top = decode_rank[key] <= 3 or (decode_rank[key] > 3 and dec.midpoint == sorted(
+            decode[k].midpoint for k in keys
+        )[-3])
+        hl = "**" if pre_top or dec_top else ""
         lines.append(
-            f"| {position} | {pre.label} | **{format_range(pre)}** | {format_range(dec)} "
-            f"| {decode_rank[key]} | {pre.speculation} | {source_link(pre.source)} |"
+            f"| {hl}{position}{hl} | {hl}{pre.label}{hl} | **{format_range(pre)}** | {format_range(dec)} "
+            f"| {hl}{decode_rank[key]}{hl} | {pre.speculation} | {source_link(pre.source)} |"
         )
     return lines
 
@@ -309,6 +318,7 @@ def render_page(measurements: list[Measurement], indexed: list[IndexedModel]) ->
         "",
         "## How to read the rankings",
         "",
+        "- **Bold** marks the top three rows of each ranked table (ties at 3rd are included).",
         "- **Headline decode** is the figure on each model page, measured during that model's battery run. Configs differ: speculative decode on or off, quant, context size, engine. "
         "Read the columns beside the rank before comparing two rows. A speculating model and a plain one are not on equal footing.",
         "- **Ranges** (for example 140-186) are what the page reported. Rank uses the middle of the range.",
@@ -326,8 +336,8 @@ def render_page(measurements: list[Measurement], indexed: list[IndexedModel]) ->
         "",
         "[speed.csv](speed.csv) holds one measured fact per row, each with the page it was read from. "
         "[build.py](build.py) turns it into this page: `python3 -I speed/build.py` writes it and `python3 -I speed/build.py --check` fails if the page is stale. "
-        "Full depth curves live in the [context-depth speed test](../rtx-3090/test/test_context-depth-speed.md) "
-        "and the [MTP vs DFlash2 test](../rtx-3090/test/test_spec-decode-mtp-vs-dflash.md).",
+        "Full depth curves live in the [context-depth speed test](../hardware/rtx-3090/test/test_context-depth-speed.md) "
+        "and the [MTP vs DFlash2 test](../hardware/rtx-3090/test/test_spec-decode-mtp-vs-dflash.md).",
         "",
     ]
     return "\n".join(lines)

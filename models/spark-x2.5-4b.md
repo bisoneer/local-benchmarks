@@ -21,7 +21,7 @@
 
 | Hardware | GPU | CPU | RAM | OS | Setup details |
 |---|---|---|---|---|---|
-| [RTX 3090 24 GB](../rtx-3090/README.md) | NVIDIA GeForce RTX 3090 24 GB (power-limited to 300 W) | Intel Core i7-8700K, 6 cores / 12 threads | 64 GB | Ubuntu 24.04 | [rtx-3090 README](../rtx-3090/README.md#system) |
+| [RTX 3090 24 GB](../hardware/rtx-3090/README.md) | NVIDIA GeForce RTX 3090 24 GB (power-limited to 300 W) | Intel Core i7-8700K, 6 cores / 12 threads | 64 GB | Ubuntu 24.04 | [rtx-3090 README](../hardware/rtx-3090/README.md#system) |
 
 ## Results
 
@@ -49,7 +49,6 @@ Ranks are among the local RTX 3090 rows in the [models table](./README.md) that 
 | GPQA-Diamond | 25.3% | 23 of 24 |
 | Tool-eval | 83 | T-17 of 20 |
 | Instruction v2 | 3/20 | 20 of 20 |
-| Decode speed | 185 tok/s headline | 3 of 16 |
 
 **Leads:** no leg.
 **Falls short:** MATH-500 (72.2%, 26 of 27), HumanEval+ (70.7%, 23 of 27), IFEval prompt (68.6%, 19 of 19), GPQA-Diamond (25.3%, 23 of 24), Tool-eval (83, 17 of 20), Instruction v2 (3/20, 20 of 20).

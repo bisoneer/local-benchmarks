@@ -10,7 +10,7 @@
 
 | Hardware | GPU | CPU | RAM | OS | Setup details |
 |---|---|---|---|---|---|
-| [RTX 3090 24 GB](../rtx-3090/README.md) | NVIDIA GeForce RTX 3090 24 GB (power-limited to 300 W) | Intel Core i7-8700K, 6 cores / 12 threads | 64 GB | Ubuntu 24.04 | [rtx-3090 README](../rtx-3090/README.md#system) |
+| [RTX 3090 24 GB](../hardware/rtx-3090/README.md) | NVIDIA GeForce RTX 3090 24 GB (power-limited to 300 W) | Intel Core i7-8700K, 6 cores / 12 threads | 64 GB | Ubuntu 24.04 | [rtx-3090 README](../hardware/rtx-3090/README.md#system) |
 
 ## Results
 
@@ -76,7 +76,7 @@ Maya's own calibration at 240K context: 129.7 tok/s without drafting, 151.7 with
 
 ## Decode speed by context depth
 
-Run with the [`ctxspeed` leg](../rtx-3090/test/test_context-depth-speed.md) at Maya's 240K window, prose task, thinking off. Decode falls 40% from 512 to 237K tokens with no cliff.
+Run with the [`ctxspeed` leg](../hardware/rtx-3090/test/test_context-depth-speed.md) at Maya's 240K window, prose task, thinking off. Decode falls 40% from 512 to 237K tokens with no cliff.
 
 | Depth (tokens) | Decode tok/s | Prefill tok/s | Time to first token |
 |---|---|---|---|
@@ -89,7 +89,7 @@ Run with the [`ctxspeed` leg](../rtx-3090/test/test_context-depth-speed.md) at M
 
 Every rung the 240K window allows ran and nothing failed, so the ceiling reported is the served window.
 
-With a 1M window the model takes a 1,015,652-token prompt and nothing fails, but the same card is slower everywhere (89.5 tok/s at 512 against 123.6) and decode falls to 28.2 tok/s at 262K, 15.6 at 524K and 6.5 at 1M. First token at 1M takes 41 minutes. The hardware limit is still past the window and unmeasured. Full tables for both windows, copy-task numbers and caveats: [test page](../rtx-3090/test/test_context-depth-speed.md).
+With a 1M window the model takes a 1,015,652-token prompt and nothing fails, but the same card is slower everywhere (89.5 tok/s at 512 against 123.6) and decode falls to 28.2 tok/s at 262K, 15.6 at 524K and 6.5 at 1M. First token at 1M takes 41 minutes. The hardware limit is still past the window and unmeasured. Full tables for both windows, copy-task numbers and caveats: [test page](../hardware/rtx-3090/test/test_context-depth-speed.md).
 
 ## Caveats
 

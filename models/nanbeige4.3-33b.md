@@ -12,7 +12,7 @@
 
 | Hardware | GPU | CPU | RAM | OS | Setup details |
 |---|---|---|---|---|---|
-| [RTX 3090 24 GB](../rtx-3090/README.md) | NVIDIA GeForce RTX 3090 24 GB (power-limited to 300 W) | Intel Core i7-8700K, 6 cores / 12 threads | 64 GB | Ubuntu 24.04 | [rtx-3090 README](../rtx-3090/README.md#system) |
+| [RTX 3090 24 GB](../hardware/rtx-3090/README.md) | NVIDIA GeForce RTX 3090 24 GB (power-limited to 300 W) | Intel Core i7-8700K, 6 cores / 12 threads | 64 GB | Ubuntu 24.04 | [rtx-3090 README](../hardware/rtx-3090/README.md#system) |
 
 ## Results
 
@@ -70,4 +70,4 @@ Profile: good agent loop, weak code generation, mediocre instruction following, 
 - No `--metrics` on the server: per-leg tok/s recorded n/a; Reasoning bench's own JSON gives 34.6 tok/s decode.
 - Wall clock by leg: math_he 3h51m (incl. HE+), gpqa 35.1m, instrv2 15s, refusal 21.9m, reasoning 54s, ifeval 5h0m (rc=124), ifbench 1.5h (rc=124), toolbench 34.1m, mmlu 4h0m, hermesagent20 56.8m, lcb 8h0m (rc=124). Total 27.2h over two process generations.
 
-**Hardware:** HP Z2 G4, RTX 3090 24 GB, i7-8700K, 64 GB RAM. See [methodology](../rtx-3090/methodology.md).
+**Hardware:** HP Z2 G4, RTX 3090 24 GB, i7-8700K, 64 GB RAM. See [methodology](../hardware/rtx-3090/methodology.md).

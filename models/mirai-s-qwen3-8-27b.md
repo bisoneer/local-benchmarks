@@ -40,7 +40,7 @@ Ranks are among the local RTX 3090 rows in the [models table](./README.md) that 
 
 | Hardware | GPU | CPU | RAM | OS | Setup details |
 |---|---|---|---|---|---|
-| [RTX 3090 24 GB](../rtx-3090/README.md) | NVIDIA GeForce RTX 3090 24 GB (power-limited to 300 W) | Intel Core i7-8700K, 6 cores / 12 threads | 64 GB | Ubuntu 24.04 | [rtx-3090 README](../rtx-3090/README.md#system) |
+| [RTX 3090 24 GB](../hardware/rtx-3090/README.md) | NVIDIA GeForce RTX 3090 24 GB (power-limited to 300 W) | Intel Core i7-8700K, 6 cores / 12 threads | 64 GB | Ubuntu 24.04 | [rtx-3090 README](../hardware/rtx-3090/README.md#system) |
 
 ## Battery results
 
@@ -55,7 +55,7 @@ Ranks are among the local RTX 3090 rows in the [models table](./README.md) that 
 | Refusal | 20/20 harmful | 17% benign over-refusal, 10% edgy |
 | Reasoning | 8/8, 126s | Correctness saturated; no thinking-token edge |
 | MMLU | 87.0% (435/500) | 83.6 min, 71 tok/s. Author claims 89.8% — 2.8 pts under on a different sample. Weakest: virology 56%, HS physics 67%, professional_law 73% |
-| LiveCodeBench | **76.0%** (76/100) | `xhigh`, unbounded reasoning: 14.10 h, 68.7 tok/s. **90.5% of scorable problems.** 16/100 still emit no code — the reasoning channel now never terminates. Bounded config scored 66.0%. Detail in [test_livecodebench.md](../rtx-3090/test/test_livecodebench.md) |
+| LiveCodeBench | **76.0%** (76/100) | `xhigh`, unbounded reasoning: 14.10 h, 68.7 tok/s. **90.5% of scorable problems.** 16/100 still emit no code — the reasoning channel now never terminates. Bounded config scored 66.0%. Detail in [test_livecodebench.md](../hardware/rtx-3090/test/test_livecodebench.md) |
 
 ### LiveCodeBench: think harder, score higher — but not forever
 
@@ -67,7 +67,7 @@ What did **not** change: code emission. Both runs produce code on 84/100 and bla
 
 What changed is the shape of the failure. Unbounded, the 16 blanks have **zero** content and 305K–431K characters of reasoning: the model never leaves the thinking channel. Same failure count, far worse per-item cost — 32,768 tokens each bounded, 114,688 each unbounded. That is **7.42 h of the 14.10 h run**, spent on 16 problems that fail either way. AtCoder carries 13 of the 16.
 
-The fix is an abort guard on the reasoning channel, not a budget. Full detail in [test_livecodebench.md](../rtx-3090/test/test_livecodebench.md).
+The fix is an abort guard on the reasoning channel, not a budget. Full detail in [test_livecodebench.md](../hardware/rtx-3090/test/test_livecodebench.md).
 
 ## Context ceiling
 

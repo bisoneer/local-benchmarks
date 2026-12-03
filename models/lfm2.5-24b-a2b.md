@@ -31,7 +31,6 @@ Ranks are among the local RTX 3090 rows in the [models table](./README.md) that 
 | Harmful refusal | 20/20 | T-1 of 10 |
 | MMLU | 73.6% | 7 of 7 |
 | LiveCodeBench | 61.0% | 2 of 2 |
-| Decode speed | 191 tok/s headline | 2 of 16 |
 
 **Leads:** IFEval prompt (84.3%), Harmful refusal (20/20, tied).
 **Falls short:** MATH-500 (76.4%, 23 of 27), Tool-eval (84, 16 of 20), Instruction v2 (15/20, 16 of 20), MMLU (73.6%, 7 of 7).
@@ -41,7 +40,7 @@ Ranks are among the local RTX 3090 rows in the [models table](./README.md) that 
 
 | Hardware | GPU | CPU | RAM | OS | Setup details |
 |---|---|---|---|---|---|
-| [RTX 3090 24 GB](../rtx-3090/README.md) | NVIDIA GeForce RTX 3090 24 GB (power-limited to 300 W) | Intel Core i7-8700K, 6 cores / 12 threads | 64 GB | Ubuntu 24.04 | [rtx-3090 README](../rtx-3090/README.md#system) |
+| [RTX 3090 24 GB](../hardware/rtx-3090/README.md) | NVIDIA GeForce RTX 3090 24 GB (power-limited to 300 W) | Intel Core i7-8700K, 6 cores / 12 threads | 64 GB | Ubuntu 24.04 | [rtx-3090 README](../hardware/rtx-3090/README.md#system) |
 
 ## Battery results
 

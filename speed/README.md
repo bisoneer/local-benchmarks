@@ -9,6 +9,7 @@ Decode ranks every model that has a speed figure. Prefill ranks only the models 
 
 ## How to read the rankings
 
+- **Bold** marks the top three rows of each ranked table (ties at 3rd are included).
 - **Headline decode** is the figure on each model page, measured during that model's battery run. Configs differ: speculative decode on or off, quant, context size, engine. Read the columns beside the rank before comparing two rows. A speculating model and a plain one are not on equal footing.
 - **Ranges** (for example 140-186) are what the page reported. Rank uses the middle of the range.
 - **32K table** is the only like-for-like view. Two tests supply it, with different decode lengths (200 tokens for the spec-decode test, 1,024 for ctxspeed), so decode there is close but not identical.
@@ -17,15 +18,15 @@ Decode ranks every model that has a speed figure. Prefill ranks only the models 
 
 ## RTX 3090 24 GB
 
-Setup and power notes: [RTX 3090 24 GB README](../rtx-3090/README.md#system).
+Setup and power notes: [RTX 3090 24 GB README](../hardware/rtx-3090/README.md#system).
 
 ### Decode, ranked by the headline figure on each model page
 
 | Rank | Model | Decode tok/s | Engine | Quant | Speculation | Context | Source |
 |---|---|---|---|---|---|---|---|
-| 1 | Inkling 2 Mini (FITQ) | **338** | TensorFold (FITQ) | FITQ 2.89 bpw | drafter on | 131,072 | [inkling-2-mini-fitq.md](../models/inkling-2-mini-fitq.md) |
-| 2 | LFM2.5-24B-A2B | **191** | llama.cpp (mainline) | Q4_K_M | none | 131,072 | [lfm2.5-24b-a2b.md](../models/lfm2.5-24b-a2b.md) |
-| 3 | Spark-X2.5-4B | **185** | llama.cpp b10828+ | Q4_K_M | not stated | 65,536 | [spark-x2.5-4b.md](../models/spark-x2.5-4b.md) |
+| **1** | **Inkling 2 Mini (FITQ)** | **338** | TensorFold (FITQ) | FITQ 2.89 bpw | drafter on | 131,072 | [inkling-2-mini-fitq.md](../models/inkling-2-mini-fitq.md) |
+| **2** | **LFM2.5-24B-A2B** | **191** | llama.cpp (mainline) | Q4_K_M | none | 131,072 | [lfm2.5-24b-a2b.md](../models/lfm2.5-24b-a2b.md) |
+| **3** | **Spark-X2.5-4B** | **185** | llama.cpp b10828+ | Q4_K_M | not stated | 65,536 | [spark-x2.5-4b.md](../models/spark-x2.5-4b.md) |
 | 4 | Inkling 2 Mini | **173** | Project Maya ik2 | UD-Q4_K_XL | drafter on | 131,072 | [inkling-2-mini-maya.md](../models/inkling-2-mini-maya.md) |
 | 5 | Nemotron Cascade 2 30B A3B | **140-186** | llama.cpp | Q3_K_M | not stated | 32,768 | [nemotron-cascade-2-30b.md](../models/nemotron-cascade-2-30b.md) |
 | 6 | Qwen3.8-27B EXL3 | **105** | exllamav3 | EXL3 3.5bpw | not stated | not stated | [exl3-qwen3.8-27b.md](../models/exl3-qwen3.8-27b.md) |
@@ -60,12 +61,12 @@ Setup and power notes: [RTX 3090 24 GB README](../rtx-3090/README.md#system).
 
 | Prefill rank | Model | Prefill tok/s | Decode tok/s | Decode rank | Speculation | Source |
 |---|---|---|---|---|---|---|
-| 1 | Inkling 2 Mini (256K window) | **7,489** | 178 | 1 | drafter on | [test_context-depth-speed.md](../rtx-3090/test/test_context-depth-speed.md) |
-| 2 | Inkling 2 Mini (240K window) | **2,026** | 110 | 2 | drafter on | [test_context-depth-speed.md](../rtx-3090/test/test_context-depth-speed.md) |
-| 3 | GSQ-RCO IQ3_S (baseline) | **1,128** | 34.6 | 6 | none | [test_spec-decode-mtp-vs-dflash.md](../rtx-3090/test/test_spec-decode-mtp-vs-dflash.md) |
-| 4 | GSQ-RCO IQ3_S (MTP) | **1,064** | 80.1 | 5 | MTP | [test_spec-decode-mtp-vs-dflash.md](../rtx-3090/test/test_spec-decode-mtp-vs-dflash.md) |
-| 5 | GSQ-RCO IQ3_S (DFlash2) | **1,010** | 83.4 | 3 | DFlash2 | [test_spec-decode-mtp-vs-dflash.md](../rtx-3090/test/test_spec-decode-mtp-vs-dflash.md) |
-| 6 | Inkling 2 Mini (1M window) | **743** | 83.2 | 4 | drafter on | [test_context-depth-speed.md](../rtx-3090/test/test_context-depth-speed.md) |
+| **1** | **Inkling 2 Mini (256K window)** | **7,489** | 178 | **1** | drafter on | [test_context-depth-speed.md](../hardware/rtx-3090/test/test_context-depth-speed.md) |
+| **2** | **Inkling 2 Mini (240K window)** | **2,026** | 110 | **2** | drafter on | [test_context-depth-speed.md](../hardware/rtx-3090/test/test_context-depth-speed.md) |
+| **3** | **GSQ-RCO IQ3_S (baseline)** | **1,128** | 34.6 | **6** | none | [test_spec-decode-mtp-vs-dflash.md](../hardware/rtx-3090/test/test_spec-decode-mtp-vs-dflash.md) |
+| 4 | GSQ-RCO IQ3_S (MTP) | **1,064** | 80.1 | 5 | MTP | [test_spec-decode-mtp-vs-dflash.md](../hardware/rtx-3090/test/test_spec-decode-mtp-vs-dflash.md) |
+| **5** | **GSQ-RCO IQ3_S (DFlash2)** | **1,010** | 83.4 | **3** | DFlash2 | [test_spec-decode-mtp-vs-dflash.md](../hardware/rtx-3090/test/test_spec-decode-mtp-vs-dflash.md) |
+| 6 | Inkling 2 Mini (1M window) | **743** | 83.2 | 4 | drafter on | [test_context-depth-speed.md](../hardware/rtx-3090/test/test_context-depth-speed.md) |
 
 ### Prefill measured at other depths (not ranked)
 
@@ -77,13 +78,13 @@ Setup and power notes: [RTX 3090 24 GB README](../rtx-3090/README.md#system).
 
 ## 2x RTX 3080 20 GB (modded)
 
-Setup and power notes: [2x RTX 3080 20 GB (modded) README](../rtx-3080-20gb-dual-mod/README.md#system).
+Setup and power notes: [2x RTX 3080 20 GB (modded) README](../hardware/rtx-3080-20gb-dual-mod/README.md#system).
 
 ### Decode, ranked by the headline figure on each model page
 
 | Rank | Model | Decode tok/s | Engine | Quant | Speculation | Context | Source |
 |---|---|---|---|---|---|---|---|
-| 1 | Qwen3.8-Flash-Next | **100-165** | Strata 0.1.57 | IQ3_XXS | DFlash2 | 65,536 | [qwen3.8-flash-next-gsq-rco.md](../models/qwen3.8-flash-next-gsq-rco.md) |
+| **1** | **Qwen3.8-Flash-Next** | **100-165** | Strata 0.1.57 | IQ3_XXS | DFlash2 | 65,536 | [qwen3.8-flash-next-gsq-rco.md](../models/qwen3.8-flash-next-gsq-rco.md) |
 
 - **Qwen3.8-Flash-Next:** Full battery range; IFEval leg 105.4 tok/s.
 
@@ -102,4 +103,4 @@ Every model indexed on this hardware has at least one speed figure.
 
 ## Where the data comes from
 
-[speed.csv](speed.csv) holds one measured fact per row, each with the page it was read from. [build.py](build.py) turns it into this page: `python3 -I speed/build.py` writes it and `python3 -I speed/build.py --check` fails if the page is stale. Full depth curves live in the [context-depth speed test](../rtx-3090/test/test_context-depth-speed.md) and the [MTP vs DFlash2 test](../rtx-3090/test/test_spec-decode-mtp-vs-dflash.md).
+[speed.csv](speed.csv) holds one measured fact per row, each with the page it was read from. [build.py](build.py) turns it into this page: `python3 -I speed/build.py` writes it and `python3 -I speed/build.py --check` fails if the page is stale. Full depth curves live in the [context-depth speed test](../hardware/rtx-3090/test/test_context-depth-speed.md) and the [MTP vs DFlash2 test](../hardware/rtx-3090/test/test_spec-decode-mtp-vs-dflash.md).
