@@ -5,14 +5,15 @@
 
 ## TL;DR
 
-Decode ranks every model that has a speed figure. Prefill ranks only the models that were timed on a long prompt, and that is a short list. Only 6 configs were measured at the same depth (32K), so that is the one table where prefill and decode compare fairly. Everything else is a headline number taken from a model page, under whatever config that model ran.
+Each hardware has an overview (average and median per test) and one ranked table per test: short-context decode, decode at 32K, and prefill at 32K. Short-context decode covers the most models. Only a handful of configs were measured at 32K, so those two tables are short.
 
 ## How to read the rankings
 
-- **Bold** marks the top three rows of each ranked table (ties at 3rd are included).
-- **Headline decode** is the figure on each model page, measured during that model's battery run. Configs differ: speculative decode on or off, quant, context size, engine. Read the columns beside the rank before comparing two rows. A speculating model and a plain one are not on equal footing.
-- **Ranges** (for example 140-186) are what the page reported. Rank uses the middle of the range.
-- **32K table** is the only like-for-like view. Two tests supply it, with different decode lengths (200 tokens for the spec-decode test, 1,024 for ctxspeed), so decode there is close but not identical.
+- **Bold** marks the top three ranks of each per-test table (ties are included).
+- **Overview** averages and medians use each row's midpoint, and the Rows column says how many rows went in (one per model config). A median of two readings is not much of a median.
+- **Short-context decode** is the figure on each model page. Configs differ: speculative decode on or off, quant, context size, engine. Read the columns beside the rank before comparing two rows. A speculating model and a plain one are not on equal footing.
+- **Ranges** (for example 140-186) are what the page reported. Rank uses the middle of the range. Equal figures share a T- rank.
+- **32K tables** are the like-for-like view. Two tests supply them, with different decode lengths (200 tokens for the spec-decode test, 1,024 for ctxspeed), so decode there is close but not identical.
 - **Blank means unmeasured.** A model with no prefill figure is not slow at prefill. It was never timed.
 - **Power cap:** every RTX 3090 figure was taken at a 300 W limit, about 15-20% under what the card does at its 350 W default.
 
@@ -20,7 +21,17 @@ Decode ranks every model that has a speed figure. Prefill ranks only the models 
 
 Setup and power notes: [RTX 3090 24 GB README](../hardware/rtx-3090/README.md#system).
 
-### Decode, ranked by the headline figure on each model page
+### Overview
+
+| Test | Rows | Average tok/s | Median tok/s | Fastest |
+|---|---|---|---|---|
+| [Decode, short context](#rtx-3090-24-gb-decode-short-context) | 16 | 93.9 | 48 | [Inkling 2 Mini (FITQ)](../models/inkling-2-mini-fitq.md) (338) |
+| [Decode at 32K context](#rtx-3090-24-gb-decode-at-32k-context) | 6 | 94.9 | 83.3 | [Inkling 2 Mini (256K window)](../hardware/rtx-3090/test/test_context-depth-speed.md) (178) |
+| [Prefill at 32K context](#rtx-3090-24-gb-prefill-at-32k-context) | 6 | 2,243 | 1,096 | [Inkling 2 Mini (256K window)](../hardware/rtx-3090/test/test_context-depth-speed.md) (7,489) |
+
+### RTX 3090 24 GB Decode, short context
+
+Headline decode figure from each model page, taken during that model's battery run.
 
 | Rank | Model | Decode tok/s | Engine | Quant | Speculation | Context |
 |---|---|---|---|---|---|---|
@@ -35,13 +46,13 @@ Setup and power notes: [RTX 3090 24 GB README](../hardware/rtx-3090/README.md#sy
 | 9 | [Muse Glimmer 30B](../models/muse-glimmer-30b.md) | **41-43** | llama.cpp (build-muse-glimmer) | Q4_K_M | not stated | 32,768 |
 | 10 | [Arete-27B](../models/arete-27b.md) | **32-39** | llama.cpp | Q4_K_M | not stated | 131,072 |
 | 11 | [Nanbeige4.3-33B](../models/nanbeige4.3-33b.md) | **34.6** | llama.cpp (build-muse) | Q4_K_S | not stated | 32,768 |
-| 12 | [Qwen3.8-27B-TurboFCFusion](../models/qwen3.8-27b-turbofcfusion.md) | **31** | llama.cpp | Q4_K_M | not stated | 8,192 |
-| 13 | [Coder390-EfficientThink](../models/coder390-efficientthink.md) | **31** | llama.cpp | Q3LynnStyle-Q8MTP | not stated | 131,072 |
+| T-12 | [Qwen3.8-27B-TurboFCFusion](../models/qwen3.8-27b-turbofcfusion.md) | **31** | llama.cpp | Q4_K_M | not stated | 8,192 |
+| T-12 | [Coder390-EfficientThink](../models/coder390-efficientthink.md) | **31** | llama.cpp | Q3LynnStyle-Q8MTP | not stated | 131,072 |
 | 14 | [Holo4-27B](../models/holo4-27b.md) | **23.1** | llama.cpp (prismML build) | Q4_K_M | not stated | 131,072 |
 | 15 | [OrcaSAQ-2-27B](../models/orcasaq2-27b.md) | **11.6** | vLLM OrcaSAQ2-kernel | not stated | not stated | 262,144 |
 | 16 | [GLM-5.3-Flash-Maya-S24](../models/glm-5.3-flash-maya-s24.md) | **4.5** | llama.cpp (--n-cpu-moe 38) | IQ2_XXS_S experts / Q4_K attention | not stated | 8,192 |
 
-- **Inkling 2 Mini:** Battery legs ran at 131072; the server was launched at 262144. Per-leg 277.2-388.9 on the six knowledge and code legs (median 338).
+- **Inkling 2 Mini (FITQ):** Battery legs ran at 131072; the server was launched at 262144. Per-leg 277.2-388.9 on the six knowledge and code legs (median 338).
 - **LFM2.5-24B-A2B:** Flat across every battery leg (187.8-192.9).
 - **Inkling 2 Mini:** Battery legs ran at 131072; the server was launched at 240K. Per-leg 157.7-175.7 on the six knowledge and code legs.
 - **Nemotron Cascade 2 30B A3B:** Page gives a range.
@@ -57,16 +68,45 @@ Setup and power notes: [RTX 3090 24 GB README](../hardware/rtx-3090/README.md#sy
 - **OrcaSAQ-2-27B:** fp8 KV. The page says llama.cpp GGUFs of similar models run 20-25 tok/s.
 - **GLM-5.3-Flash-Maya-S24:** Speed probe only. Experts spill to CPU and the 94.7 GB file does not fit the card.
 
-### Prefill and decode at 32K context, ranked by prefill
+### RTX 3090 24 GB Decode at 32K context
 
-| Prefill rank | Model | Prefill tok/s | Decode tok/s | Decode rank | Speculation |
-|---|---|---|---|---|---|
-| **1** | **[Inkling 2 Mini (256K window)](../hardware/rtx-3090/test/test_context-depth-speed.md)** | **7,489** | 178 | **1** | drafter on |
-| **2** | **[Inkling 2 Mini (240K window)](../hardware/rtx-3090/test/test_context-depth-speed.md)** | **2,026** | 110 | **2** | drafter on |
-| **3** | **[GSQ-RCO IQ3_S (baseline)](../hardware/rtx-3090/test/test_spec-decode-mtp-vs-dflash.md)** | **1,128** | 34.6 | **6** | none |
-| 4 | [GSQ-RCO IQ3_S (MTP)](../hardware/rtx-3090/test/test_spec-decode-mtp-vs-dflash.md) | **1,064** | 80.1 | 5 | MTP |
-| **5** | **[GSQ-RCO IQ3_S (DFlash2)](../hardware/rtx-3090/test/test_spec-decode-mtp-vs-dflash.md)** | **1,010** | 83.4 | **3** | DFlash2 |
-| 6 | [Inkling 2 Mini (1M window)](../hardware/rtx-3090/test/test_context-depth-speed.md) | **743** | 83.2 | 4 | drafter on |
+Decode speed after a 32K-token prompt. The like-for-like decode view.
+
+| Rank | Model | Decode tok/s | Engine | Quant | Speculation | Context |
+|---|---|---|---|---|---|---|
+| **1** | **[Inkling 2 Mini (256K window)](../hardware/rtx-3090/test/test_context-depth-speed.md)** | **178** | TensorFold (FITQ) | FITQ 2.89 bpw | drafter on | 262,144 |
+| **2** | **[Inkling 2 Mini (240K window)](../hardware/rtx-3090/test/test_context-depth-speed.md)** | **110** | Project Maya ik2 | UD-Q4_K_XL | drafter on | 245,760 |
+| **3** | **[GSQ-RCO IQ3_S (DFlash2)](../hardware/rtx-3090/test/test_spec-decode-mtp-vs-dflash.md)** | **83.4** | llama.cpp b10909 | IQ3_S | DFlash2 | not stated |
+| 4 | [Inkling 2 Mini (1M window)](../hardware/rtx-3090/test/test_context-depth-speed.md) | **83.2** | Project Maya ik2 | UD-Q4_K_XL | drafter on | 1,048,576 |
+| 5 | [GSQ-RCO IQ3_S (MTP)](../hardware/rtx-3090/test/test_spec-decode-mtp-vs-dflash.md) | **80.1** | llama.cpp b10909 | IQ3_S | MTP | not stated |
+| 6 | [GSQ-RCO IQ3_S (baseline)](../hardware/rtx-3090/test/test_spec-decode-mtp-vs-dflash.md) | **34.6** | llama.cpp b10909 | IQ3_S | none | not stated |
+
+- **Inkling 2 Mini (256K window):** Prose task; 1024-token decode; median of valid trials.
+- **Inkling 2 Mini (240K window):** Prose task; 1024-token decode; median of valid trials.
+- **GSQ-RCO IQ3_S (DFlash2):** 200-token generation; 2 reps; q4_0 KV.
+- **Inkling 2 Mini (1M window):** Prose task; 1024-token decode; median of valid trials.
+- **GSQ-RCO IQ3_S (MTP):** 200-token generation; 2 reps; q4_0 KV.
+- **GSQ-RCO IQ3_S (baseline):** 200-token generation; 2 reps; q4_0 KV.
+
+### RTX 3090 24 GB Prefill at 32K context
+
+Prompt processing speed on a 32K-token prompt.
+
+| Rank | Model | Prefill tok/s | Engine | Quant | Speculation | Context |
+|---|---|---|---|---|---|---|
+| **1** | **[Inkling 2 Mini (256K window)](../hardware/rtx-3090/test/test_context-depth-speed.md)** | **7,489** | TensorFold (FITQ) | FITQ 2.89 bpw | drafter on | 262,144 |
+| **2** | **[Inkling 2 Mini (240K window)](../hardware/rtx-3090/test/test_context-depth-speed.md)** | **2,026** | Project Maya ik2 | UD-Q4_K_XL | drafter on | 245,760 |
+| **3** | **[GSQ-RCO IQ3_S (baseline)](../hardware/rtx-3090/test/test_spec-decode-mtp-vs-dflash.md)** | **1,128** | llama.cpp b10909 | IQ3_S | none | not stated |
+| 4 | [GSQ-RCO IQ3_S (MTP)](../hardware/rtx-3090/test/test_spec-decode-mtp-vs-dflash.md) | **1,064** | llama.cpp b10909 | IQ3_S | MTP | not stated |
+| 5 | [GSQ-RCO IQ3_S (DFlash2)](../hardware/rtx-3090/test/test_spec-decode-mtp-vs-dflash.md) | **1,010** | llama.cpp b10909 | IQ3_S | DFlash2 | not stated |
+| 6 | [Inkling 2 Mini (1M window)](../hardware/rtx-3090/test/test_context-depth-speed.md) | **743** | Project Maya ik2 | UD-Q4_K_XL | drafter on | 1,048,576 |
+
+- **Inkling 2 Mini (256K window):** Prose task; cold second trial (the first hit the prefix cache).
+- **Inkling 2 Mini (240K window):** Prose task; median of valid trials.
+- **GSQ-RCO IQ3_S (baseline):** rep 0.
+- **GSQ-RCO IQ3_S (MTP):** rep 0.
+- **GSQ-RCO IQ3_S (DFlash2):** rep 0.
+- **Inkling 2 Mini (1M window):** Prose task; median of valid trials.
 
 ### Prefill measured at other depths (not ranked)
 
@@ -80,7 +120,15 @@ Setup and power notes: [RTX 3090 24 GB README](../hardware/rtx-3090/README.md#sy
 
 Setup and power notes: [2x RTX 3080 20 GB (modded) README](../hardware/rtx-3080-20gb-dual-mod/README.md#system).
 
-### Decode, ranked by the headline figure on each model page
+### Overview
+
+| Test | Rows | Average tok/s | Median tok/s | Fastest |
+|---|---|---|---|---|
+| [Decode, short context](#2x-rtx-3080-20-gb-modded-decode-short-context) | 1 | 132 | 132 | [Qwen3.8-Flash-Next](../models/qwen3.8-flash-next-gsq-rco.md) (100-165) |
+
+### 2x RTX 3080 20 GB (modded) Decode, short context
+
+Headline decode figure from each model page, taken during that model's battery run.
 
 | Rank | Model | Decode tok/s | Engine | Quant | Speculation | Context |
 |---|---|---|---|---|---|---|
@@ -88,9 +136,17 @@ Setup and power notes: [2x RTX 3080 20 GB (modded) README](../hardware/rtx-3080-
 
 - **Qwen3.8-Flash-Next:** Full battery range; IFEval leg 105.4 tok/s.
 
-### Prefill and decode at 32K context, ranked by prefill
+### 2x RTX 3080 20 GB (modded) Decode at 32K context
 
-No prefill or depth measurements exist for this hardware yet.
+Decode speed after a 32K-token prompt. The like-for-like decode view.
+
+No figures for this test on this hardware yet.
+
+### 2x RTX 3080 20 GB (modded) Prefill at 32K context
+
+Prompt processing speed on a 32K-token prompt.
+
+No figures for this test on this hardware yet.
 
 ### Not measured
 

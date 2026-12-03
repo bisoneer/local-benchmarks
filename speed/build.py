@@ -5,6 +5,7 @@ from __future__ import annotations
 import argparse
 import csv
 import re
+import statistics
 import sys
 from dataclasses import dataclass
 from pathlib import Path
@@ -50,7 +51,6 @@ EXCLUDED = {
 }
 
 # Hardware-first sections where depth tables do not apply yet.
-NO_DEPTH_DATA_TEXT = "No prefill or depth measurements exist for this hardware yet."
 
 
 @dataclass(frozen=True)
@@ -182,63 +182,90 @@ def load_indexed_models(path: Path) -> list[IndexedModel]:
     return models
 
 
-def render_headline_decode(measurements: list[Measurement], hardware: str) -> list[str]:
-    """Render the ranked headline decode table for one hardware."""
-    rows = sorted(
-        (m for m in measurements if m.hardware == hardware and m.metric == METRIC_DECODE and m.depth_tokens is None),
+@dataclass(frozen=True)
+class SpeedTest:
+    """One speed test: a metric at a depth (None means short context)."""
+
+    slug: str
+    title: str
+    metric: str
+    depth_tokens: int | None
+    blurb: str
+
+
+SPEED_TESTS = (
+    SpeedTest("decode", "Decode, short context", METRIC_DECODE, None,
+              "Headline decode figure from each model page, taken during that model's battery run."),
+    SpeedTest("decode-32k", f"Decode at {COMPARISON_DEPTH_LABEL} context", METRIC_DECODE, COMPARISON_DEPTH_TOKENS,
+              f"Decode speed after a {COMPARISON_DEPTH_LABEL}-token prompt. The like-for-like decode view."),
+    SpeedTest("prefill-32k", f"Prefill at {COMPARISON_DEPTH_LABEL} context", METRIC_PREFILL, COMPARISON_DEPTH_TOKENS,
+              f"Prompt processing speed on a {COMPARISON_DEPTH_LABEL}-token prompt."),
+)
+
+
+def test_rows(measurements: list[Measurement], hardware: str, test: SpeedTest) -> list[Measurement]:
+    """Measurements for one test on one hardware, fastest first."""
+    return sorted(
+        (m for m in measurements
+         if m.hardware == hardware and m.metric == test.metric and m.depth_tokens == test.depth_tokens),
         key=lambda m: m.midpoint,
         reverse=True,
     )
-    if not rows:
-        return ["No headline decode figures for this hardware."]
-    lines = [
-        "| Rank | Model | Decode tok/s | Engine | Quant | Speculation | Context |",
-        "|---|---|---|---|---|---|---|",
-    ]
-    for rank, m in enumerate(rows, start=1):
-        # bold top 3 by rank, including any row tied at 3rd
-        tie = rank > 3 and format_range(m) == format_range(rows[2])
-        hl = "**" if rank <= 3 or tie else ""
-        lines.append(
-            f"| {hl}{rank}{hl} | {hl}{model_link(m.label, m.source)}{hl} | **{format_range(m)}** | {m.engine} | {m.quant} | {m.speculation} "
-            f"| {format_context(m.context)} |"
-        )
-    notes = [f"- **{m.model}:** {m.note}." for m in rows if m.note]
-    return lines + [""] + notes
 
 
-def render_depth_table(measurements: list[Measurement], hardware: str) -> list[str]:
-    """Render prefill and decode at the shared comparison depth, ranked by prefill."""
-    at_depth = [
-        m for m in measurements
-        if m.hardware == hardware and m.depth_tokens == COMPARISON_DEPTH_TOKENS
-    ]
-    prefill = {(m.model_key, m.config): m for m in at_depth if m.metric == METRIC_PREFILL}
-    decode = {(m.model_key, m.config): m for m in at_depth if m.metric == METRIC_DECODE}
-    keys = sorted(prefill.keys() & decode.keys(), key=lambda k: prefill[k].midpoint, reverse=True)
-    if not keys:
-        return [NO_DEPTH_DATA_TEXT]
-    decode_rank = {
-        key: position
-        for position, key in enumerate(sorted(keys, key=lambda k: decode[k].midpoint, reverse=True), start=1)
-    }
+def rank_rows(rows: list[Measurement]) -> list[tuple[str, bool]]:
+    """Competition ranks for rows sorted fastest first: (display rank, is top 3). Ties share a T- rank."""
+    ranks: list[tuple[str, bool]] = []
+    for row in rows:
+        rank = 1 + sum(1 for other in rows if other.midpoint > row.midpoint)
+        tied = sum(1 for other in rows if other.midpoint == row.midpoint) > 1
+        ranks.append((f"T-{rank}" if tied else str(rank), rank <= 3))
+    return ranks
+
+
+def render_overview(measurements: list[Measurement], hardware: str) -> list[str]:
+    """Render one summary row per test: how many readings, average, median, fastest."""
     lines = [
-        "| Prefill rank | Model | Prefill tok/s | Decode tok/s | Decode rank | Speculation |",
-        "|---|---|---|---|---|---|",
+        "| Test | Rows | Average tok/s | Median tok/s | Fastest |",
+        "|---|---|---|---|---|",
     ]
-    for position, key in enumerate(keys, start=1):
-        pre, dec = prefill[key], decode[key]
-        # bold top 3 on either the prefill or the decode rank (ties at 3rd included)
-        pre_top = position <= 3 or (position > 3 and pre.midpoint == prefill[keys[2]].midpoint)
-        dec_top = decode_rank[key] <= 3 or (decode_rank[key] > 3 and dec.midpoint == sorted(
-            decode[k].midpoint for k in keys
-        )[-3])
-        hl = "**" if pre_top or dec_top else ""
+    for test in SPEED_TESTS:
+        rows = test_rows(measurements, hardware, test)
+        if not rows:
+            continue
+        values = [m.midpoint for m in rows]
+        fastest = rows[0]
         lines.append(
-            f"| {hl}{position}{hl} | {hl}{model_link(pre.label, pre.source)}{hl} | **{format_range(pre)}** | {format_range(dec)} "
-            f"| {hl}{decode_rank[key]}{hl} | {pre.speculation} |"
+            f"| [{test.title}](#{anchor_for(hardware, test)}) | {len(rows)} | {format_number(round(statistics.mean(values), 1))} "
+            f"| {format_number(round(statistics.median(values), 1))} | {model_link(fastest.label, fastest.source)} ({format_range(fastest)}) |"
         )
     return lines
+
+
+def anchor_for(hardware: str, test: SpeedTest) -> str:
+    """GitHub-style anchor for a per-hardware test heading."""
+    text = f"{HARDWARE[hardware]['title']} {test.title}".lower()
+    text = re.sub(r"[^a-z0-9 -]", "", text)
+    return text.replace(" ", "-")
+
+
+def render_test_table(measurements: list[Measurement], hardware: str, test: SpeedTest) -> list[str]:
+    """Render one ranked per-test table with the top 3 in bold."""
+    rows = test_rows(measurements, hardware, test)
+    if not rows:
+        return ["No figures for this test on this hardware yet."]
+    lines = [
+        f"| Rank | Model | {test.metric.capitalize()} tok/s | Engine | Quant | Speculation | Context |",
+        "|---|---|---|---|---|---|---|",
+    ]
+    for m, (rank, top) in zip(rows, rank_rows(rows)):
+        hl = "**" if top else ""
+        lines.append(
+            f"| {hl}{rank}{hl} | {hl}{model_link(m.label, m.source)}{hl} | **{format_range(m)}** | {m.engine} "
+            f"| {m.quant} | {m.speculation} | {format_context(m.context)} |"
+        )
+    notes = [f"- **{m.label}:** {m.note}." for m in rows if m.note]
+    return lines + ([""] + notes if notes else [])
 
 
 def render_other_prefill(measurements: list[Measurement], hardware: str) -> list[str]:
@@ -277,13 +304,14 @@ def render_not_measured(
 def render_hardware_section(
     measurements: list[Measurement], indexed: list[IndexedModel], hardware: str
 ) -> list[str]:
-    """Render one hardware's full section."""
+    """Render one hardware's full section: overview, then one table per test."""
     info = HARDWARE[hardware]
     lines = [f"## {info['title']}", "", f"Setup and power notes: [{info['title']} README]({info['readme']}#system).", ""]
-    lines += ["### Decode, ranked by the headline figure on each model page", ""]
-    lines += render_headline_decode(measurements, hardware) + [""]
-    lines += [f"### Prefill and decode at {COMPARISON_DEPTH_LABEL} context, ranked by prefill", ""]
-    lines += render_depth_table(measurements, hardware) + [""]
+    lines += ["### Overview", ""]
+    lines += render_overview(measurements, hardware) + [""]
+    for test in SPEED_TESTS:
+        lines += [f"### {info['title']} {test.title}", "", test.blurb, ""]
+        lines += render_test_table(measurements, hardware, test) + [""]
     lines += render_other_prefill(measurements, hardware)
     lines += ["### Not measured", ""]
     lines += render_not_measured(measurements, indexed, hardware) + [""]
@@ -299,10 +327,6 @@ def render_excluded() -> list[str]:
 
 def render_page(measurements: list[Measurement], indexed: list[IndexedModel]) -> str:
     """Render the whole speed page."""
-    comparison_rows = len({
-        (m.model_key, m.config) for m in measurements
-        if m.depth_tokens == COMPARISON_DEPTH_TOKENS and m.metric == METRIC_PREFILL
-    })
     lines = [
         "<!-- Generated by speed/build.py from speed/speed.csv. Edit the CSV, not this file. -->",
         "# Speed",
@@ -311,17 +335,18 @@ def render_page(measurements: list[Measurement], indexed: list[IndexedModel]) ->
         "",
         "## TL;DR",
         "",
-        "Decode ranks every model that has a speed figure. Prefill ranks only the models that were timed on a long prompt, and that is a short list. "
-        f"Only {comparison_rows} configs were measured at the same depth ({COMPARISON_DEPTH_LABEL}), so that is the one table where prefill and decode compare fairly. "
-        "Everything else is a headline number taken from a model page, under whatever config that model ran.",
+        "Each hardware has an overview (average and median per test) and one ranked table per test: short-context decode, "
+        f"decode at {COMPARISON_DEPTH_LABEL}, and prefill at {COMPARISON_DEPTH_LABEL}. Short-context decode covers the most models. "
+        f"Only a handful of configs were measured at {COMPARISON_DEPTH_LABEL}, so those two tables are short.",
         "",
         "## How to read the rankings",
         "",
-        "- **Bold** marks the top three rows of each ranked table (ties at 3rd are included).",
-        "- **Headline decode** is the figure on each model page, measured during that model's battery run. Configs differ: speculative decode on or off, quant, context size, engine. "
+        "- **Bold** marks the top three ranks of each per-test table (ties are included).",
+        "- **Overview** averages and medians use each row's midpoint, and the Rows column says how many rows went in (one per model config). A median of two readings is not much of a median.",
+        "- **Short-context decode** is the figure on each model page. Configs differ: speculative decode on or off, quant, context size, engine. "
         "Read the columns beside the rank before comparing two rows. A speculating model and a plain one are not on equal footing.",
-        "- **Ranges** (for example 140-186) are what the page reported. Rank uses the middle of the range.",
-        f"- **{COMPARISON_DEPTH_LABEL} table** is the only like-for-like view. Two tests supply it, with different decode lengths "
+        "- **Ranges** (for example 140-186) are what the page reported. Rank uses the middle of the range. Equal figures share a T- rank.",
+        f"- **{COMPARISON_DEPTH_LABEL} tables** are the like-for-like view. Two tests supply them, with different decode lengths "
         "(200 tokens for the spec-decode test, 1,024 for ctxspeed), so decode there is close but not identical.",
         "- **Blank means unmeasured.** A model with no prefill figure is not slow at prefill. It was never timed.",
         "- **Power cap:** every RTX 3090 figure was taken at a 300 W limit, about 15-20% under what the card does at its 350 W default.",
