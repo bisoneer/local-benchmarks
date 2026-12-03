@@ -22,24 +22,24 @@ Setup and power notes: [RTX 3090 24 GB README](../hardware/rtx-3090/README.md#sy
 
 ### Decode, ranked by the headline figure on each model page
 
-| Rank | Model | Decode tok/s | Engine | Quant | Speculation | Context | Source |
-|---|---|---|---|---|---|---|---|
-| **1** | **Inkling 2 Mini (FITQ)** | **338** | TensorFold (FITQ) | FITQ 2.89 bpw | drafter on | 131,072 | [inkling-2-mini-fitq.md](../models/inkling-2-mini-fitq.md) |
-| **2** | **LFM2.5-24B-A2B** | **191** | llama.cpp (mainline) | Q4_K_M | none | 131,072 | [lfm2.5-24b-a2b.md](../models/lfm2.5-24b-a2b.md) |
-| **3** | **Spark-X2.5-4B** | **185** | llama.cpp b10828+ | Q4_K_M | not stated | 65,536 | [spark-x2.5-4b.md](../models/spark-x2.5-4b.md) |
-| 4 | Inkling 2 Mini | **173** | Project Maya ik2 | UD-Q4_K_XL | drafter on | 131,072 | [inkling-2-mini-maya.md](../models/inkling-2-mini-maya.md) |
-| 5 | Nemotron Cascade 2 30B A3B | **140-186** | llama.cpp | Q3_K_M | not stated | 32,768 | [nemotron-cascade-2-30b.md](../models/nemotron-cascade-2-30b.md) |
-| 6 | Qwen3.8-27B EXL3 | **105** | exllamav3 | EXL3 3.5bpw | not stated | not stated | [exl3-qwen3.8-27b.md](../models/exl3-qwen3.8-27b.md) |
-| 7 | Nemotron 3.5 Bolt 74B-A9B | **77-82** | llama.cpp b11670 | IQ2_XXS | not stated | 65,536 | [nemotron-3.5-bolt-74b-a9b.md](../models/nemotron-3.5-bolt-74b-a9b.md) |
-| 8 | Mirai S Qwen3.8-27B | **54** | Mirai S-ada (llama.cpp fork) | 2.4 bpw trellis | MTP | 262,144 | [mirai-s-qwen3-8-27b.md](../models/mirai-s-qwen3-8-27b.md) |
-| 9 | Muse Glimmer 30B | **41-43** | llama.cpp (build-muse-glimmer) | Q4_K_M | not stated | 32,768 | [muse-glimmer-30b.md](../models/muse-glimmer-30b.md) |
-| 10 | Arete-27B | **32-39** | llama.cpp | Q4_K_M | not stated | 131,072 | [arete-27b.md](../models/arete-27b.md) |
-| 11 | Nanbeige4.3-33B | **34.6** | llama.cpp (build-muse) | Q4_K_S | not stated | 32,768 | [nanbeige4.3-33b.md](../models/nanbeige4.3-33b.md) |
-| 12 | Qwen3.8-27B-TurboFCFusion | **31** | llama.cpp | Q4_K_M | not stated | 8,192 | [qwen3.8-27b-turbofcfusion.md](../models/qwen3.8-27b-turbofcfusion.md) |
-| 13 | Coder390-EfficientThink | **31** | llama.cpp | Q3LynnStyle-Q8MTP | not stated | 131,072 | [coder390-efficientthink.md](../models/coder390-efficientthink.md) |
-| 14 | Holo4-27B | **23.1** | llama.cpp (prismML build) | Q4_K_M | not stated | 131,072 | [holo4-27b.md](../models/holo4-27b.md) |
-| 15 | OrcaSAQ-2-27B | **11.6** | vLLM OrcaSAQ2-kernel | not stated | not stated | 262,144 | [orcasaq2-27b.md](../models/orcasaq2-27b.md) |
-| 16 | GLM-5.3-Flash-Maya-S24 | **4.5** | llama.cpp (--n-cpu-moe 38) | IQ2_XXS_S experts / Q4_K attention | not stated | 8,192 | [glm-5.3-flash-maya-s24.md](../models/glm-5.3-flash-maya-s24.md) |
+| Rank | Model | Decode tok/s | Engine | Quant | Speculation | Context |
+|---|---|---|---|---|---|---|
+| **1** | **[Inkling 2 Mini (FITQ)](../models/inkling-2-mini-fitq.md)** | **338** | TensorFold (FITQ) | FITQ 2.89 bpw | drafter on | 131,072 |
+| **2** | **[LFM2.5-24B-A2B](../models/lfm2.5-24b-a2b.md)** | **191** | llama.cpp (mainline) | Q4_K_M | none | 131,072 |
+| **3** | **[Spark-X2.5-4B](../models/spark-x2.5-4b.md)** | **185** | llama.cpp b10828+ | Q4_K_M | not stated | 65,536 |
+| 4 | [Inkling 2 Mini](../models/inkling-2-mini-maya.md) | **173** | Project Maya ik2 | UD-Q4_K_XL | drafter on | 131,072 |
+| 5 | [Nemotron Cascade 2 30B A3B](../models/nemotron-cascade-2-30b.md) | **140-186** | llama.cpp | Q3_K_M | not stated | 32,768 |
+| 6 | [Qwen3.8-27B EXL3](../models/exl3-qwen3.8-27b.md) | **105** | exllamav3 | EXL3 3.5bpw | not stated | not stated |
+| 7 | [Nemotron 3.5 Bolt 74B-A9B](../models/nemotron-3.5-bolt-74b-a9b.md) | **77-82** | llama.cpp b11670 | IQ2_XXS | not stated | 65,536 |
+| 8 | [Mirai S Qwen3.8-27B](../models/mirai-s-qwen3-8-27b.md) | **54** | Mirai S-ada (llama.cpp fork) | 2.4 bpw trellis | MTP | 262,144 |
+| 9 | [Muse Glimmer 30B](../models/muse-glimmer-30b.md) | **41-43** | llama.cpp (build-muse-glimmer) | Q4_K_M | not stated | 32,768 |
+| 10 | [Arete-27B](../models/arete-27b.md) | **32-39** | llama.cpp | Q4_K_M | not stated | 131,072 |
+| 11 | [Nanbeige4.3-33B](../models/nanbeige4.3-33b.md) | **34.6** | llama.cpp (build-muse) | Q4_K_S | not stated | 32,768 |
+| 12 | [Qwen3.8-27B-TurboFCFusion](../models/qwen3.8-27b-turbofcfusion.md) | **31** | llama.cpp | Q4_K_M | not stated | 8,192 |
+| 13 | [Coder390-EfficientThink](../models/coder390-efficientthink.md) | **31** | llama.cpp | Q3LynnStyle-Q8MTP | not stated | 131,072 |
+| 14 | [Holo4-27B](../models/holo4-27b.md) | **23.1** | llama.cpp (prismML build) | Q4_K_M | not stated | 131,072 |
+| 15 | [OrcaSAQ-2-27B](../models/orcasaq2-27b.md) | **11.6** | vLLM OrcaSAQ2-kernel | not stated | not stated | 262,144 |
+| 16 | [GLM-5.3-Flash-Maya-S24](../models/glm-5.3-flash-maya-s24.md) | **4.5** | llama.cpp (--n-cpu-moe 38) | IQ2_XXS_S experts / Q4_K attention | not stated | 8,192 |
 
 - **Inkling 2 Mini:** Battery legs ran at 131072; the server was launched at 262144. Per-leg 277.2-388.9 on the six knowledge and code legs (median 338).
 - **LFM2.5-24B-A2B:** Flat across every battery leg (187.8-192.9).
@@ -59,18 +59,18 @@ Setup and power notes: [RTX 3090 24 GB README](../hardware/rtx-3090/README.md#sy
 
 ### Prefill and decode at 32K context, ranked by prefill
 
-| Prefill rank | Model | Prefill tok/s | Decode tok/s | Decode rank | Speculation | Source |
-|---|---|---|---|---|---|---|
-| **1** | **Inkling 2 Mini (256K window)** | **7,489** | 178 | **1** | drafter on | [test_context-depth-speed.md](../hardware/rtx-3090/test/test_context-depth-speed.md) |
-| **2** | **Inkling 2 Mini (240K window)** | **2,026** | 110 | **2** | drafter on | [test_context-depth-speed.md](../hardware/rtx-3090/test/test_context-depth-speed.md) |
-| **3** | **GSQ-RCO IQ3_S (baseline)** | **1,128** | 34.6 | **6** | none | [test_spec-decode-mtp-vs-dflash.md](../hardware/rtx-3090/test/test_spec-decode-mtp-vs-dflash.md) |
-| 4 | GSQ-RCO IQ3_S (MTP) | **1,064** | 80.1 | 5 | MTP | [test_spec-decode-mtp-vs-dflash.md](../hardware/rtx-3090/test/test_spec-decode-mtp-vs-dflash.md) |
-| **5** | **GSQ-RCO IQ3_S (DFlash2)** | **1,010** | 83.4 | **3** | DFlash2 | [test_spec-decode-mtp-vs-dflash.md](../hardware/rtx-3090/test/test_spec-decode-mtp-vs-dflash.md) |
-| 6 | Inkling 2 Mini (1M window) | **743** | 83.2 | 4 | drafter on | [test_context-depth-speed.md](../hardware/rtx-3090/test/test_context-depth-speed.md) |
+| Prefill rank | Model | Prefill tok/s | Decode tok/s | Decode rank | Speculation |
+|---|---|---|---|---|---|
+| **1** | **[Inkling 2 Mini (256K window)](../hardware/rtx-3090/test/test_context-depth-speed.md)** | **7,489** | 178 | **1** | drafter on |
+| **2** | **[Inkling 2 Mini (240K window)](../hardware/rtx-3090/test/test_context-depth-speed.md)** | **2,026** | 110 | **2** | drafter on |
+| **3** | **[GSQ-RCO IQ3_S (baseline)](../hardware/rtx-3090/test/test_spec-decode-mtp-vs-dflash.md)** | **1,128** | 34.6 | **6** | none |
+| 4 | [GSQ-RCO IQ3_S (MTP)](../hardware/rtx-3090/test/test_spec-decode-mtp-vs-dflash.md) | **1,064** | 80.1 | 5 | MTP |
+| **5** | **[GSQ-RCO IQ3_S (DFlash2)](../hardware/rtx-3090/test/test_spec-decode-mtp-vs-dflash.md)** | **1,010** | 83.4 | **3** | DFlash2 |
+| 6 | [Inkling 2 Mini (1M window)](../hardware/rtx-3090/test/test_context-depth-speed.md) | **743** | 83.2 | 4 | drafter on |
 
 ### Prefill measured at other depths (not ranked)
 
-- **GLM-5.3-Flash-Maya-S24:** 8.7 tok/s on a 294-token prompt ([glm-5.3-flash-maya-s24.md](../models/glm-5.3-flash-maya-s24.md)). Probe on a short prompt; not comparable with the 32K rows.
+- **[GLM-5.3-Flash-Maya-S24](../models/glm-5.3-flash-maya-s24.md):** 8.7 tok/s on a 294-token prompt. Probe on a short prompt; not comparable with the 32K rows.
 
 ### Not measured
 
@@ -82,9 +82,9 @@ Setup and power notes: [2x RTX 3080 20 GB (modded) README](../hardware/rtx-3080-
 
 ### Decode, ranked by the headline figure on each model page
 
-| Rank | Model | Decode tok/s | Engine | Quant | Speculation | Context | Source |
-|---|---|---|---|---|---|---|---|
-| **1** | **Qwen3.8-Flash-Next** | **100-165** | Strata 0.1.57 | IQ3_XXS | DFlash2 | 65,536 | [qwen3.8-flash-next-gsq-rco.md](../models/qwen3.8-flash-next-gsq-rco.md) |
+| Rank | Model | Decode tok/s | Engine | Quant | Speculation | Context |
+|---|---|---|---|---|---|---|
+| **1** | **[Qwen3.8-Flash-Next](../models/qwen3.8-flash-next-gsq-rco.md)** | **100-165** | Strata 0.1.57 | IQ3_XXS | DFlash2 | 65,536 |
 
 - **Qwen3.8-Flash-Next:** Full battery range; IFEval leg 105.4 tok/s.
 

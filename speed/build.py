@@ -112,9 +112,9 @@ def format_context(context: str) -> str:
     return f"{int(context):,}" if context.isdigit() else context
 
 
-def source_link(source: str) -> str:
-    """Link a repo-relative source path from inside speed/."""
-    return f"[{Path(source).name}](../{source})"
+def model_link(label: str, source: str) -> str:
+    """Link a model label to its repo-relative source page from inside speed/."""
+    return f"[{label}](../{source})"
 
 
 def parse_measurement(row: dict[str, str], line_number: int) -> Measurement:
@@ -192,16 +192,16 @@ def render_headline_decode(measurements: list[Measurement], hardware: str) -> li
     if not rows:
         return ["No headline decode figures for this hardware."]
     lines = [
-        "| Rank | Model | Decode tok/s | Engine | Quant | Speculation | Context | Source |",
-        "|---|---|---|---|---|---|---|---|",
+        "| Rank | Model | Decode tok/s | Engine | Quant | Speculation | Context |",
+        "|---|---|---|---|---|---|---|",
     ]
     for rank, m in enumerate(rows, start=1):
         # bold top 3 by rank, including any row tied at 3rd
         tie = rank > 3 and format_range(m) == format_range(rows[2])
         hl = "**" if rank <= 3 or tie else ""
         lines.append(
-            f"| {hl}{rank}{hl} | {hl}{m.label}{hl} | **{format_range(m)}** | {m.engine} | {m.quant} | {m.speculation} "
-            f"| {format_context(m.context)} | {source_link(m.source)} |"
+            f"| {hl}{rank}{hl} | {hl}{model_link(m.label, m.source)}{hl} | **{format_range(m)}** | {m.engine} | {m.quant} | {m.speculation} "
+            f"| {format_context(m.context)} |"
         )
     notes = [f"- **{m.model}:** {m.note}." for m in rows if m.note]
     return lines + [""] + notes
@@ -223,8 +223,8 @@ def render_depth_table(measurements: list[Measurement], hardware: str) -> list[s
         for position, key in enumerate(sorted(keys, key=lambda k: decode[k].midpoint, reverse=True), start=1)
     }
     lines = [
-        "| Prefill rank | Model | Prefill tok/s | Decode tok/s | Decode rank | Speculation | Source |",
-        "|---|---|---|---|---|---|---|",
+        "| Prefill rank | Model | Prefill tok/s | Decode tok/s | Decode rank | Speculation |",
+        "|---|---|---|---|---|---|",
     ]
     for position, key in enumerate(keys, start=1):
         pre, dec = prefill[key], decode[key]
@@ -235,8 +235,8 @@ def render_depth_table(measurements: list[Measurement], hardware: str) -> list[s
         )[-3])
         hl = "**" if pre_top or dec_top else ""
         lines.append(
-            f"| {hl}{position}{hl} | {hl}{pre.label}{hl} | **{format_range(pre)}** | {format_range(dec)} "
-            f"| {hl}{decode_rank[key]}{hl} | {pre.speculation} | {source_link(pre.source)} |"
+            f"| {hl}{position}{hl} | {hl}{model_link(pre.label, pre.source)}{hl} | **{format_range(pre)}** | {format_range(dec)} "
+            f"| {hl}{decode_rank[key]}{hl} | {pre.speculation} |"
         )
     return lines
 
@@ -253,8 +253,7 @@ def render_other_prefill(measurements: list[Measurement], hardware: str) -> list
     lines = ["### Prefill measured at other depths (not ranked)", ""]
     for m in rows:
         lines.append(
-            f"- **{m.model}:** {format_range(m)} tok/s on a {m.depth_tokens:,}-token prompt "
-            f"({source_link(m.source)}). {m.note}."
+            f"- **{model_link(m.model, m.source)}:** {format_range(m)} tok/s on a {m.depth_tokens:,}-token prompt. {m.note}."
         )
     return lines + [""]
 
