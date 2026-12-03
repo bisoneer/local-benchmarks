@@ -141,6 +141,7 @@ The master doc lives in the internal notes and is the single source of truth. Th
 
 Same hardware, same engine (llama.cpp), same quantized model files (available on HuggingFace). The harnesses are all open-source or published:
 
+- Battery runner and graders: [jbrck/local-model-battery](https://github.com/jbrck/local-model-battery), run per model with `scripts/run_battery.py`
 - MATH-500 dataset: HuggingFace (standard, not gated)
 - HumanEval+ via evalplus package
 - GPQA-Diamond: `hendrydong/gpqa_diamond` on HuggingFace (not gated)
@@ -148,7 +149,7 @@ Same hardware, same engine (llama.cpp), same quantized model files (available on
 
 All harnesses accept `BENCH_API_BASE` to target your own endpoint. Model files cited in each test's notes are the specific quantizations tested — exact filenames on HuggingFace.
 
-**The per-model battery scripts in the agent workspace are snapshots, not sources.** Files like `run_lfm2_battery.sh`, `run_holo4_battery.sh` and `run_spark_battery.sh` were copied from the template on their run date and then frozen. They do not carry legs added later — none of them include HermesAgent-20. The canonical, current battery is `skills/devops/badger-local-model-benchmark/templates/run_battery.sh`. Copy from the template, never from a previous model's script, or the new leg silently goes missing.
+**The per-model battery scripts in the agent workspace are snapshots, not sources.** Files like `run_lfm2_battery.sh`, `run_holo4_battery.sh` and `run_spark_battery.sh` were copied from the template on their run date and then frozen. They do not carry legs added later — none of them include HermesAgent-20. The canonical, current battery is [`scripts/run_battery.py`](https://github.com/jbrck/local-model-battery/blob/main/scripts/run_battery.py) in [jbrck/local-model-battery](https://github.com/jbrck/local-model-battery). Run that, never a copy of an earlier model's script, or a leg added later silently goes missing.
 
 ## Special considerations
 

@@ -15,6 +15,10 @@ Or start from a question:
 - [smarts/](./smarts/README.md) rank-orders models by category — coding, math, knowledge, science, instruction, tool use, agentic.
 - [speed/](./speed/README.md) rank-orders models by decode and prefill tok/s for each hardware.
 
+## Methodology
+
+The battery itself lives in [jbrck/local-model-battery](https://github.com/jbrck/local-model-battery). Its runner is `scripts/run_battery.py`. The automation layer, the caveats, and the outside harnesses used alongside the battery are covered in [hardware/rtx-3090/methodology.md](hardware/rtx-3090/methodology.md).
+
 ## License
 
 Prose and benchmark data are licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) — share and adapt, including commercially, with attribution. © 2026 Justin Brock.
