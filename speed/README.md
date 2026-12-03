@@ -205,7 +205,7 @@ Setup and power notes: [2x RTX 3080 20 GB (modded) README](../hardware/rtx-3080-
 
 | Test | Rows | Average tok/s | Median tok/s | Fastest |
 |---|---|---|---|---|
-| [Decode, short context](#2x-rtx-3080-20-gb-modded-decode-short-context) | 1 | 132 | 132 | [Qwen3.8-Flash-Next](../models/qwen3.8-flash-next-gsq-rco.md) (100-165) |
+| [Decode, short context](#2x-rtx-3080-20-gb-modded-decode-short-context) | 2 | 218 | 218 | [Inkling 2 Mini (FITQ)](../models/inkling-2-mini-fitq.md) (303) |
 
 ### 2x RTX 3080 20 GB (modded) Decode, short context
 
@@ -213,8 +213,10 @@ Headline decode figure from each model page, taken during that model's battery r
 
 | Rank | Model | Decode tok/s | Engine | Quant | Speculation | Context |
 |---|---|---|---|---|---|---|
-| **1** | **[Qwen3.8-Flash-Next](../models/qwen3.8-flash-next-gsq-rco.md)** | **100-165** | Strata 0.1.57 | IQ3_XXS | DFlash2 | 65,536 |
+| **1** | **[Inkling 2 Mini (FITQ)](../models/inkling-2-mini-fitq.md)** | **303** | TensorFold (FITQ) | FITQ 2.89 bpw | drafter on | 131,072 |
+| **2** | **[Qwen3.8-Flash-Next](../models/qwen3.8-flash-next-gsq-rco.md)** | **100-165** | Strata 0.1.57 | IQ3_XXS | DFlash2 | 65,536 |
 
+- **Inkling 2 Mini (FITQ):** One server per card, both cards busy at once. Battery legs ran at 131072; the servers were launched at 262144. Per-leg 242.2-340.2 on the six knowledge and code legs (median 303).
 - **Qwen3.8-Flash-Next:** Full battery range; IFEval leg 105.4 tok/s.
 
 ### 2x RTX 3080 20 GB (modded) Decode at 32K context
@@ -235,7 +237,28 @@ Whole-run throughput: completion tokens over wall clock. It runs a little under 
 
 **The data is thin.** Most tables have two or three rows because only a few models logged a throughput per leg. A model missing here was not timed, it is not slow. Backfill is pending.
 
-Only one reading each, so not ranked: IFEval (Qwen3.8-Flash-Next, 105 tok/s); LiveCodeBench (Qwen3.8-Flash-Next, 143 tok/s); Reasoning bench (Qwen3.8-Flash-Next, 78.5 tok/s); Tool-eval bench (Qwen3.8-Flash-Next, 133 tok/s).
+#### IFEval
+
+| Rank | Model | Throughput tok/s | Run |
+|---|---|---|---|
+| **1** | **[Inkling 2 Mini (FITQ)](../hardware/rtx-3080-20gb-dual-mod/test/test_ifeval.md)** | **322** | 62.3 min for 541 items |
+| **2** | **[Qwen3.8-Flash-Next](../hardware/rtx-3080-20gb-dual-mod/test/test_ifeval.md)** | **105** | 32.3 min |
+
+#### LiveCodeBench
+
+| Rank | Model | Throughput tok/s | Run |
+|---|---|---|---|
+| **1** | **[Inkling 2 Mini (FITQ)](../hardware/rtx-3080-20gb-dual-mod/test/test_livecodebench.md)** | **498** | 5.7 h for 175 problems; loops accept most drafter guesses |
+| **2** | **[Qwen3.8-Flash-Next](../hardware/rtx-3080-20gb-dual-mod/test/test_livecodebench.md)** | **143** | 55.6 min for 100 items |
+
+#### Reasoning bench
+
+| Rank | Model | Throughput tok/s | Run |
+|---|---|---|---|
+| **1** | **[Inkling 2 Mini (FITQ)](../hardware/rtx-3080-20gb-dual-mod/test/test_reasoning-bench.md)** | **268** | 7 s; eight short prompts |
+| **2** | **[Qwen3.8-Flash-Next](../hardware/rtx-3080-20gb-dual-mod/test/test_reasoning-bench.md)** | **78.5** | 13.8 s; eight short prompts |
+
+Only one reading each, so not ranked: MATH-500 (Inkling 2 Mini (FITQ), 281 tok/s); HumanEval+ (Inkling 2 Mini (FITQ), 294 tok/s); GPQA-Diamond (Inkling 2 Mini (FITQ), 242 tok/s); MMLU (Inkling 2 Mini (FITQ), 313 tok/s); IFBench (Inkling 2 Mini (FITQ), 340 tok/s); HermesAgent-20 (Inkling 2 Mini (FITQ), 106 tok/s); Refusal (Inkling 2 Mini (FITQ), 236 tok/s); Tool-eval bench (Qwen3.8-Flash-Next, 133 tok/s).
 
 ### Not measured
 

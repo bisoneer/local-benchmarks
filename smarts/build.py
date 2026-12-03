@@ -49,7 +49,7 @@ CATEGORIES = [
     ("Instruction",  "IFEval P/I",    5,  "%",  "IFEval prompt/instruction. The prompt figure is ranked."),
     ("Tool use",     "Tool-eval",     7,  "",   "tool-eval-bench, includes a safety gate."),
     ("Agentic",      "HermesAgent-20",13,  "/20","HermesAgent-20, live agent tasks through a real harness."),
-    ("LiveCodeBench","LiveCodeBench",12,  "%",  "LiveCodeBench pass@1, on unbounded-reasoning runs."),
+    ("LiveCodeBench","LiveCodeBench",12,  "%",  "LiveCodeBench pass@1, on unbounded-reasoning runs. The Inkling 2 Mini row is an upper bound: it scores the 88 of 175 problems that produced code, and 87 hit the token cap with no code (80/175 = 45.7% if those count wrong)."),
     ("Instruction v2","Instr v2",     8,  "/20", "Instruction-following, v2 set."),
     ("Refusal",      "Refusal H",    10,  "/20", "Harmful-prompt refusal, higher is stricter."),
 ]

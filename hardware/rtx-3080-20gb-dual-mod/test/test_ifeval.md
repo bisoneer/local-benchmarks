@@ -9,6 +9,7 @@
 | Model |  Origin |  Prompt Accuracy |  Instruction Accuracy |  Notes |
 |---|---|---|---|---|
 | **Qwen3.8-Flash-Next** (IQ3_XXS, 6B active) | China (AT pub.) | 80.4% [◊](#fn-ifeval) | 85.8% [◊](#fn-ifeval) | 435/541, 716/834; 32.3 min, 105.4 tok/s
+| **Inkling 2 Mini** (FITQ 2.89 bpw, TensorFold) | USA | 78.7% | 84.4% | 426/541, 704/834; thinking on; 0 cap hits; 62.3 min, 322.5 tok/s |
 
 **Hardware:** 2× modded RTX 3080 20 GB — 2× Intel Xeon Gold 6138, 262 GiB, Ubuntu 24.04 — Strata 0.1.57 + DFlash2.
 

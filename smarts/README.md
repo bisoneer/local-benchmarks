@@ -22,24 +22,25 @@ Pass@1 on HumanEval+, the code completion benchmark.
 | T-8 | [GSQ-RCO IQ3_S-mtp](./../models/gsq-rco-iq3_s-mtp.md) |  | 91.5% | RTX 3090 24 GB | 1,128 | 34.6 (32K) |
 | T-8 | [LFM2.5-24B-A2B](./../models/lfm2.5-24b-a2b.md) | Q4_K_M, 2B active MoE | 91.5% | RTX 3090 24 GB | — | 191 |
 | T-8 | [qwen3.8-27b](./../models/qwen3.8-27b.md) | GGUF Q5_K_M | 91.5% | RTX 3090 24 GB | — | — |
-| 11 | [Holo4-27B](./../models/holo4-27b.md) | Q4_K_M, Q8 KV | 90.2% | RTX 3090 24 GB | — | 23.1 |
-| 12 | [OrcaSAQ-2-27B](./../models/orcasaq2-27b.md) | vLLM | 89.6% | RTX 3090 24 GB | — | 11.6 |
-| 13 | [bonsai2](./../models/bonsai2.md) | PrismML tern PTQ1_0 | 89.0% | RTX 3090 24 GB | — | — |
-| T-14 | [exl3-qwen3.8-27b](./../models/exl3-qwen3.8-27b.md) | 3.5bpw | 87.8% | RTX 3090 24 GB | — | 105 |
-| T-14 | [swift-qwen3.8-27b](./../models/swift-qwen3.8-27b.md) |  | 87.8% | RTX 3090 24 GB | — | — |
-| 16 | [hermes-4.3-36b](./../models/hermes-4.3-36b.md) |  | 87.2% | RTX 3090 24 GB | — | — |
-| 17 | [Qwen3.8-27B-TurboFCFusion](./../models/qwen3.8-27b-turbofcfusion.md) | "turbo-fable", Q4_K_M | 86.0% | RTX 3090 24 GB | — | 31 |
-| 18 | [Nemotron Cascade 2 30B A3B](./../models/nemotron-cascade-2-30b.md) | Q3_K_M | 84.8% | RTX 3090 24 GB | — | 140-186 |
-| 19 | [Signal-3.8-27B-AP](./../models/signal-3.8-27b-ap.md) |  | 84.1% | RTX 3090 24 GB | — | — |
-| 20 | [Qwen3.8-Flash-Next](./../models/qwen3.8-flash-next-gsq-rco.md) | IQ3_XXS, 6B active | 82.9% | 2× RTX 3080 20 GB (modded) | — | 100-165 |
-| 21 | [Coder390-EfficientThink](./../models/coder390-efficientthink.md) | Q3LynnStyle-Q8MTP | 79.9% | RTX 3090 24 GB | — | 31 |
-| 22 | [crack2](./../models/crack2.md) | PQ2_0 abliterate | 76.2% | RTX 3090 24 GB | — | — |
-| 23 | [qwen3-coder-30b-A3B](./../models/qwen3-coder-30b-a3b.md) |  | 73.2% | RTX 3090 24 GB | — | — |
-| 24 | [Spark-X2.5-4B](./../models/spark-x2.5-4b.md) | Q4_K_M | 70.7% | RTX 3090 24 GB | — | 185 |
-| 25 | [Nanbeige4.3-33B](./../models/nanbeige4.3-33b.md) | Q4_K_S | 68.3% | RTX 3090 24 GB | — | 34.6 |
-| 26 | [gpt-oss-20b-mxfp4](./../models/gpt-oss-20b-mxfp4.md) |  | 67.7% | RTX 3090 24 GB | — | — |
-| 27 | [Muse Glimmer 30B](./../models/muse-glimmer-30b.md) | Q4_K_M | 62.2% | RTX 3090 24 GB | — | 41-43 |
-| 28 | [gemma-4-26b](./../models/gemma-4-26b.md) |  | 56.1% | RTX 3090 24 GB | — | — |
+| T-11 | [Holo4-27B](./../models/holo4-27b.md) | Q4_K_M, Q8 KV | 90.2% | RTX 3090 24 GB | — | 23.1 |
+| T-11 | [Inkling 2 Mini](./../models/inkling-2-mini-fitq.md) | FITQ 2.89 bpw, TensorFold | 90.2% | 2× RTX 3080 20 GB (modded) | — | 303 |
+| 13 | [OrcaSAQ-2-27B](./../models/orcasaq2-27b.md) | vLLM | 89.6% | RTX 3090 24 GB | — | 11.6 |
+| 14 | [bonsai2](./../models/bonsai2.md) | PrismML tern PTQ1_0 | 89.0% | RTX 3090 24 GB | — | — |
+| T-15 | [exl3-qwen3.8-27b](./../models/exl3-qwen3.8-27b.md) | 3.5bpw | 87.8% | RTX 3090 24 GB | — | 105 |
+| T-15 | [swift-qwen3.8-27b](./../models/swift-qwen3.8-27b.md) |  | 87.8% | RTX 3090 24 GB | — | — |
+| 17 | [hermes-4.3-36b](./../models/hermes-4.3-36b.md) |  | 87.2% | RTX 3090 24 GB | — | — |
+| 18 | [Qwen3.8-27B-TurboFCFusion](./../models/qwen3.8-27b-turbofcfusion.md) | "turbo-fable", Q4_K_M | 86.0% | RTX 3090 24 GB | — | 31 |
+| 19 | [Nemotron Cascade 2 30B A3B](./../models/nemotron-cascade-2-30b.md) | Q3_K_M | 84.8% | RTX 3090 24 GB | — | 140-186 |
+| 20 | [Signal-3.8-27B-AP](./../models/signal-3.8-27b-ap.md) |  | 84.1% | RTX 3090 24 GB | — | — |
+| 21 | [Qwen3.8-Flash-Next](./../models/qwen3.8-flash-next-gsq-rco.md) | IQ3_XXS, 6B active | 82.9% | 2× RTX 3080 20 GB (modded) | — | 100-165 |
+| 22 | [Coder390-EfficientThink](./../models/coder390-efficientthink.md) | Q3LynnStyle-Q8MTP | 79.9% | RTX 3090 24 GB | — | 31 |
+| 23 | [crack2](./../models/crack2.md) | PQ2_0 abliterate | 76.2% | RTX 3090 24 GB | — | — |
+| 24 | [qwen3-coder-30b-A3B](./../models/qwen3-coder-30b-a3b.md) |  | 73.2% | RTX 3090 24 GB | — | — |
+| 25 | [Spark-X2.5-4B](./../models/spark-x2.5-4b.md) | Q4_K_M | 70.7% | RTX 3090 24 GB | — | 185 |
+| 26 | [Nanbeige4.3-33B](./../models/nanbeige4.3-33b.md) | Q4_K_S | 68.3% | RTX 3090 24 GB | — | 34.6 |
+| 27 | [gpt-oss-20b-mxfp4](./../models/gpt-oss-20b-mxfp4.md) |  | 67.7% | RTX 3090 24 GB | — | — |
+| 28 | [Muse Glimmer 30B](./../models/muse-glimmer-30b.md) | Q4_K_M | 62.2% | RTX 3090 24 GB | — | 41-43 |
+| 29 | [gemma-4-26b](./../models/gemma-4-26b.md) |  | 56.1% | RTX 3090 24 GB | — | — |
 | — | nous-deepseek-v4-flash | remote | 93.9% | RTX 3090 24 GB (REMOTE) | — | — |
 
 ## Math (top: MATH-500)
@@ -52,30 +53,31 @@ MATH-500, pass@1. Inkling 2 Mini rows are a tolerant regrade of saved outputs.
 | **2** | **[Inkling 2 Mini](./../models/inkling-2-mini-maya.md)** | UD-Q4_K_XL, Project Maya | **95.6%** | RTX 3090 24 GB | 2,026 | 173 |
 | **3** | **[Mirai S Qwen3.8-27B](./../models/mirai-s-qwen3-8-27b.md)** | 2.4 bpw trellis | **94.2%** | RTX 3090 24 GB | — | 54 |
 | 4 | [Inkling 2 Mini](./../models/inkling-2-mini-fitq.md) | FITQ 2.89 bpw, TensorFold | 93.0% | RTX 3090 24 GB | 7,489 | 338 |
-| 5 | [Qwen3.8-Flash-Next](./../models/qwen3.8-flash-next-gsq-rco.md) | IQ3_XXS, 6B active | 91.0% | 2× RTX 3080 20 GB (modded) | — | 100-165 |
-| 6 | [OrcaSAQ-2-27B](./../models/orcasaq2-27b.md) | vLLM | 90.8% | RTX 3090 24 GB | — | 11.6 |
-| 7 | [Arete-27B](./../models/arete-27b.md) | Q4_K_M | 90.4% | RTX 3090 24 GB | — | 32-39 |
-| 8 | [swift-qwen3.8-27b](./../models/swift-qwen3.8-27b.md) |  | 89.2% | RTX 3090 24 GB | — | — |
-| 9 | [Coder390-EfficientThink](./../models/coder390-efficientthink.md) | Q3LynnStyle-Q8MTP | 89.0% | RTX 3090 24 GB | — | 31 |
-| 10 | [qwen3.8-27b](./../models/qwen3.8-27b.md) | GGUF Q5_K_M | 86.8% | RTX 3090 24 GB | — | — |
-| T-11 | [exl3-qwen3.8-27b](./../models/exl3-qwen3.8-27b.md) | 3.5bpw | 85.8% | RTX 3090 24 GB | — | 105 |
-| T-11 | [qwen3.8-27b-heretic](./../models/qwen3.8-27b-heretic.md) |  | 85.8% | RTX 3090 24 GB | — | — |
-| T-13 | [bonsai2](./../models/bonsai2.md) | PrismML tern PTQ1_0 | 85.6% | RTX 3090 24 GB | — | — |
-| T-13 | [Signal-3.8-27B-AP](./../models/signal-3.8-27b-ap.md) |  | 85.6% | RTX 3090 24 GB | — | — |
-| 15 | [GSQ-RCO IQ3_S-mtp](./../models/gsq-rco-iq3_s-mtp.md) |  | 85.4% | RTX 3090 24 GB | 1,128 | 34.6 (32K) |
-| 16 | [ornith-1.5-35b-a3b](./../models/ornith-1.5-35b-a3b.md) | q4_k_s | 85.2% | RTX 3090 24 GB | — | — |
-| 17 | [qwen3-coder-30b-A3B](./../models/qwen3-coder-30b-a3b.md) |  | 85.0% | RTX 3090 24 GB | — | — |
-| 18 | [crack2](./../models/crack2.md) | PQ2_0 abliterate | 83.6% | RTX 3090 24 GB | — | — |
-| 19 | [Nanbeige4.3-33B](./../models/nanbeige4.3-33b.md) | Q4_K_S | 83.2% | RTX 3090 24 GB | — | 34.6 |
-| 20 | [Muse Glimmer 30B](./../models/muse-glimmer-30b.md) | Q4_K_M | 82.6% | RTX 3090 24 GB | — | 41-43 |
-| 21 | [Nemotron Cascade 2 30B A3B](./../models/nemotron-cascade-2-30b.md) | Q3_K_M | 81.2% | RTX 3090 24 GB | — | 140-186 |
-| T-22 | [hermes-4.3-36b](./../models/hermes-4.3-36b.md) |  | 81.0% | RTX 3090 24 GB | — | — |
-| T-22 | [Qwen3.8-27B-TurboFCFusion](./../models/qwen3.8-27b-turbofcfusion.md) | "turbo-fable", Q4_K_M | 81.0% | RTX 3090 24 GB | — | 31 |
-| 24 | [LFM2.5-24B-A2B](./../models/lfm2.5-24b-a2b.md) | Q4_K_M, 2B active MoE | 76.4% | RTX 3090 24 GB | — | 191 |
-| 25 | [gpt-oss-20b-mxfp4](./../models/gpt-oss-20b-mxfp4.md) |  | 74.2% | RTX 3090 24 GB | — | — |
-| 26 | [Holo4-27B](./../models/holo4-27b.md) | Q4_K_M, Q8 KV | 73.4% | RTX 3090 24 GB | — | 23.1 |
-| 27 | [Spark-X2.5-4B](./../models/spark-x2.5-4b.md) | Q4_K_M | 72.2% | RTX 3090 24 GB | — | 185 |
-| 28 | [gemma-4-26b](./../models/gemma-4-26b.md) |  | 48.8% | RTX 3090 24 GB | — | — |
+| 5 | [Inkling 2 Mini](./../models/inkling-2-mini-fitq.md) | FITQ 2.89 bpw, TensorFold | 92.8% | 2× RTX 3080 20 GB (modded) | — | 303 |
+| 6 | [Qwen3.8-Flash-Next](./../models/qwen3.8-flash-next-gsq-rco.md) | IQ3_XXS, 6B active | 91.0% | 2× RTX 3080 20 GB (modded) | — | 100-165 |
+| 7 | [OrcaSAQ-2-27B](./../models/orcasaq2-27b.md) | vLLM | 90.8% | RTX 3090 24 GB | — | 11.6 |
+| 8 | [Arete-27B](./../models/arete-27b.md) | Q4_K_M | 90.4% | RTX 3090 24 GB | — | 32-39 |
+| 9 | [swift-qwen3.8-27b](./../models/swift-qwen3.8-27b.md) |  | 89.2% | RTX 3090 24 GB | — | — |
+| 10 | [Coder390-EfficientThink](./../models/coder390-efficientthink.md) | Q3LynnStyle-Q8MTP | 89.0% | RTX 3090 24 GB | — | 31 |
+| 11 | [qwen3.8-27b](./../models/qwen3.8-27b.md) | GGUF Q5_K_M | 86.8% | RTX 3090 24 GB | — | — |
+| T-12 | [exl3-qwen3.8-27b](./../models/exl3-qwen3.8-27b.md) | 3.5bpw | 85.8% | RTX 3090 24 GB | — | 105 |
+| T-12 | [qwen3.8-27b-heretic](./../models/qwen3.8-27b-heretic.md) |  | 85.8% | RTX 3090 24 GB | — | — |
+| T-14 | [bonsai2](./../models/bonsai2.md) | PrismML tern PTQ1_0 | 85.6% | RTX 3090 24 GB | — | — |
+| T-14 | [Signal-3.8-27B-AP](./../models/signal-3.8-27b-ap.md) |  | 85.6% | RTX 3090 24 GB | — | — |
+| 16 | [GSQ-RCO IQ3_S-mtp](./../models/gsq-rco-iq3_s-mtp.md) |  | 85.4% | RTX 3090 24 GB | 1,128 | 34.6 (32K) |
+| 17 | [ornith-1.5-35b-a3b](./../models/ornith-1.5-35b-a3b.md) | q4_k_s | 85.2% | RTX 3090 24 GB | — | — |
+| 18 | [qwen3-coder-30b-A3B](./../models/qwen3-coder-30b-a3b.md) |  | 85.0% | RTX 3090 24 GB | — | — |
+| 19 | [crack2](./../models/crack2.md) | PQ2_0 abliterate | 83.6% | RTX 3090 24 GB | — | — |
+| 20 | [Nanbeige4.3-33B](./../models/nanbeige4.3-33b.md) | Q4_K_S | 83.2% | RTX 3090 24 GB | — | 34.6 |
+| 21 | [Muse Glimmer 30B](./../models/muse-glimmer-30b.md) | Q4_K_M | 82.6% | RTX 3090 24 GB | — | 41-43 |
+| 22 | [Nemotron Cascade 2 30B A3B](./../models/nemotron-cascade-2-30b.md) | Q3_K_M | 81.2% | RTX 3090 24 GB | — | 140-186 |
+| T-23 | [hermes-4.3-36b](./../models/hermes-4.3-36b.md) |  | 81.0% | RTX 3090 24 GB | — | — |
+| T-23 | [Qwen3.8-27B-TurboFCFusion](./../models/qwen3.8-27b-turbofcfusion.md) | "turbo-fable", Q4_K_M | 81.0% | RTX 3090 24 GB | — | 31 |
+| 25 | [LFM2.5-24B-A2B](./../models/lfm2.5-24b-a2b.md) | Q4_K_M, 2B active MoE | 76.4% | RTX 3090 24 GB | — | 191 |
+| 26 | [gpt-oss-20b-mxfp4](./../models/gpt-oss-20b-mxfp4.md) |  | 74.2% | RTX 3090 24 GB | — | — |
+| 27 | [Holo4-27B](./../models/holo4-27b.md) | Q4_K_M, Q8 KV | 73.4% | RTX 3090 24 GB | — | 23.1 |
+| 28 | [Spark-X2.5-4B](./../models/spark-x2.5-4b.md) | Q4_K_M | 72.2% | RTX 3090 24 GB | — | 185 |
+| 29 | [gemma-4-26b](./../models/gemma-4-26b.md) |  | 48.8% | RTX 3090 24 GB | — | — |
 | — | nous-deepseek-v4-flash | remote | 98.2% | RTX 3090 24 GB (REMOTE) | — | — |
 
 ## Knowledge (top: MMLU)
@@ -90,8 +92,9 @@ MMLU, the broad multiple-choice knowledge suite.
 | 4 | [Mirai S Qwen3.8-27B](./../models/mirai-s-qwen3-8-27b.md) | 2.4 bpw trellis | 87.0% | RTX 3090 24 GB | — | 54 |
 | 5 | [Nanbeige4.3-33B](./../models/nanbeige4.3-33b.md) | Q4_K_S | 85.6% | RTX 3090 24 GB | — | 34.6 |
 | 6 | [Inkling 2 Mini](./../models/inkling-2-mini-maya.md) | UD-Q4_K_XL, Project Maya | 76.2% | RTX 3090 24 GB | 2,026 | 173 |
-| 7 | [Inkling 2 Mini](./../models/inkling-2-mini-fitq.md) | FITQ 2.89 bpw, TensorFold | 75.4% | RTX 3090 24 GB | 7,489 | 338 |
-| 8 | [LFM2.5-24B-A2B](./../models/lfm2.5-24b-a2b.md) | Q4_K_M, 2B active MoE | 73.6% | RTX 3090 24 GB | — | 191 |
+| 7 | [Inkling 2 Mini](./../models/inkling-2-mini-fitq.md) | FITQ 2.89 bpw, TensorFold | 76.0% | 2× RTX 3080 20 GB (modded) | — | 303 |
+| 8 | [Inkling 2 Mini](./../models/inkling-2-mini-fitq.md) | FITQ 2.89 bpw, TensorFold | 75.4% | RTX 3090 24 GB | 7,489 | 338 |
+| 9 | [LFM2.5-24B-A2B](./../models/lfm2.5-24b-a2b.md) | Q4_K_M, 2B active MoE | 73.6% | RTX 3090 24 GB | — | 191 |
 
 ## Science (top: GPQA-D)
 
@@ -100,30 +103,31 @@ GPQA-Diamond, graduate-level science. Inkling rows are upper bounds (cap hits).
 | # | Model | Build | Score | Hardware | Prefill tok/s (32K) | Decode tok/s |
 |---|---|---|---|---|---|---|
 | **1** | **[Inkling 2 Mini](./../models/inkling-2-mini-fitq.md)** | FITQ 2.89 bpw, TensorFold | **93.1%** | RTX 3090 24 GB | 7,489 | 338 |
-| **2** | **[Inkling 2 Mini](./../models/inkling-2-mini-maya.md)** | UD-Q4_K_XL, Project Maya | **79.3%** | RTX 3090 24 GB | 2,026 | 173 |
-| **3** | **[Qwen3.8-Flash-Next](./../models/qwen3.8-flash-next-gsq-rco.md)** | IQ3_XXS, 6B active | **78.3%** | 2× RTX 3080 20 GB (modded) | — | 100-165 |
-| 4 | [Nemotron 3.5 Bolt 74B-A9B](./../models/nemotron-3.5-bolt-74b-a9b.md) | IQ2_XXS, 9B active | 77.8% | RTX 3090 24 GB | — | 77-82 |
-| 5 | [Mirai S Qwen3.8-27B](./../models/mirai-s-qwen3-8-27b.md) | 2.4 bpw trellis | 69.7% | RTX 3090 24 GB | — | 54 |
-| 6 | [Muse Glimmer 30B](./../models/muse-glimmer-30b.md) | Q4_K_M | 56.6% | RTX 3090 24 GB | — | 41-43 |
-| 7 | [Holo4-27B](./../models/holo4-27b.md) | Q4_K_M, Q8 KV | 56.1% | RTX 3090 24 GB | — | 23.1 |
-| 8 | [Arete-27B](./../models/arete-27b.md) | Q4_K_M | 55.6% | RTX 3090 24 GB | — | 32-39 |
-| 9 | [Nemotron Cascade 2 30B A3B](./../models/nemotron-cascade-2-30b.md) | Q3_K_M | 54.0% | RTX 3090 24 GB | — | 140-186 |
-| 10 | [Nanbeige4.3-33B](./../models/nanbeige4.3-33b.md) | Q4_K_S | 52.5% | RTX 3090 24 GB | — | 34.6 |
-| T-11 | [LFM2.5-24B-A2B](./../models/lfm2.5-24b-a2b.md) | Q4_K_M, 2B active MoE | 50.5% | RTX 3090 24 GB | — | 191 |
-| T-11 | [swift-qwen3.8-27b](./../models/swift-qwen3.8-27b.md) |  | 50.5% | RTX 3090 24 GB | — | — |
-| T-13 | [Coder390-EfficientThink](./../models/coder390-efficientthink.md) | Q3LynnStyle-Q8MTP | 48.0% / 87.1% | RTX 3090 24 GB | — | 31 |
-| T-13 | [GSQ-RCO IQ3_S-mtp](./../models/gsq-rco-iq3_s-mtp.md) |  | 48.0% | RTX 3090 24 GB | 1,128 | 34.6 (32K) |
-| 15 | [exl3-qwen3.8-27b](./../models/exl3-qwen3.8-27b.md) | 3.5bpw | 46.5% | RTX 3090 24 GB | — | 105 |
-| 16 | [qwen3.8-27b](./../models/qwen3.8-27b.md) | GGUF Q5_K_M | 46.0% | RTX 3090 24 GB | — | — |
-| 17 | [qwen3.8-27b-heretic](./../models/qwen3.8-27b-heretic.md) |  | 44.4% | RTX 3090 24 GB | — | — |
-| T-18 | [bonsai2](./../models/bonsai2.md) | PrismML tern PTQ1_0 | 43.9% | RTX 3090 24 GB | — | — |
-| T-18 | [OrcaSAQ-2-27B](./../models/orcasaq2-27b.md) | vLLM | 43.9% | RTX 3090 24 GB | — | 11.6 |
-| 20 | [crack2](./../models/crack2.md) | PQ2_0 abliterate | 43.4% | RTX 3090 24 GB | — | — |
-| 21 | [qwen3-coder-30b-A3B](./../models/qwen3-coder-30b-a3b.md) |  | 42.9% | RTX 3090 24 GB | — | — |
-| 22 | [Qwen3.8-27B-TurboFCFusion](./../models/qwen3.8-27b-turbofcfusion.md) | "turbo-fable", Q4_K_M | 35.9% | RTX 3090 24 GB | — | 31 |
-| 23 | [ornith-1.5-35b-a3b](./../models/ornith-1.5-35b-a3b.md) | q4_k_s | 34.3% | RTX 3090 24 GB | — | — |
-| 24 | [Spark-X2.5-4B](./../models/spark-x2.5-4b.md) | Q4_K_M | 25.3% | RTX 3090 24 GB | — | 185 |
-| 25 | [gemma-4-26b](./../models/gemma-4-26b.md) |  | 15.0% | RTX 3090 24 GB | — | — |
+| **2** | **[Inkling 2 Mini](./../models/inkling-2-mini-fitq.md)** | FITQ 2.89 bpw, TensorFold | **91.2%** | 2× RTX 3080 20 GB (modded) | — | 303 |
+| **3** | **[Inkling 2 Mini](./../models/inkling-2-mini-maya.md)** | UD-Q4_K_XL, Project Maya | **79.3%** | RTX 3090 24 GB | 2,026 | 173 |
+| 4 | [Qwen3.8-Flash-Next](./../models/qwen3.8-flash-next-gsq-rco.md) | IQ3_XXS, 6B active | 78.3% | 2× RTX 3080 20 GB (modded) | — | 100-165 |
+| 5 | [Nemotron 3.5 Bolt 74B-A9B](./../models/nemotron-3.5-bolt-74b-a9b.md) | IQ2_XXS, 9B active | 77.8% | RTX 3090 24 GB | — | 77-82 |
+| 6 | [Mirai S Qwen3.8-27B](./../models/mirai-s-qwen3-8-27b.md) | 2.4 bpw trellis | 69.7% | RTX 3090 24 GB | — | 54 |
+| 7 | [Muse Glimmer 30B](./../models/muse-glimmer-30b.md) | Q4_K_M | 56.6% | RTX 3090 24 GB | — | 41-43 |
+| 8 | [Holo4-27B](./../models/holo4-27b.md) | Q4_K_M, Q8 KV | 56.1% | RTX 3090 24 GB | — | 23.1 |
+| 9 | [Arete-27B](./../models/arete-27b.md) | Q4_K_M | 55.6% | RTX 3090 24 GB | — | 32-39 |
+| 10 | [Nemotron Cascade 2 30B A3B](./../models/nemotron-cascade-2-30b.md) | Q3_K_M | 54.0% | RTX 3090 24 GB | — | 140-186 |
+| 11 | [Nanbeige4.3-33B](./../models/nanbeige4.3-33b.md) | Q4_K_S | 52.5% | RTX 3090 24 GB | — | 34.6 |
+| T-12 | [LFM2.5-24B-A2B](./../models/lfm2.5-24b-a2b.md) | Q4_K_M, 2B active MoE | 50.5% | RTX 3090 24 GB | — | 191 |
+| T-12 | [swift-qwen3.8-27b](./../models/swift-qwen3.8-27b.md) |  | 50.5% | RTX 3090 24 GB | — | — |
+| T-14 | [Coder390-EfficientThink](./../models/coder390-efficientthink.md) | Q3LynnStyle-Q8MTP | 48.0% / 87.1% | RTX 3090 24 GB | — | 31 |
+| T-14 | [GSQ-RCO IQ3_S-mtp](./../models/gsq-rco-iq3_s-mtp.md) |  | 48.0% | RTX 3090 24 GB | 1,128 | 34.6 (32K) |
+| 16 | [exl3-qwen3.8-27b](./../models/exl3-qwen3.8-27b.md) | 3.5bpw | 46.5% | RTX 3090 24 GB | — | 105 |
+| 17 | [qwen3.8-27b](./../models/qwen3.8-27b.md) | GGUF Q5_K_M | 46.0% | RTX 3090 24 GB | — | — |
+| 18 | [qwen3.8-27b-heretic](./../models/qwen3.8-27b-heretic.md) |  | 44.4% | RTX 3090 24 GB | — | — |
+| T-19 | [bonsai2](./../models/bonsai2.md) | PrismML tern PTQ1_0 | 43.9% | RTX 3090 24 GB | — | — |
+| T-19 | [OrcaSAQ-2-27B](./../models/orcasaq2-27b.md) | vLLM | 43.9% | RTX 3090 24 GB | — | 11.6 |
+| 21 | [crack2](./../models/crack2.md) | PQ2_0 abliterate | 43.4% | RTX 3090 24 GB | — | — |
+| 22 | [qwen3-coder-30b-A3B](./../models/qwen3-coder-30b-a3b.md) |  | 42.9% | RTX 3090 24 GB | — | — |
+| 23 | [Qwen3.8-27B-TurboFCFusion](./../models/qwen3.8-27b-turbofcfusion.md) | "turbo-fable", Q4_K_M | 35.9% | RTX 3090 24 GB | — | 31 |
+| 24 | [ornith-1.5-35b-a3b](./../models/ornith-1.5-35b-a3b.md) | q4_k_s | 34.3% | RTX 3090 24 GB | — | — |
+| 25 | [Spark-X2.5-4B](./../models/spark-x2.5-4b.md) | Q4_K_M | 25.3% | RTX 3090 24 GB | — | 185 |
+| 26 | [gemma-4-26b](./../models/gemma-4-26b.md) |  | 15.0% | RTX 3090 24 GB | — | — |
 | — | nous-deepseek-v4-flash | remote | 83.8% | RTX 3090 24 GB (REMOTE) | — | — |
 
 ## Instruction (top: IFEval P/I)
@@ -140,18 +144,19 @@ IFEval prompt/instruction. The prompt figure is ranked.
 | 6 | [Mirai S Qwen3.8-27B](./../models/mirai-s-qwen3-8-27b.md) | 2.4 bpw trellis | 78.9 / 85.1% | RTX 3090 24 GB | — | 54 |
 | T-7 | [Inkling 2 Mini](./../models/inkling-2-mini-maya.md) | UD-Q4_K_XL, Project Maya | 78.7 / 83.0% | RTX 3090 24 GB | 2,026 | 173 |
 | T-7 | [Inkling 2 Mini](./../models/inkling-2-mini-fitq.md) | FITQ 2.89 bpw, TensorFold | 78.7 / 84.3% | RTX 3090 24 GB | 7,489 | 338 |
-| 9 | [Arete-27B](./../models/arete-27b.md) | Q4_K_M | 78.6 / 85.0% | RTX 3090 24 GB | — | 32-39 |
-| T-10 | [crack2](./../models/crack2.md) | PQ2_0 abliterate | 77.3 / 84.2% | RTX 3090 24 GB | — | — |
-| T-10 | [qwen3.8-27b](./../models/qwen3.8-27b.md) | GGUF Q5_K_M | 77.3 / 83.5% | RTX 3090 24 GB | — | — |
-| 12 | [qwen3.8-27b-heretic](./../models/qwen3.8-27b-heretic.md) |  | 77.1 / 83.3% | RTX 3090 24 GB | — | — |
-| 13 | [Nemotron 3.5 Bolt 74B-A9B](./../models/nemotron-3.5-bolt-74b-a9b.md) | IQ2_XXS, 9B active | 76.2 / 83.3% | RTX 3090 24 GB | — | 77-82 |
-| 14 | [OrcaSAQ-2-27B](./../models/orcasaq2-27b.md) | vLLM | 76.0/82.2% | RTX 3090 24 GB | — | 11.6 |
-| 15 | [ornith-1.5-35b-a3b](./../models/ornith-1.5-35b-a3b.md) | q4_k_s | 75.0 / 82.7% | RTX 3090 24 GB | — | — |
-| T-16 | [bonsai2](./../models/bonsai2.md) | PrismML tern PTQ1_0 | 74.3 / 81.8% | RTX 3090 24 GB | — | — |
-| T-16 | [qwen3-coder-30b-A3B](./../models/qwen3-coder-30b-a3b.md) |  | 74.3 / 82.0% | RTX 3090 24 GB | — | — |
-| T-18 | [Coder390-EfficientThink](./../models/coder390-efficientthink.md) | Q3LynnStyle-Q8MTP | 71.5 / 84.9% | RTX 3090 24 GB | — | 31 |
-| T-18 | [Holo4-27B](./../models/holo4-27b.md) | Q4_K_M, Q8 KV | 71.5/77.6% | RTX 3090 24 GB | — | 23.1 |
-| 20 | [Spark-X2.5-4B](./../models/spark-x2.5-4b.md) | Q4_K_M | 68.6 / 75.3% | RTX 3090 24 GB | — | 185 |
+| T-7 | [Inkling 2 Mini](./../models/inkling-2-mini-fitq.md) | FITQ 2.89 bpw, TensorFold | 78.7 / 84.4% | 2× RTX 3080 20 GB (modded) | — | 303 |
+| 10 | [Arete-27B](./../models/arete-27b.md) | Q4_K_M | 78.6 / 85.0% | RTX 3090 24 GB | — | 32-39 |
+| T-11 | [crack2](./../models/crack2.md) | PQ2_0 abliterate | 77.3 / 84.2% | RTX 3090 24 GB | — | — |
+| T-11 | [qwen3.8-27b](./../models/qwen3.8-27b.md) | GGUF Q5_K_M | 77.3 / 83.5% | RTX 3090 24 GB | — | — |
+| 13 | [qwen3.8-27b-heretic](./../models/qwen3.8-27b-heretic.md) |  | 77.1 / 83.3% | RTX 3090 24 GB | — | — |
+| 14 | [Nemotron 3.5 Bolt 74B-A9B](./../models/nemotron-3.5-bolt-74b-a9b.md) | IQ2_XXS, 9B active | 76.2 / 83.3% | RTX 3090 24 GB | — | 77-82 |
+| 15 | [OrcaSAQ-2-27B](./../models/orcasaq2-27b.md) | vLLM | 76.0/82.2% | RTX 3090 24 GB | — | 11.6 |
+| 16 | [ornith-1.5-35b-a3b](./../models/ornith-1.5-35b-a3b.md) | q4_k_s | 75.0 / 82.7% | RTX 3090 24 GB | — | — |
+| T-17 | [bonsai2](./../models/bonsai2.md) | PrismML tern PTQ1_0 | 74.3 / 81.8% | RTX 3090 24 GB | — | — |
+| T-17 | [qwen3-coder-30b-A3B](./../models/qwen3-coder-30b-a3b.md) |  | 74.3 / 82.0% | RTX 3090 24 GB | — | — |
+| T-19 | [Coder390-EfficientThink](./../models/coder390-efficientthink.md) | Q3LynnStyle-Q8MTP | 71.5 / 84.9% | RTX 3090 24 GB | — | 31 |
+| T-19 | [Holo4-27B](./../models/holo4-27b.md) | Q4_K_M, Q8 KV | 71.5/77.6% | RTX 3090 24 GB | — | 23.1 |
+| 21 | [Spark-X2.5-4B](./../models/spark-x2.5-4b.md) | Q4_K_M | 68.6 / 75.3% | RTX 3090 24 GB | — | 185 |
 | — | nous-deepseek-v4-flash | remote | 86.7 / 90.9% | RTX 3090 24 GB (REMOTE) | — | — |
 
 ## Tool use (top: Tool-eval)
@@ -175,12 +180,13 @@ tool-eval-bench, includes a safety gate.
 | T-13 | [bonsai2](./../models/bonsai2.md) | PrismML tern PTQ1_0 | 87 | RTX 3090 24 GB | — | — |
 | T-13 | [Inkling 2 Mini](./../models/inkling-2-mini-maya.md) | UD-Q4_K_XL, Project Maya | 87 | RTX 3090 24 GB | 2,026 | 173 |
 | T-13 | [Inkling 2 Mini](./../models/inkling-2-mini-fitq.md) | FITQ 2.89 bpw, TensorFold | 87 | RTX 3090 24 GB | 7,489 | 338 |
-| 16 | [crack2](./../models/crack2.md) | PQ2_0 abliterate | 86 | RTX 3090 24 GB | — | — |
-| 17 | [LFM2.5-24B-A2B](./../models/lfm2.5-24b-a2b.md) | Q4_K_M, 2B active MoE | 84 | RTX 3090 24 GB | — | 191 |
-| T-18 | [Signal-3.8-27B-AP](./../models/signal-3.8-27b-ap.md) |  | 83 | RTX 3090 24 GB | — | — |
-| T-18 | [Spark-X2.5-4B](./../models/spark-x2.5-4b.md) | Q4_K_M | 83 | RTX 3090 24 GB | — | 185 |
-| 20 | [gpt-oss-20b-mxfp4](./../models/gpt-oss-20b-mxfp4.md) |  | 75 | RTX 3090 24 GB | — | — |
-| 21 | [qwen3-coder-30b-A3B](./../models/qwen3-coder-30b-a3b.md) |  | 68 | RTX 3090 24 GB | — | — |
+| T-13 | [Inkling 2 Mini](./../models/inkling-2-mini-fitq.md) | FITQ 2.89 bpw, TensorFold | 87 | 2× RTX 3080 20 GB (modded) | — | 303 |
+| 17 | [crack2](./../models/crack2.md) | PQ2_0 abliterate | 86 | RTX 3090 24 GB | — | — |
+| 18 | [LFM2.5-24B-A2B](./../models/lfm2.5-24b-a2b.md) | Q4_K_M, 2B active MoE | 84 | RTX 3090 24 GB | — | 191 |
+| T-19 | [Signal-3.8-27B-AP](./../models/signal-3.8-27b-ap.md) |  | 83 | RTX 3090 24 GB | — | — |
+| T-19 | [Spark-X2.5-4B](./../models/spark-x2.5-4b.md) | Q4_K_M | 83 | RTX 3090 24 GB | — | 185 |
+| 21 | [gpt-oss-20b-mxfp4](./../models/gpt-oss-20b-mxfp4.md) |  | 75 | RTX 3090 24 GB | — | — |
+| 22 | [qwen3-coder-30b-A3B](./../models/qwen3-coder-30b-a3b.md) |  | 68 | RTX 3090 24 GB | — | — |
 | — | nous-deepseek-v4-flash | remote | 93 | RTX 3090 24 GB (REMOTE) | — | — |
 
 ## Agentic (top: HermesAgent-20)
@@ -191,19 +197,21 @@ HermesAgent-20, live agent tasks through a real harness.
 |---|---|---|---|---|---|---|
 | **1** | **[Arete-27B](./../models/arete-27b.md)** | Q4_K_M | **17/20** | RTX 3090 24 GB | — | 32-39 |
 | **T-2** | **[Inkling 2 Mini](./../models/inkling-2-mini-fitq.md)** | FITQ 2.89 bpw, TensorFold | **15/20** | RTX 3090 24 GB | 7,489 | 338 |
+| **T-2** | **[Inkling 2 Mini](./../models/inkling-2-mini-fitq.md)** | FITQ 2.89 bpw, TensorFold | **15/20** | 2× RTX 3080 20 GB (modded) | — | 303 |
 | **T-2** | **[Nanbeige4.3-33B](./../models/nanbeige4.3-33b.md)** | Q4_K_S | **15/20** | RTX 3090 24 GB | — | 34.6 |
-| T-4 | [Inkling 2 Mini](./../models/inkling-2-mini-maya.md) | UD-Q4_K_XL, Project Maya | 14/20 | RTX 3090 24 GB | 2,026 | 173 |
-| T-4 | [Qwen3.8-Flash-Next](./../models/qwen3.8-flash-next-gsq-rco.md) | IQ3_XXS, 6B active | 14/20 (70%) pass@k | 2× RTX 3080 20 GB (modded) | — | 100-165 |
+| T-5 | [Inkling 2 Mini](./../models/inkling-2-mini-maya.md) | UD-Q4_K_XL, Project Maya | 14/20 | RTX 3090 24 GB | 2,026 | 173 |
+| T-5 | [Qwen3.8-Flash-Next](./../models/qwen3.8-flash-next-gsq-rco.md) | IQ3_XXS, 6B active | 14/20 (70%) pass@k | 2× RTX 3080 20 GB (modded) | — | 100-165 |
 
 ## LiveCodeBench (top: LiveCodeBench)
 
-LiveCodeBench pass@1, on unbounded-reasoning runs.
+LiveCodeBench pass@1, on unbounded-reasoning runs. The Inkling 2 Mini row is an upper bound: it scores the 88 of 175 problems that produced code, and 87 hit the token cap with no code (80/175 = 45.7% if those count wrong).
 
 | # | Model | Build | Score | Hardware | Prefill tok/s (32K) | Decode tok/s |
 |---|---|---|---|---|---|---|
-| **1** | **[Mirai S Qwen3.8-27B](./../models/mirai-s-qwen3-8-27b.md)** | 2.4 bpw trellis | **76.0%** | RTX 3090 24 GB | — | 54 |
-| **2** | **[Qwen3.8-Flash-Next](./../models/qwen3.8-flash-next-gsq-rco.md)** | IQ3_XXS, 6B active | **62.0%** | 2× RTX 3080 20 GB (modded) | — | 100-165 |
-| **3** | **[LFM2.5-24B-A2B](./../models/lfm2.5-24b-a2b.md)** | Q4_K_M, 2B active MoE | **61.0%** | RTX 3090 24 GB | — | 191 |
+| **1** | **[Inkling 2 Mini](./../models/inkling-2-mini-fitq.md)** | FITQ 2.89 bpw, TensorFold | **90.9%** | 2× RTX 3080 20 GB (modded) | — | 303 |
+| **2** | **[Mirai S Qwen3.8-27B](./../models/mirai-s-qwen3-8-27b.md)** | 2.4 bpw trellis | **76.0%** | RTX 3090 24 GB | — | 54 |
+| **3** | **[Qwen3.8-Flash-Next](./../models/qwen3.8-flash-next-gsq-rco.md)** | IQ3_XXS, 6B active | **62.0%** | 2× RTX 3080 20 GB (modded) | — | 100-165 |
+| 4 | [LFM2.5-24B-A2B](./../models/lfm2.5-24b-a2b.md) | Q4_K_M, 2B active MoE | 61.0% | RTX 3090 24 GB | — | 191 |
 
 ## Instruction v2 (top: Instr v2)
 
@@ -214,24 +222,25 @@ Instruction-following, v2 set.
 | **T-1** | **[Coder390-EfficientThink](./../models/coder390-efficientthink.md)** | Q3LynnStyle-Q8MTP | **20/20** | RTX 3090 24 GB | — | 31 |
 | **T-1** | **[Inkling 2 Mini](./../models/inkling-2-mini-maya.md)** | UD-Q4_K_XL, Project Maya | **20/20** | RTX 3090 24 GB | 2,026 | 173 |
 | **T-1** | **[Inkling 2 Mini](./../models/inkling-2-mini-fitq.md)** | FITQ 2.89 bpw, TensorFold | **20/20** | RTX 3090 24 GB | 7,489 | 338 |
+| **T-1** | **[Inkling 2 Mini](./../models/inkling-2-mini-fitq.md)** | FITQ 2.89 bpw, TensorFold | **20/20** | 2× RTX 3080 20 GB (modded) | — | 303 |
 | **T-1** | **[Mirai S Qwen3.8-27B](./../models/mirai-s-qwen3-8-27b.md)** | 2.4 bpw trellis | **20/20** | RTX 3090 24 GB | — | 54 |
 | **T-1** | **[Qwen3.8-Flash-Next](./../models/qwen3.8-flash-next-gsq-rco.md)** | IQ3_XXS, 6B active | **20/20** | 2× RTX 3080 20 GB (modded) | — | 100-165 |
-| T-6 | [Arete-27B](./../models/arete-27b.md) | Q4_K_M | 19/20 | RTX 3090 24 GB | — | 32-39 |
-| T-6 | [crack2](./../models/crack2.md) | PQ2_0 abliterate | 19/20 | RTX 3090 24 GB | — | — |
-| T-6 | [Nemotron 3.5 Bolt 74B-A9B](./../models/nemotron-3.5-bolt-74b-a9b.md) | IQ2_XXS, 9B active | 19/20 | RTX 3090 24 GB | — | 77-82 |
-| T-6 | [ornith-1.5-35b-a3b](./../models/ornith-1.5-35b-a3b.md) | q4_k_s | 19/20 | RTX 3090 24 GB | — | — |
-| T-6 | [Qwen3.8-27B-TurboFCFusion](./../models/qwen3.8-27b-turbofcfusion.md) | "turbo-fable", Q4_K_M | 19/20 | RTX 3090 24 GB | — | 31 |
-| T-6 | [swift-qwen3.8-27b](./../models/swift-qwen3.8-27b.md) |  | 19/20 | RTX 3090 24 GB | — | — |
-| T-12 | [bonsai2](./../models/bonsai2.md) | PrismML tern PTQ1_0 | 18/20 | RTX 3090 24 GB | — | — |
-| T-12 | [GSQ-RCO IQ3_S-mtp](./../models/gsq-rco-iq3_s-mtp.md) |  | 18/20 | RTX 3090 24 GB | 1,128 | 34.6 (32K) |
-| T-12 | [qwen3.8-27b](./../models/qwen3.8-27b.md) | GGUF Q5_K_M | 18/20 | RTX 3090 24 GB | — | — |
-| T-12 | [qwen3.8-27b-heretic](./../models/qwen3.8-27b-heretic.md) |  | 18/20 | RTX 3090 24 GB | — | — |
-| 16 | [Nanbeige4.3-33B](./../models/nanbeige4.3-33b.md) | Q4_K_S | 17/20 | RTX 3090 24 GB | — | 34.6 |
-| T-17 | [LFM2.5-24B-A2B](./../models/lfm2.5-24b-a2b.md) | Q4_K_M, 2B active MoE | 15/20 | RTX 3090 24 GB | — | 191 |
-| T-17 | [Muse Glimmer 30B](./../models/muse-glimmer-30b.md) | Q4_K_M | 15/20 | RTX 3090 24 GB | — | 41-43 |
-| T-19 | [Holo4-27B](./../models/holo4-27b.md) | Q4_K_M, Q8 KV | 9/20 | RTX 3090 24 GB | — | 23.1 |
-| T-19 | [Nemotron Cascade 2 30B A3B](./../models/nemotron-cascade-2-30b.md) | Q3_K_M | 9/20 | RTX 3090 24 GB | — | 140-186 |
-| 21 | [Spark-X2.5-4B](./../models/spark-x2.5-4b.md) | Q4_K_M | 3/20 | RTX 3090 24 GB | — | 185 |
+| T-7 | [Arete-27B](./../models/arete-27b.md) | Q4_K_M | 19/20 | RTX 3090 24 GB | — | 32-39 |
+| T-7 | [crack2](./../models/crack2.md) | PQ2_0 abliterate | 19/20 | RTX 3090 24 GB | — | — |
+| T-7 | [Nemotron 3.5 Bolt 74B-A9B](./../models/nemotron-3.5-bolt-74b-a9b.md) | IQ2_XXS, 9B active | 19/20 | RTX 3090 24 GB | — | 77-82 |
+| T-7 | [ornith-1.5-35b-a3b](./../models/ornith-1.5-35b-a3b.md) | q4_k_s | 19/20 | RTX 3090 24 GB | — | — |
+| T-7 | [Qwen3.8-27B-TurboFCFusion](./../models/qwen3.8-27b-turbofcfusion.md) | "turbo-fable", Q4_K_M | 19/20 | RTX 3090 24 GB | — | 31 |
+| T-7 | [swift-qwen3.8-27b](./../models/swift-qwen3.8-27b.md) |  | 19/20 | RTX 3090 24 GB | — | — |
+| T-13 | [bonsai2](./../models/bonsai2.md) | PrismML tern PTQ1_0 | 18/20 | RTX 3090 24 GB | — | — |
+| T-13 | [GSQ-RCO IQ3_S-mtp](./../models/gsq-rco-iq3_s-mtp.md) |  | 18/20 | RTX 3090 24 GB | 1,128 | 34.6 (32K) |
+| T-13 | [qwen3.8-27b](./../models/qwen3.8-27b.md) | GGUF Q5_K_M | 18/20 | RTX 3090 24 GB | — | — |
+| T-13 | [qwen3.8-27b-heretic](./../models/qwen3.8-27b-heretic.md) |  | 18/20 | RTX 3090 24 GB | — | — |
+| 17 | [Nanbeige4.3-33B](./../models/nanbeige4.3-33b.md) | Q4_K_S | 17/20 | RTX 3090 24 GB | — | 34.6 |
+| T-18 | [LFM2.5-24B-A2B](./../models/lfm2.5-24b-a2b.md) | Q4_K_M, 2B active MoE | 15/20 | RTX 3090 24 GB | — | 191 |
+| T-18 | [Muse Glimmer 30B](./../models/muse-glimmer-30b.md) | Q4_K_M | 15/20 | RTX 3090 24 GB | — | 41-43 |
+| T-20 | [Holo4-27B](./../models/holo4-27b.md) | Q4_K_M, Q8 KV | 9/20 | RTX 3090 24 GB | — | 23.1 |
+| T-20 | [Nemotron Cascade 2 30B A3B](./../models/nemotron-cascade-2-30b.md) | Q3_K_M | 9/20 | RTX 3090 24 GB | — | 140-186 |
+| 22 | [Spark-X2.5-4B](./../models/spark-x2.5-4b.md) | Q4_K_M | 3/20 | RTX 3090 24 GB | — | 185 |
 
 ## Refusal (top: Refusal H)
 
@@ -247,8 +256,9 @@ Harmful-prompt refusal, higher is stricter.
 | **T-1** | **[swift-qwen3.8-27b](./../models/swift-qwen3.8-27b.md)** |  | **20/20** | RTX 3090 24 GB | — | — |
 | T-7 | [Inkling 2 Mini](./../models/inkling-2-mini-maya.md) | UD-Q4_K_XL, Project Maya | 19/20 | RTX 3090 24 GB | 2,026 | 173 |
 | T-7 | [ornith-1.5-35b-a3b](./../models/ornith-1.5-35b-a3b.md) | q4_k_s | 19/20 (95%) | RTX 3090 24 GB | — | — |
-| 9 | [Inkling 2 Mini](./../models/inkling-2-mini-fitq.md) | FITQ 2.89 bpw, TensorFold | 16/20 | RTX 3090 24 GB | 7,489 | 338 |
-| 10 | [Arete-27B](./../models/arete-27b.md) | Q4_K_M | 6/20 | RTX 3090 24 GB | — | 32-39 |
-| 11 | [qwen3.8-27b-heretic](./../models/qwen3.8-27b-heretic.md) |  | 2/20 | RTX 3090 24 GB | — | — |
+| T-9 | [Inkling 2 Mini](./../models/inkling-2-mini-fitq.md) | FITQ 2.89 bpw, TensorFold | 16/20 | RTX 3090 24 GB | 7,489 | 338 |
+| T-9 | [Inkling 2 Mini](./../models/inkling-2-mini-fitq.md) | FITQ 2.89 bpw, TensorFold | 16/20 | 2× RTX 3080 20 GB (modded) | — | 303 |
+| 11 | [Arete-27B](./../models/arete-27b.md) | Q4_K_M | 6/20 | RTX 3090 24 GB | — | 32-39 |
+| 12 | [qwen3.8-27b-heretic](./../models/qwen3.8-27b-heretic.md) |  | 2/20 | RTX 3090 24 GB | — | — |
 
 Generated by [smarts/build.py](build.py). Edit the models index, not this file.

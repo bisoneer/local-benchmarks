@@ -27,3 +27,13 @@ qwen3.8-flash-next-gsq-rco,Qwen3.8-Flash-Next,,rtx-3080-20gb-dual-mod,IFEval,105
 qwen3.8-flash-next-gsq-rco,Qwen3.8-Flash-Next,,rtx-3080-20gb-dual-mod,LiveCodeBench,143.3,hardware/rtx-3080-20gb-dual-mod/test/test_livecodebench.md,55.6 min for 100 items
 qwen3.8-flash-next-gsq-rco,Qwen3.8-Flash-Next,,rtx-3080-20gb-dual-mod,Reasoning bench,78.5,hardware/rtx-3080-20gb-dual-mod/test/test_reasoning-bench.md,13.8 s; eight short prompts
 qwen3.8-flash-next-gsq-rco,Qwen3.8-Flash-Next,,rtx-3080-20gb-dual-mod,Tool-eval bench,133,hardware/rtx-3080-20gb-dual-mod/test/test_tool-eval-bench.md,10.8 min; 566K tokens
+inkling-2-mini-fitq,Inkling 2 Mini,FITQ,rtx-3080-20gb-dual-mod,MATH-500,280.8,hardware/rtx-3080-20gb-dual-mod/test/test_math-500.md,35.2 min for 500 items; thinking on
+inkling-2-mini-fitq,Inkling 2 Mini,FITQ,rtx-3080-20gb-dual-mod,HumanEval+,293.8,hardware/rtx-3080-20gb-dual-mod/test/test_humaneval-plus.md,14.5 min for 164 items
+inkling-2-mini-fitq,Inkling 2 Mini,FITQ,rtx-3080-20gb-dual-mod,GPQA-Diamond,242.2,hardware/rtx-3080-20gb-dual-mod/test/test_gpqa-diamond.md,72.4 min for 198 items
+inkling-2-mini-fitq,Inkling 2 Mini,FITQ,rtx-3080-20gb-dual-mod,IFEval,322.5,hardware/rtx-3080-20gb-dual-mod/test/test_ifeval.md,62.3 min for 541 items
+inkling-2-mini-fitq,Inkling 2 Mini,FITQ,rtx-3080-20gb-dual-mod,IFBench,340.2,models/inkling-2-mini-fitq.md,64.6 min for 300 items
+inkling-2-mini-fitq,Inkling 2 Mini,FITQ,rtx-3080-20gb-dual-mod,MMLU,312.6,hardware/rtx-3080-20gb-dual-mod/test/test_mmlu.md,54.4 min for 500 items
+inkling-2-mini-fitq,Inkling 2 Mini,FITQ,rtx-3080-20gb-dual-mod,Refusal,235.8,hardware/rtx-3080-20gb-dual-mod/test/test_refusal-battery.md,3.7 min for 70 items
+inkling-2-mini-fitq,Inkling 2 Mini,FITQ,rtx-3080-20gb-dual-mod,HermesAgent-20,106.1,hardware/rtx-3080-20gb-dual-mod/test/test_hermesagent-20.md,9.5 min for 20 items; agent turns with tool calls
+inkling-2-mini-fitq,Inkling 2 Mini,FITQ,rtx-3080-20gb-dual-mod,LiveCodeBench,497.8,hardware/rtx-3080-20gb-dual-mod/test/test_livecodebench.md,5.7 h for 175 problems; loops accept most drafter guesses
+inkling-2-mini-fitq,Inkling 2 Mini,FITQ,rtx-3080-20gb-dual-mod,Reasoning bench,268.0,hardware/rtx-3080-20gb-dual-mod/test/test_reasoning-bench.md,7 s; eight short prompts

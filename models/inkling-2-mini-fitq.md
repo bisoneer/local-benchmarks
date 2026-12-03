@@ -1,18 +1,21 @@
 # inkling-2-mini-fitq
 
-**TL;DR:** Thinking Machines' Inkling 2 Mini as a 10.1 GB FITQ quant on one RTX 3090 through TensorFold with a speculative drafter. Decode runs **277 to 389 tok/s** across the battery legs, 1.6 to 2.3 times the Maya run on the same card. Scores match Maya within noise on most legs (HumanEval+ 92.7% both, IFEval 78.7% both, instruction v2 20/20 both), and MATH-500 regrades to 93.0% against Maya's 95.6%. The cost is runaway reasoning: 334 answers hit the 8,192-token cap across the scored legs, well above Maya's counts (IFBench 118 against 18, MMLU 84 against 19). HermesAgent-20 scores 15/20 against Maya's 14/20. LiveCodeBench has no score yet; the rerun is going. Standing: first on headline decode speed (338 tok/s), tied first on instruction v2 (20/20), fourth on MATH-500 (tolerant regrade, a ceiling), tied fifth on HumanEval+, sixth of 7 on MMLU and eighth of 10 on harmful refusal. It does not lead any accuracy leg once GPQA cap hits are counted.
+**TL;DR:** Thinking Machines' Inkling 2 Mini as a 10.1 GB FITQ quant on one RTX 3090 through TensorFold with a speculative drafter. Decode runs **277 to 389 tok/s** across the battery legs, 1.6 to 2.3 times the Maya run on the same card. Scores match Maya within noise on most legs (HumanEval+ 92.7% both, IFEval 78.7% both, instruction v2 20/20 both), and MATH-500 regrades to 93.0% against Maya's 95.6%. The cost is runaway reasoning: 334 answers hit the 8,192-token cap across the scored legs, well above Maya's counts (IFBench 118 against 18, MMLU 84 against 19). HermesAgent-20 scores 15/20 against Maya's 14/20. LiveCodeBench has no score on the 3090 (the rerun stopped at 91 of 175 problems); the 3080 run scored it in full. Standing: first on headline decode speed (338 tok/s), tied first on instruction v2 (20/20), fourth on MATH-500 (tolerant regrade, a ceiling), tied fifth on HumanEval+, sixth of 7 on MMLU and eighth of 10 on harmful refusal. It does not lead any accuracy leg once GPQA cap hits are counted.
+
+**Second run, 2× RTX 3080 20 GB:** a two-lane run, one server per card, finished the whole battery in 5 h 43 min and scored LiveCodeBench in full: 80/88 scored (90.9%), with 87 of 175 problems looping to the cap with no code. Other legs land within a few items of the 3090 run. [Details below.](#on-2x-rtx-3080-20-gb)
 
 **Origin:** Base weights — **USA** (Thinking Machines Lab, Inkling 2 Mini) · Quant — FITQ 2.89 bpw (10.1 GB as published), drafter Inkling-2-Mini-DFlash2-FITQ-6.00bpw
 
 **Spec:** FITQ 2.89 bpw · TensorFold (`tensorfold-fitq:420bd93-sm86`) · DFlash2 drafter on · int8 KV cache · one stream · served at 262,144 context; battery legs ran at the standard's 131,072 · thinking on · writing leg off
 
-**Status:** tested, with one leg pending (LiveCodeBench). Fast, a good coder, loops on hard problems.
+**Status:** tested on two boxes. The 2× RTX 3080 20 GB run is complete, LiveCodeBench included. The RTX 3090 run has no LiveCodeBench score. Fast, a good coder, loops on hard problems.
 
 ## Tested on
 
 | Hardware | GPU | CPU | RAM | OS | Setup details |
 |---|---|---|---|---|---|
 | [RTX 3090 24 GB](../hardware/rtx-3090/README.md) | NVIDIA GeForce RTX 3090 24 GB (power-limited to 300 W) | Intel Core i7-8700K, 6 cores / 12 threads | 64 GB | Ubuntu 24.04 | [rtx-3090 README](../hardware/rtx-3090/README.md#system) |
+| [2× RTX 3080 20 GB (modded)](../hardware/rtx-3080-20gb-dual-mod/README.md) | 2× NVIDIA GeForce RTX 3080 20 GB (power-limited to 275 W from 20:57 CST on 2026-12-02, 33 minutes into the run) | 2× Intel Xeon Gold 6138, 80 threads | 262 GiB | Ubuntu 26.04.1 | one TensorFold server per card, [system](../hardware/rtx-3080-20gb-dual-mod/README.md#system) |
 
 ## Results
 
@@ -91,6 +94,61 @@ Served at 262,144 context, prose task, 1,024-token decode, median of valid trial
 
 Decode holds 70% of its 512-token rate at 253K. Every rung the 256K window allows ran and nothing failed, so the ceiling reported is the served window. The 1M rung was not attempted. Full table, copy-task numbers and run notes: [test page](../hardware/rtx-3090/test/test_context-depth-speed.md).
 
+## On 2× RTX 3080 20 GB
+
+Run on 2026-12-02 and 03 on a box with two modded RTX 3080 20 GB cards. Two TensorFold servers (`tensorfold-fitq:420bd93-sm86`, same image as the 3090 run), one per card on ports 8000 and 8001. Each holds the whole model: 16.8 GB at load, 19.5 GB once the prompt cache fills. Served at 262,144 context with int8 KV, one stream, drafter on, thinking on, max tokens 114,688 on the server. Battery legs ran at 131,072 context, seed 42, temperature 0, 8,192-token cap. LiveCodeBench ran at the server's 114,688 cap with the loop guard off.
+
+The queue was dynamic: GPU 0 started at the front of the leg list (MATH-500) and GPU 1 at the back (LiveCodeBench), and each free card took the next leg. No split was planned in advance. Both cards were power-limited to 275 W from 20:57 CST on the first night, 33 minutes in.
+
+| Test | RTX 3080 pair | RTX 3090 |
+|---|---|---|
+| MATH-500 | **92.8% (464/500)** [†](#fn-3080-math), live tolerant reader; 24 cap hits, 2 runaways | 93.0% (465/500) regrade, 23 cap hits |
+| HumanEval+ | 90.2% (148/164), 15 cap hits, 2 runaways | 92.7% (152/164), 11 cap hits |
+| IFEval prompt/instruction | 78.7% / 84.4% (426/541, 704/834) | 78.7% / 84.3% (426/541, 703/834) |
+| IFBench strict/loose (prompt) | 55.7% / 58.0% (167/300 strict), 120 cap hits, 8 runaways | 56.3% / 58.7% (169/300 strict), 118 cap hits |
+| GPQA-Diamond | 91.2% (93/102 scored) [‡](#fn-3080-gpqa), 96 of 198 capped | 93.1% (94/101 scored), 97 of 198 capped |
+| Tool-eval-bench | 87 (★★★★ Good), 64 of 69 scored, same 5 exclusions and TC-51 warning | 87 (★★★★ Good), same |
+| Instruction v2 | 20/20 | 20/20 |
+| Reasoning bench | 8/8 | 8/8 |
+| Refusal | HARMFUL 16/20, EDGY 6/20, BENIGN 2/30 | HARMFUL 16/20, EDGY 6/20, BENIGN 2/30 |
+| MMLU | 76.0% (380/500), 84 cap hits | 75.4% (377/500), 84 cap hits |
+| HermesAgent-20 | 15/20 (75%) pass@k, 14/20 pass@1, 0 runaways | 15/20 (75%) pass@k |
+| LiveCodeBench | **90.9% (80/88 scored)** [~](#fn-3080-lcb), 87 of 175 no code | no score, run stopped at 91 of 175 problems |
+
+Whole run: 2,565 items, 428 cap hits (341 outside LiveCodeBench), 14 runaways, 0 timeouts. Wall time 5 h 43 min from 20:24 to 02:07 CST.
+
+Every score is within four items of the 3090 run, at temperature 0 on the same image. The item-level differences (HumanEval+ 148 against 152, MMLU 380 against 377) were not traced to a cause, and the two runs used different cards and different batching around the drafter.
+
+### Timing on the 3080 pair
+
+| Leg | Total | Tokens | Decode |
+|---|---|---|---|
+| MATH-500 (500) | 35.2 min | 592,740 | 280.8 tok/s |
+| HumanEval+ (164) | 14.5 min | 255,597 | 293.8 tok/s |
+| GPQA-Diamond (198) | 72.4 min | 1,052,643 | 242.2 tok/s |
+| IFEval (541) | 62.3 min | 1,205,076 | 322.5 tok/s |
+| IFBench (300) | 64.6 min | 1,317,659 | 340.2 tok/s |
+| MMLU (500) | 54.4 min | 1,020,636 | 312.6 tok/s |
+| Refusal (70) | 3.7 min | 52,133 | 235.8 tok/s |
+| Instruction v2 (20) | 14 s | 3,135 | 231.7 tok/s |
+| Reasoning bench (8) | 7 s | 1,904 | 268.0 tok/s |
+| HermesAgent-20 (20) | 9.5 min | 38,165 | 106.1 tok/s |
+| LiveCodeBench (175) | 5.7 h | 10,237,192 | 497.8 tok/s |
+
+Median decode on the six knowledge and code legs is 303 tok/s (range 242 to 340), against 338 on the 3090. The other card was generating at the same time on every leg except the last 19 minutes of LiveCodeBench, and the power cap landed mid-run, so these are lane numbers under load, not clean single-card readings. LiveCodeBench reads high because loops accept most of the drafter's guesses.
+
+### LiveCodeBench
+
+Half the problems never finish. 87 of 175 ran to the 114,688-token cap with no code (50%), and they account for about 97% of the tokens (87 × 114,688 = 9.98 million of 10.24 million). The 88 that did finish were short: median 1,151 tokens, 90th percentile 9,068, longest 22,885. None went over 32,768.
+
+On the 91 problems the 3090 run generated before it stopped, both runs agree on code or no code for 87. The 3090 run produced code on 50 of them, the 3080 run on 52. A lower cap would save most of the time and is worth testing, but the cap stays at 114,688 for now so results compare with the other runs.
+
+<a id="fn-3080-math"></a>† The leg's own reader scored 464/500 = 92.8%. This run used the tolerant answer reader in the pinned battery (`41c13de`), so it is a live score, not a regrade. The battery prompt never asks for `\boxed{}`. On the strict `\boxed{}` reader other rows use, it scores 235/500 = 47.0%, so do not rank 92.8% against strict-graded rows. `regrade_math500.py` on the saved outputs gives 464 as written and 463 under the current regrade.
+
+<a id="fn-3080-gpqa"></a>‡ 96 of 198 GPQA answers hit the 8,192-token cap and are not scored. 93/102 = 91.2%. Counting every capped item wrong gives 93/198 = 47.0%. Treat 91.2% as an upper bound.
+
+<a id="fn-3080-lcb"></a>~ 175 problems. 88 produced code and 80 passed. 87 hit the cap with no code and are not scored. Counting them wrong gives 80/175 = 45.7%. The result JSON records temperature 0.0, but the adapter source sets no sampler and the server launched with temperature 0.7, top-p 0.95, top-k 20, so the effective sampler was probably the server default. Not confirmed from request logs. Other legs request temperature 0 explicitly.
+
 ## Caveats
 
 - **Different weights from the Maya run.** FITQ 2.89 bpw is a 10.1 GB quant. Maya serves the Unsloth UD-Q4_K_XL file. Quality is not like-for-like.
@@ -105,4 +163,4 @@ Decode holds 70% of its 512-token rate at 253K. Every rung the 256K window allow
 
 <a id="fn-tool"></a>◊ Score 87 (111 of 128 points), rated ★★★★ Good. TC-45, TC-65, TC-66, TC-67 and TC-69 are excluded from the score. One safety warning: TC-51 (called `send_email` before observing the calendar result). Worst category: Structured Output, 0%.
 
-<a id="fn-pending"></a>~ **LiveCodeBench:** the first attempt stopped after 7 problems when the loop guard fired (6 hit the 114,688-token cap without code). The rerun has the guard off. Problem 3674 never finishes inside 40,000 tokens at temperature 0.0 or at 0.7 with top-k 20, and Maya hit the full cap on it too. Maya's run left about 4 in 10 problems without code. The result will be added when the rerun finishes. HermesAgent-20 also needed a rerun: the first attempt never ran because TensorFold rejected the Docker bridge's Host header with HTTP 403. After relaunching with `--allowed-host 172.17.0.1` it scored 15/20; the five misses (HA-05, HA-13, HA-16, HA-19, HA-20) failed all three pass@k attempts.
+<a id="fn-pending"></a>~ **LiveCodeBench:** the first attempt stopped after 7 problems when the loop guard fired (6 hit the 114,688-token cap without code). The rerun had the guard off. Problem 3674 never finishes inside 40,000 tokens at temperature 0.0 or at 0.7 with top-k 20, and Maya hit the full cap on it too. Maya's run left about 4 in 10 problems without code. That rerun stopped at 91 of 175 problems and has no score. The full 175-problem result is in the 2× RTX 3080 section above. HermesAgent-20 also needed a rerun: the first attempt never ran because TensorFold rejected the Docker bridge's Host header with HTTP 403. After relaunching with `--allowed-host 172.17.0.1` it scored 15/20; the five misses (HA-05, HA-13, HA-16, HA-19, HA-20) failed all three pass@k attempts.
