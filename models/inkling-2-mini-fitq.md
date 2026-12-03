@@ -117,7 +117,7 @@ The queue was dynamic: GPU 0 started at the front of the leg list (MATH-500) and
 
 Whole run: 2,565 items, 428 cap hits (341 outside LiveCodeBench), 14 runaways, 0 timeouts. Wall time 5 h 43 min from 20:24 to 02:07 CST.
 
-Every score is within four items of the 3090 run, at temperature 0 on the same image. The item-level differences (HumanEval+ 148 against 152, MMLU 380 against 377) were not traced to a cause, and the two runs used different cards and different batching around the drafter.
+Every score is within four items of the 3090 run, at temperature 0 on the same image. The differences are run-to-run noise, not a hardware effect. Outputs agree for the first few thousand characters of reasoning and then split. The split decides whether a chain finishes or loops to the 8,192-token cap, and capped items count wrong. Of 164 HumanEval+ items, 25 differ in reasoning between the two runs, and the four score flips are all a finish on the 3090 against a cap on the 3080. MMLU has 11 flips (4 for the 3090, 7 for the 3080), 8 of them finish against cap. A repeat test on the 3080 pair confirms it: five flipped MMLU prompts were sent twice to each card at temperature 0, and on 5 of those 10 card-and-prompt pairs the same card gave two different outputs for the identical request.
 
 ### Timing on the 3080 pair
 
