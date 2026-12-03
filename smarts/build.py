@@ -95,32 +95,44 @@ def load_rows() -> list[Row]:
 
 
 def short_status(status: str) -> str:
-    status = status.strip()
-    for token in ("tested", "kept", "pruned", "rejected", "remote"):
-        if status.startswith(token):
-            return token
-    return status[:14]
+    """Cut at the first clause boundary so the cell never ends mid-word."""
+    head = re.split(r"[:;,]| \u2014 | - ", status.strip(), maxsplit=1)[0].strip()
+    return head if len(head) <= 28 else head[:28].rsplit(" ", 1)[0]
+
+
+def split_name(raw: str) -> tuple[str, str]:
+    """Return (display name, build). Build is the trailing parenthetical: quant and engine."""
+    name = raw.replace("**", "").strip()
+    m = re.search(r"\s*\(([^)]*)\)\s*$", name)
+    if not m:
+        return name, ""
+    return name[: m.start()].strip(), m.group(1).strip()
 
 
 def render_category(label: str, col: int, unit: str, note: str, rows: list[Row]) -> list[str]:
     scored = [r for r in rows if score_value(r.cells[col]) is not None]
     ranked = [r for r in scored if not is_remote(r)]
     ranked.sort(key=lambda r: score_value(r.cells[col]), reverse=True)
-    cutoff = min(3, len(ranked))
-    floor = score_value(ranked[cutoff - 1].cells[col]) if cutoff else None
     remotes = sorted((r for r in scored if is_remote(r)), key=lambda r: score_value(r.cells[col]), reverse=True)
 
     lines = [f"## {label}", "", note, "",
-             "| # | Model | Score | Hardware | Status |",
-             "|---|---|---|---|---|"]
-    for pos, r in enumerate(ranked, start=1):
-        top = pos <= 3 or (floor is not None and score_value(r.cells[col]) == floor and pos > 3)
-        score = r.cells[col]
-        disp = re.sub(r"\s*\([^)]*\)\s*$", "", r.name.replace("**", "").strip()).strip()
+             "| # | Model | Build | Score | Hardware | Status |",
+             "|---|---|---|---|---|---|"]
+    vals = [score_value(r.cells[col]) for r in ranked]
+    for idx, r in enumerate(ranked):
+        pos = vals.index(vals[idx]) + 1
+        shared = vals.count(vals[idx]) > 1
+        top = pos <= 3
+        rank = f"T-{pos}" if shared else str(pos)
+        disp, build = split_name(r.name)
         hl = "**" if top else ""
-        lines.append(f"| {hl}{pos}{hl} | {hl}[{disp}](./../models/{r.slug}.md){hl} | {hl}{score}{hl} | {r.hardware} | {short_status(r.status)} |")
+        lines.append(
+            f"| {hl}{rank}{hl} | {hl}[{disp}](./../models/{r.slug}.md){hl} | {build} | {hl}{r.cells[col]}{hl} "
+            f"| {r.hardware} | {short_status(r.status)} |"
+        )
     for r in remotes:
-        lines.append(f"| — | {r.name.replace('**', '').strip()} | {r.cells[col]} | {r.hardware} (REMOTE) | {short_status(r.status)} |")
+        disp, build = split_name(r.name)
+        lines.append(f"| \u2014 | {disp} | {build} | {r.cells[col]} | {r.hardware} (REMOTE) | {short_status(r.status)} |")
     lines.append("")
     return lines
 
