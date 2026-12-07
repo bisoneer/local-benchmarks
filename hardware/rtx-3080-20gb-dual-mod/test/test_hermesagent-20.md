@@ -10,6 +10,7 @@
 |---|---|---|---|---|---|---|---|
 | **Qwen3.8-Flash-Next** (IQ3_XXS, 6B active) | China (AT pub.) | 13/20 (65%) pass@1; 14/20 (70%) pass@k[‡](#fn-dagger) | 20 | 0 | 469,498 | 13.2 min | thinking forced off; p50 turn 21.6 s; 1 flaky credited, 7 retried
 | **Inkling 2 Mini** (FITQ 2.89 bpw, TensorFold) | USA | 15/20 (75%) pass@k (k=3); 14/20 (70%) pass@1 | 20 | 0 | 38,165 completion / 552,577 total | 9.5 min | thinking forced on; 106.1 tok/s; HA-05, HA-13, HA-16, HA-17 and HA-19 failed all three attempts, one other scenario passed on retry |
+| **Qwen4-35B-A3B** (UD-Q4_K_XL, llama.cpp) | China | 14/20 (70%) pass@1; 16/20 (80%) pass@k (k=3) | 20 | 0 | 39,308 | 10.5 min | thinking forced on; 62.3 tok/s; HA-04, HA-12, HA-13, HA-16, HA-19 and HA-20 missed pass@1; 2 flaky credited, 4 systematic |
 
 **Hardware:** 2× modded RTX 3080 20 GB — 2× Intel Xeon Gold 6138, 262 GiB, Ubuntu 24.04 — Strata 0.1.57 + DFlash2.
 
