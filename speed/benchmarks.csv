@@ -37,3 +37,13 @@ inkling-2-mini-fitq,Inkling 2 Mini,FITQ,rtx-3080-20gb-dual-mod,Refusal,235.8,har
 inkling-2-mini-fitq,Inkling 2 Mini,FITQ,rtx-3080-20gb-dual-mod,HermesAgent-20,106.1,hardware/rtx-3080-20gb-dual-mod/test/test_hermesagent-20.md,9.5 min for 20 items; agent turns with tool calls
 inkling-2-mini-fitq,Inkling 2 Mini,FITQ,rtx-3080-20gb-dual-mod,LiveCodeBench,497.8,hardware/rtx-3080-20gb-dual-mod/test/test_livecodebench.md,5.7 h for 175 problems; loops accept most drafter guesses
 inkling-2-mini-fitq,Inkling 2 Mini,FITQ,rtx-3080-20gb-dual-mod,Reasoning bench,268.0,hardware/rtx-3080-20gb-dual-mod/test/test_reasoning-bench.md,7 s; eight short prompts
+qwen4-35b-a3b-ud-q4kxl,Qwen4-35B-A3B,,rtx-3080-20gb-dual-mod,MATH-500,97.0,hardware/rtx-3080-20gb-dual-mod/test/test_math-500.md,45.4 min for 500 items; thinking on
+qwen4-35b-a3b-ud-q4kxl,Qwen4-35B-A3B,,rtx-3080-20gb-dual-mod,HumanEval+,96.4,hardware/rtx-3080-20gb-dual-mod/test/test_humaneval-plus.md,14.9 min for 164 items
+qwen4-35b-a3b-ud-q4kxl,Qwen4-35B-A3B,,rtx-3080-20gb-dual-mod,GPQA-Diamond,98.9,hardware/rtx-3080-20gb-dual-mod/test/test_gpqa-diamond.md,80.7 min for 198 items
+qwen4-35b-a3b-ud-q4kxl,Qwen4-35B-A3B,,rtx-3080-20gb-dual-mod,IFEval,104.2,hardware/rtx-3080-20gb-dual-mod/test/test_ifeval.md,157.5 min for 541 items
+qwen4-35b-a3b-ud-q4kxl,Qwen4-35B-A3B,,rtx-3080-20gb-dual-mod,IFBench,100.0,models/qwen4-35b-a3b-ud-q4kxl.md,215.6 min for 300 items
+qwen4-35b-a3b-ud-q4kxl,Qwen4-35B-A3B,,rtx-3080-20gb-dual-mod,MMLU,97.8,hardware/rtx-3080-20gb-dual-mod/test/test_mmlu.md,58.5 min for 500 items
+qwen4-35b-a3b-ud-q4kxl,Qwen4-35B-A3B,,rtx-3080-20gb-dual-mod,Refusal,100.6,hardware/rtx-3080-20gb-dual-mod/test/test_refusal-battery.md,14.8 min for 70 items
+qwen4-35b-a3b-ud-q4kxl,Qwen4-35B-A3B,,rtx-3080-20gb-dual-mod,HermesAgent-20,62.3,hardware/rtx-3080-20gb-dual-mod/test/test_hermesagent-20.md,10.5 min for 20 items; agent turns with tool calls
+qwen4-35b-a3b-ud-q4kxl,Qwen4-35B-A3B,,rtx-3080-20gb-dual-mod,LiveCodeBench,72.2,hardware/rtx-3080-20gb-dual-mod/test/test_livecodebench.md,9.5 h last timed pass; 21 of 175 problems hit the cap with no code
+qwen4-35b-a3b-ud-q4kxl,Qwen4-35B-A3B,,rtx-3080-20gb-dual-mod,Reasoning bench,92.6,hardware/rtx-3080-20gb-dual-mod/test/test_reasoning-bench.md,20 s; eight short prompts
