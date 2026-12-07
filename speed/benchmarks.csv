@@ -45,5 +45,5 @@ qwen4-35b-a3b-ud-q4kxl,Qwen4-35B-A3B,,rtx-3080-20gb-dual-mod,IFBench,100.0,model
 qwen4-35b-a3b-ud-q4kxl,Qwen4-35B-A3B,,rtx-3080-20gb-dual-mod,MMLU,97.8,hardware/rtx-3080-20gb-dual-mod/test/test_mmlu.md,58.5 min for 500 items
 qwen4-35b-a3b-ud-q4kxl,Qwen4-35B-A3B,,rtx-3080-20gb-dual-mod,Refusal,100.6,hardware/rtx-3080-20gb-dual-mod/test/test_refusal-battery.md,14.8 min for 70 items
 qwen4-35b-a3b-ud-q4kxl,Qwen4-35B-A3B,,rtx-3080-20gb-dual-mod,HermesAgent-20,62.3,hardware/rtx-3080-20gb-dual-mod/test/test_hermesagent-20.md,10.5 min for 20 items; agent turns with tool calls
-qwen4-35b-a3b-ud-q4kxl,Qwen4-35B-A3B,,rtx-3080-20gb-dual-mod,LiveCodeBench,72.2,hardware/rtx-3080-20gb-dual-mod/test/test_livecodebench.md,9.5 h last timed pass; 21 of 175 problems hit the cap with no code
+qwen4-35b-a3b-ud-q4kxl,Qwen4-35B-A3B,,rtx-3080-20gb-dual-mod,LiveCodeBench,72.2,hardware/rtx-3080-20gb-dual-mod/test/test_livecodebench.md,9.5 h final pass; 21 of 175 problems hit the cap with no code
 qwen4-35b-a3b-ud-q4kxl,Qwen4-35B-A3B,,rtx-3080-20gb-dual-mod,Reasoning bench,92.6,hardware/rtx-3080-20gb-dual-mod/test/test_reasoning-bench.md,20 s; eight short prompts

@@ -288,7 +288,7 @@ Whole-run throughput: completion tokens over wall clock. It runs a little under 
 |---|---|---|---|
 | **1** | **[Inkling 2 Mini (FITQ)](../hardware/rtx-3080-20gb-dual-mod/test/test_livecodebench.md)** | **498** | 5.7 h for 175 problems; loops accept most drafter guesses |
 | **2** | **[Qwen3.8-Flash-Next](../hardware/rtx-3080-20gb-dual-mod/test/test_livecodebench.md)** | **143** | 55.6 min for 100 items |
-| **3** | **[Qwen4-35B-A3B](../hardware/rtx-3080-20gb-dual-mod/test/test_livecodebench.md)** | **72.2** | 9.5 h last timed pass; 21 of 175 problems hit the cap with no code |
+| **3** | **[Qwen4-35B-A3B](../hardware/rtx-3080-20gb-dual-mod/test/test_livecodebench.md)** | **72.2** | 9.5 h final pass; 21 of 175 problems hit the cap with no code |
 
 #### HermesAgent-20
 

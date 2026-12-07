@@ -34,7 +34,7 @@
 | LiveCodeBench | 72.7% (112/154 scored) [~](../hardware/rtx-3080-20gb-dual-mod/README.md#fn-qwen4-lcb) — 21 of 175 hit the cap with no code |
 | Context-depth speed | 55 tok/s decode at 115K prompt tokens (53% of the 512-token rate); deepest accepted prompt 114,792 tokens [details](#decode-speed-by-context-depth) |
 
-Leg time without LiveCodeBench adds up to 10.1 h. LiveCodeBench ran separately and its final pass finished at 00:57 on 2026-12-07, after earlier attempts were set aside (see [LiveCodeBench](#livecodebench)). Cap hits: MATH-500 5, HumanEval+ 3, GPQA-Diamond 40, IFBench 85, MMLU 9. LiveCodeBench had 21 problems end at the cap with no code (the leg's own counter says 18; the generation records show all 21 at `finish_reason: length`). IFBench logged 2 runaways. No timeouts.
+**Battery wall time: 42 h 38 min**, from the run start at 06:19 on 2026-12-05 to the final LiveCodeBench score at 00:57 on 2026-12-07 (CST). The other legs finished by 16:44 on 2026-12-05 (10.4 h). LiveCodeBench took the remaining 32 h: a first pass hit the leg timeout after 19.0 h, a parallel split attempt followed, and a serial pass of 9.5 h produced the score. The run log shows three resumes from checkpoint, so part of that span went to discarded attempts. Cap hits: MATH-500 5, HumanEval+ 3, GPQA-Diamond 40, IFBench 85, MMLU 9, LiveCodeBench 21 (see [LiveCodeBench](#livecodebench)). IFBench logged 2 runaways. No timeouts in the scored files.
 
 ## Timing
 
@@ -51,7 +51,7 @@ Leg time without LiveCodeBench adds up to 10.1 h. LiveCodeBench ran separately a
 | Reasoning bench (8) | 0.3 min | 1,886 | 92.6 tok/s |
 | HermesAgent-20 (20) | 10.5 min | 39,308 | 62.3 tok/s |
 | Tool-eval-bench (69) | not recorded | 398,139 | not recorded |
-| LiveCodeBench, last timed pass | 569.8 min | 2,469,244 | 72.2 tok/s |
+| LiveCodeBench, final pass | 569.8 min | 2,469,244 | 72.2 tok/s |
 
 The headline decode figure is the median of the six knowledge and code legs (MATH-500, HumanEval+, GPQA-Diamond, IFEval, IFBench, MMLU): 98 tok/s, range 96.4 to 104.2. HermesAgent-20 (62.3 tok/s) and LiveCodeBench (72.2 tok/s) ran slower.
 
@@ -85,7 +85,7 @@ The copy task was rejected at the 126,073 rung (the prose task at that rung meas
 
 ### LiveCodeBench
 
-Sampler: temperature 0.0, requested explicitly by the harness. 175 problems, 154 produced code and 112 of those passed (72.7%). 21 hit the 114,688-token cap with no code (112/175 = 64.0% if all count wrong). Of the 154 answers with code, the median was 2,238 tokens, the 90th percentile 50,822, the longest 106,153, and 27 went over 32,768. The scored file has no HTTP 500 or timeout records. Earlier attempts of this leg are kept as backups in the run directory and are not part of the score.
+Sampler: temperature 0.0, requested explicitly by the harness. 175 problems, 154 produced code and 112 of those passed (72.7%). **21 problems hit the 114,688-token cap with no code** (112/175 = 64.0% if all count wrong). All 21 records in the final generation file show exactly 114,688 completion tokens, `finish_reason: length` and "no code extracted"; no other problem came near the cap (next longest 106,153). The result file's own `cap_hits: 18` is a per-pass tally: the final resumed pass generated 23 problems and 18 of them capped, and the other 3 capped records were carried in from earlier passes. The 21 is the count of what happened. Of the 154 answers with code, the median was 2,238 tokens, the 90th percentile 50,822, the longest 106,153, and 27 went over 32,768. The scored file has no HTTP 500 or timeout records. Earlier passes are kept as backups in the run directory and are not part of the score.
 
 ### Tool-eval-bench
 
