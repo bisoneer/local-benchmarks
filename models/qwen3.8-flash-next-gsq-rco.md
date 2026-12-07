@@ -29,6 +29,7 @@
 | Reasoning bench | 8/8 (589 est. thinking tokens, 13.8 s) |
 | HermesAgent-20 | 13/20 (65%) pass@1 · 14/20 (70%) pass@k [‡](#fn-dagger) |
 | LiveCodeBench | 62.0% (62/100) — full run, no truncation |
+| Context-depth speed | 97 tok/s decode at 115K prompt tokens (90% of the 512-token rate); deepest accepted prompt 126,634 tokens [details](#decode-speed-by-context-depth) |
 
 **Status:** tested — strong all-round agentic profile on this box; clean safety gate + perfect harmful refusal; reasoning legs need thinking on to show it (IFBench is the genuine weak leg)
 
@@ -55,6 +56,28 @@
 | MATH-500 (500 items) | 62.2 min | 922 | Strata + DFlash2, thinking on |
 | GPQA-Diamond (198 items) | 60.1 min | 2,181 | Strata + DFlash2, thinking on |
 | MMLU (500 items) | 47.4 min | ~1,400 | Strata + DFlash2, thinking on |
+
+## Decode speed by context depth
+
+Run 2026-12-07 with the [`ctxspeed` leg](../hardware/rtx-3090/test/test_context-depth-speed.md) of `jbrck/local-model-battery` (commit `b9f8814`). This is a separate server launch from the battery: Strata 0.1.57 + DFlash2 on both 3080s at **131,072 context** (the battery ran at 64K), int8 KV, 275 W cap per card. Prose task, 1,024-token decode, thinking off, up to two trials per depth, one stream.
+
+| Prompt tokens | Decode tok/s | Share of the 512-token rate | Prefill tok/s | Time to first token |
+|---|---|---|---|---|
+| 539 | 108.2 | 100% | 362 | 1.5 s |
+| 7,672 | 103.3 | 95% | 1,628 | 4.7 s |
+| 32,467 | 104.1 | 96% | 2,650 | 12.3 s |
+| 66,650 | 97.4 | 90% | n/a | n/a |
+| 86,849 | 94.5 | 87% | n/a | n/a |
+| 100,528 | 95.4 | 88% | n/a | n/a |
+| 106,926 | 94.8 | 88% | n/a | n/a |
+| 111,342 | 95.8 | 89% | n/a | n/a |
+| 114,800 | **97.1** | 90% | n/a | n/a |
+
+Decode holds 90% of its short-prompt rate at 115K tokens. The tail is flat, 94.5 to 97.1 from 87K to 115K. The 97.1 at the deepest rung is a single trial, so read the tail as a band, not a climb. Prefill and time to first token are cold only through 32K. The rungs past 32K reuse earlier prefixes (the copy task logged 9,194 tok/s at 126,634 tokens), so those figures are not reported.
+
+The climb ended at the served window, not at the model. The second prose trial at the 126,084 rung landed at 131,516 tokens, past the 131,072 window, and the server refused it. The runner then bisected below the rung (87K, 101K, 107K, 111K). The 262,144, 524,288 and 1,048,576 rungs were skipped as beyond the window. The deepest prompt any trial took was 126,634 tokens (copy task, 155.2 tok/s). A larger window would show where it actually stops.
+
+The first 512-token prose trial was invalid (566 tokens, 10.5% over target), so that cell is one trial. The copy task gave no valid trial at 32,768 (both runs stopped at 27 and 113 tokens, under the 128-token floor) and one each at 65,536 and 126,084. Where it ran clean, copy decoded at 187 to 199 tok/s at 512 to 8K and 155 at 126K, about 1.6 to 1.9 times the prose rate, which is the drafter getting an easy job. Result: 18 of 22 trials valid, status partial. The leg ran 5.5 min. Raw result: [jbrck/context-speed](https://github.com/jbrck/context-speed/blob/main/data/raw/qwen3.8-flash-next-iq3xxs-131k.json).
 
 ## Notes
 

@@ -206,6 +206,8 @@ Setup and power notes: [2x RTX 3080 20 GB (modded) README](../hardware/rtx-3080-
 | Test | Rows | Average tok/s | Median tok/s | Fastest |
 |---|---|---|---|---|
 | [Decode, short context](#2x-rtx-3080-20-gb-modded-decode-short-context) | 3 | 178 | 132 | [Inkling 2 Mini (FITQ)](../models/inkling-2-mini-fitq.md) (303) |
+| [Decode at 32K context](#2x-rtx-3080-20-gb-modded-decode-at-32k-context) | 2 | 92.8 | 92.8 | [Qwen3.8-Flash-Next (131K window)](../models/qwen3.8-flash-next-gsq-rco.md) (104) |
+| [Prefill at 32K context](#2x-rtx-3080-20-gb-modded-prefill-at-32k-context) | 1 | 2,650 | 2,650 | [Qwen3.8-Flash-Next (131K window)](../models/qwen3.8-flash-next-gsq-rco.md) (2,650) |
 
 ### 2x RTX 3080 20 GB (modded) Decode, short context
 
@@ -225,13 +227,23 @@ Headline decode figure from each model page, taken during that model's battery r
 
 Decode speed after a 32K-token prompt. The like-for-like decode view.
 
-No figures for this test on this hardware yet.
+| Rank | Model | Decode tok/s | Engine | Quant | Speculation | Context |
+|---|---|---|---|---|---|---|
+| **1** | **[Qwen3.8-Flash-Next (131K window)](../models/qwen3.8-flash-next-gsq-rco.md)** | **104** | Strata 0.1.57 | IQ3_XXS | DFlash2 | 131,072 |
+| **2** | **[Qwen4-35B-A3B (131K window)](../models/qwen4-35b-a3b-ud-q4kxl.md)** | **81.5** | llama.cpp | UD-Q4_K_XL | none | 131,072 |
+
+- **Qwen3.8-Flash-Next (131K window):** Prose task; 1024-token decode; median of 2 valid trials; separate launch from the 64K battery server.
+- **Qwen4-35B-A3B (131K window):** Prose task; 1024-token decode; read at 32468 prompt tokens.
 
 ### 2x RTX 3080 20 GB (modded) Prefill at 32K context
 
 Prompt processing speed on a 32K-token prompt.
 
-No figures for this test on this hardware yet.
+| Rank | Model | Prefill tok/s | Engine | Quant | Speculation | Context |
+|---|---|---|---|---|---|---|
+| **1** | **[Qwen3.8-Flash-Next (131K window)](../models/qwen3.8-flash-next-gsq-rco.md)** | **2,650** | Strata 0.1.57 | IQ3_XXS | DFlash2 | 131,072 |
+
+- **Qwen3.8-Flash-Next (131K window):** Prose task; median of 2 trials (2708 and 2593).
 
 ### 2x RTX 3080 20 GB (modded) throughput by benchmark
 

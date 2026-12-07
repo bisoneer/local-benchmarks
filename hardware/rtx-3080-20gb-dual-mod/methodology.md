@@ -19,7 +19,7 @@ The battery on this box is the same one that runs on the [RTX 3090](../rtx-3090/
 
 Two layouts ran on this box. Speed and score comparisons across them need this.
 
-**Qwen3.8-Flash-Next (IQ3_XXS).** One Strata 0.1.57 server with DFlash2. The model spans both cards at about 19.4 GB each. 64K context, int8 KV.
+**Qwen3.8-Flash-Next (IQ3_XXS).** One Strata 0.1.57 server with DFlash2. The model spans both cards at about 19.4 GB each. 64K context, int8 KV. The context-depth run used a second launch of the same server at 131,072 context.
 
 **Inkling 2 Mini (FITQ 2.89 bpw).** Two TensorFold servers (`tensorfold-fitq:420bd93-sm86`), one per card, on ports 8000 and 8001. Each holds a full copy of the model: 16.8 GB at load, 19.5 GB after the prompt cache filled. 262,144 context, int8 KV, one stream per server, DFlash2 drafter on.
 
