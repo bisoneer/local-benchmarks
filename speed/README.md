@@ -27,8 +27,8 @@ Setup and power notes: [RTX 3090 24 GB README](../hardware/rtx-3090/README.md#sy
 | Test | Rows | Average tok/s | Median tok/s | Fastest |
 |---|---|---|---|---|
 | [Decode, short context](#rtx-3090-24-gb-decode-short-context) | 16 | 93.9 | 48 | [Inkling 2 Mini (FITQ)](../models/inkling-2-mini-fitq.md) (338) |
-| [Decode at 32K context](#rtx-3090-24-gb-decode-at-32k-context) | 6 | 94.9 | 83.3 | [Inkling 2 Mini (256K window)](../hardware/rtx-3090/test/test_context-depth-speed.md) (178) |
-| [Prefill at 32K context](#rtx-3090-24-gb-prefill-at-32k-context) | 6 | 2,243 | 1,096 | [Inkling 2 Mini (256K window)](../hardware/rtx-3090/test/test_context-depth-speed.md) (7,489) |
+| [Decode at 32K context](#rtx-3090-24-gb-decode-at-32k-context) | 7 | 106 | 83.4 | [Inkling 2 Mini (256K window)](../hardware/rtx-3090/test/test_context-depth-speed.md) (178) |
+| [Prefill at 32K context](#rtx-3090-24-gb-prefill-at-32k-context) | 7 | 2,301 | 1,128 | [Inkling 2 Mini (256K window)](../hardware/rtx-3090/test/test_context-depth-speed.md) (7,489) |
 
 ### RTX 3090 24 GB Decode, short context
 
@@ -76,13 +76,15 @@ Decode speed after a 32K-token prompt. The like-for-like decode view.
 | Rank | Model | Decode tok/s | Engine | Quant | Speculation | Context |
 |---|---|---|---|---|---|---|
 | **1** | **[Inkling 2 Mini (256K window)](../hardware/rtx-3090/test/test_context-depth-speed.md)** | **178** | TensorFold (FITQ) | FITQ 2.89 bpw | drafter on | 262,144 |
-| **2** | **[Inkling 2 Mini (240K window)](../hardware/rtx-3090/test/test_context-depth-speed.md)** | **110** | Project Maya ik2 | UD-Q4_K_XL | drafter on | 245,760 |
-| **3** | **[GSQ-RCO IQ3_S (DFlash2)](../hardware/rtx-3090/test/test_spec-decode-mtp-vs-dflash.md)** | **83.4** | llama.cpp b10909 | IQ3_S | DFlash2 | not stated |
-| 4 | [Inkling 2 Mini (1M window)](../hardware/rtx-3090/test/test_context-depth-speed.md) | **83.2** | Project Maya ik2 | UD-Q4_K_XL | drafter on | 1,048,576 |
-| 5 | [GSQ-RCO IQ3_S (MTP)](../hardware/rtx-3090/test/test_spec-decode-mtp-vs-dflash.md) | **80.1** | llama.cpp b10909 | IQ3_S | MTP | not stated |
-| 6 | [GSQ-RCO IQ3_S (baseline)](../hardware/rtx-3090/test/test_spec-decode-mtp-vs-dflash.md) | **34.6** | llama.cpp b10909 | IQ3_S | none | not stated |
+| **2** | **[Qwen4-35B-A3B (FITQ 3.20 bpw 524K window)](../hardware/rtx-3090/test/test_context-depth-speed.md)** | **171** | TensorFold 1.3.10 | FITQ 3.20 bpw | DFlash2 | 524,288 |
+| **3** | **[Inkling 2 Mini (240K window)](../hardware/rtx-3090/test/test_context-depth-speed.md)** | **110** | Project Maya ik2 | UD-Q4_K_XL | drafter on | 245,760 |
+| 4 | [GSQ-RCO IQ3_S (DFlash2)](../hardware/rtx-3090/test/test_spec-decode-mtp-vs-dflash.md) | **83.4** | llama.cpp b10909 | IQ3_S | DFlash2 | not stated |
+| 5 | [Inkling 2 Mini (1M window)](../hardware/rtx-3090/test/test_context-depth-speed.md) | **83.2** | Project Maya ik2 | UD-Q4_K_XL | drafter on | 1,048,576 |
+| 6 | [GSQ-RCO IQ3_S (MTP)](../hardware/rtx-3090/test/test_spec-decode-mtp-vs-dflash.md) | **80.1** | llama.cpp b10909 | IQ3_S | MTP | not stated |
+| 7 | [GSQ-RCO IQ3_S (baseline)](../hardware/rtx-3090/test/test_spec-decode-mtp-vs-dflash.md) | **34.6** | llama.cpp b10909 | IQ3_S | none | not stated |
 
 - **Inkling 2 Mini (256K window):** Prose task; 1024-token decode; median of valid trials.
+- **Qwen4-35B-A3B (FITQ 3.20 bpw 524K window):** Prose task; 1024-token decode; median of 4 valid trials; wrapper filler and prompts (see the page).
 - **Inkling 2 Mini (240K window):** Prose task; 1024-token decode; median of valid trials.
 - **GSQ-RCO IQ3_S (DFlash2):** 200-token generation; 2 reps; q4_0 KV.
 - **Inkling 2 Mini (1M window):** Prose task; 1024-token decode; median of valid trials.
@@ -96,13 +98,15 @@ Prompt processing speed on a 32K-token prompt.
 | Rank | Model | Prefill tok/s | Engine | Quant | Speculation | Context |
 |---|---|---|---|---|---|---|
 | **1** | **[Inkling 2 Mini (256K window)](../hardware/rtx-3090/test/test_context-depth-speed.md)** | **7,489** | TensorFold (FITQ) | FITQ 2.89 bpw | drafter on | 262,144 |
-| **2** | **[Inkling 2 Mini (240K window)](../hardware/rtx-3090/test/test_context-depth-speed.md)** | **2,026** | Project Maya ik2 | UD-Q4_K_XL | drafter on | 245,760 |
-| **3** | **[GSQ-RCO IQ3_S (baseline)](../hardware/rtx-3090/test/test_spec-decode-mtp-vs-dflash.md)** | **1,128** | llama.cpp b10909 | IQ3_S | none | not stated |
-| 4 | [GSQ-RCO IQ3_S (MTP)](../hardware/rtx-3090/test/test_spec-decode-mtp-vs-dflash.md) | **1,064** | llama.cpp b10909 | IQ3_S | MTP | not stated |
-| 5 | [GSQ-RCO IQ3_S (DFlash2)](../hardware/rtx-3090/test/test_spec-decode-mtp-vs-dflash.md) | **1,010** | llama.cpp b10909 | IQ3_S | DFlash2 | not stated |
-| 6 | [Inkling 2 Mini (1M window)](../hardware/rtx-3090/test/test_context-depth-speed.md) | **743** | Project Maya ik2 | UD-Q4_K_XL | drafter on | 1,048,576 |
+| **2** | **[Qwen4-35B-A3B (FITQ 3.20 bpw 524K window)](../hardware/rtx-3090/test/test_context-depth-speed.md)** | **2,648** | TensorFold 1.3.10 | FITQ 3.20 bpw | DFlash2 | 524,288 |
+| **3** | **[Inkling 2 Mini (240K window)](../hardware/rtx-3090/test/test_context-depth-speed.md)** | **2,026** | Project Maya ik2 | UD-Q4_K_XL | drafter on | 245,760 |
+| 4 | [GSQ-RCO IQ3_S (baseline)](../hardware/rtx-3090/test/test_spec-decode-mtp-vs-dflash.md) | **1,128** | llama.cpp b10909 | IQ3_S | none | not stated |
+| 5 | [GSQ-RCO IQ3_S (MTP)](../hardware/rtx-3090/test/test_spec-decode-mtp-vs-dflash.md) | **1,064** | llama.cpp b10909 | IQ3_S | MTP | not stated |
+| 6 | [GSQ-RCO IQ3_S (DFlash2)](../hardware/rtx-3090/test/test_spec-decode-mtp-vs-dflash.md) | **1,010** | llama.cpp b10909 | IQ3_S | DFlash2 | not stated |
+| 7 | [Inkling 2 Mini (1M window)](../hardware/rtx-3090/test/test_context-depth-speed.md) | **743** | Project Maya ik2 | UD-Q4_K_XL | drafter on | 1,048,576 |
 
 - **Inkling 2 Mini (256K window):** Prose task; cold second trial (the first hit the prefix cache).
+- **Qwen4-35B-A3B (FITQ 3.20 bpw 524K window):** Prose task; median of 4 trials.
 - **Inkling 2 Mini (240K window):** Prose task; median of valid trials.
 - **GSQ-RCO IQ3_S (baseline):** rep 0.
 - **GSQ-RCO IQ3_S (MTP):** rep 0.

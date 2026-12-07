@@ -132,3 +132,27 @@ At 32,768 the first prose trial had a prefix-cache hit (1.0 s to first token), s
 **Run:** 24 trials, 23 valid. The one invalid trial is a prose trial at the 512 rung (590 prompt tokens), which the harness flagged invalid and dropped from the medians.
 
 Copy task, same window: the drafter pushes decode to 485.6 tok/s at 512 and 228.8 at 253K, and the model reproduced the filler 47% as well at the deepest rung as at the shallowest (prose answers: 70%). All 12 copy trials were valid. Use the prose column for any decode comparison.
+
+## Results: Qwen4-35B-A3B (FITQ 3.20 bpw, TensorFold)
+
+Run 2026-12-07 on one RTX 3090 24 GB at a 300 W limit. TensorFold 1.3.10 (`tensorfold-fitq:2866350-sm86`) serving `Qwen4-35B-A3B-FITQ-3.20bpw` with the standalone DFlash2 drafter, int8 KV, one stream, **524,288 context**. Weights take 13.9 GiB on the GPU and a 20.5 GB per-layer embedding table sits in host RAM. The prompt cache was set to 0.25 GiB. Thinking off, temperature 0, 1,024-token decode, **four trials per depth** (the other runs on this page used two).
+
+**This run is not like-for-like with the two sections above.** It wraps `ctxspeed_bench.py` and changes two things, because the stock leg gave invalid trials on this model: the model refused the filler's writing-suite and IFBench text (content about crime and jailbreaks) and stopped under the 128-token floor, and it copied the wrong fragment on the copy task. The wrapper drops those two files from the filler (MMLU, GPQA, MATH-500 and HumanEval+ remain) and marks the copy target with PASSAGE START and END lines. The prose prompt is a different essay request. Depth is still what the server counted. Wrapper: [jbrck/context-speed](https://github.com/jbrck/context-speed/blob/main/scripts/ctxspeed_robust.py).
+
+| Depth (tokens) | Prompt tokens | Decode tok/s | Decode vs 512 | Prefill tok/s | Time to first token |
+|---|---|---|---|---|---|
+| 512 | 506 | 186.6 | 100% | 1,760 | 0.3 s |
+| 8,192 | 8,114 | 169.4 | 91% | 2,678 | 3.1 s |
+| 32,768 | 33,355 | 171.2 | 92% | 2,648 | 12.6 s |
+| 65,536 | 67,993 | 171.5 | 92% | 2,592 | 26.1 s |
+| 131,072 | 134,232 | 163.1 | 87% | 2,435 | 55.2 s |
+| 262,144 | 268,930 | 158.6 | 85% | 2,263 | 118.8 s |
+| 507,418 | 516,986 | **147.2** | **79%** | 2,000 | 258.5 s |
+
+Prose task, median of four valid trials per depth. Decode loses 21% over a 517K prompt. Prefill falls 25% from its 8K rate (2,678) to 2,000 at the top, so the deepest cold prompt took 4.3 minutes to first token.
+
+**Ceiling:** `served_window`. The server took every rung the 524,288 window allows. The deepest prompt was 518,289 tokens, and nothing failed. The 524,288 and 1,048,576 rungs were not sent because they sit at or past the window. The hardware limit is not measured.
+
+**Run:** 56 trials, 56 valid, status pass, 64.7 min. Copy task, same window: decode 645 tok/s at 512, 593 at 32K and 483 at 507K (75% retention), copy ratio 1.0 at every depth. Use the prose column for any decode comparison.
+
+Raw result: [jbrck/context-speed](https://github.com/jbrck/context-speed/blob/main/data/raw/qwen4-35b-a3b-fitq-3.20-dflash2-512k.json). No battery was run on this config. The scored Qwen4 results are the llama.cpp build on the 3080s: [Qwen4-35B-A3B (UD-Q4_K_XL)](../../../models/qwen4-35b-a3b-ud-q4kxl.md).
