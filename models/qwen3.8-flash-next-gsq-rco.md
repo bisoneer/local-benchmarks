@@ -59,7 +59,7 @@
 
 ## Decode speed by context depth
 
-Run 2026-12-07 with the [`ctxspeed` leg](../hardware/rtx-3090/test/test_context-depth-speed.md) of `jbrck/local-model-battery` (commit `b9f8814`). This is a separate server launch from the battery: Strata 0.1.57 + DFlash2 on both 3080s at **131,072 context** (the battery ran at 64K), int8 KV, 275 W cap per card. Prose task, 1,024-token decode, thinking off, up to two trials per depth, one stream.
+Run 2026-12-07 with the [`ctxspeed` leg](../hardware/rtx-3090/test/test_context-depth-speed.md) of `bisoneer/local-model-battery` (commit `b9f8814`). This is a separate server launch from the battery: Strata 0.1.57 + DFlash2 on both 3080s at **131,072 context** (the battery ran at 64K), int8 KV, 275 W cap per card. Prose task, 1,024-token decode, thinking off, up to two trials per depth, one stream.
 
 | Prompt tokens | Decode tok/s | Share of the 512-token rate | Prefill tok/s | Time to first token |
 |---|---|---|---|---|
@@ -77,7 +77,7 @@ Decode holds 90% of its short-prompt rate at 115K tokens. The tail is flat, 94.5
 
 The climb ended at the served window, not at the model. The second prose trial at the 126,084 rung landed at 131,516 tokens, past the 131,072 window, and the server refused it. The runner then bisected below the rung (87K, 101K, 107K, 111K). The 262,144, 524,288 and 1,048,576 rungs were skipped as beyond the window. The deepest prompt any trial took was 126,634 tokens (copy task, 155.2 tok/s). A larger window would show where it actually stops.
 
-The first 512-token prose trial was invalid (566 tokens, 10.5% over target), so that cell is one trial. The copy task gave no valid trial at 32,768 (both runs stopped at 27 and 113 tokens, under the 128-token floor) and one each at 65,536 and 126,084. Where it ran clean, copy decoded at 187 to 199 tok/s at 512 to 8K and 155 at 126K, about 1.6 to 1.9 times the prose rate, which is the drafter getting an easy job. Result: 18 of 22 trials valid, status partial. The leg ran 5.5 min. Raw result: [jbrck/context-speed](https://github.com/jbrck/context-speed/blob/main/data/raw/qwen3.8-flash-next-iq3xxs-131k.json).
+The first 512-token prose trial was invalid (566 tokens, 10.5% over target), so that cell is one trial. The copy task gave no valid trial at 32,768 (both runs stopped at 27 and 113 tokens, under the 128-token floor) and one each at 65,536 and 126,084. Where it ran clean, copy decoded at 187 to 199 tok/s at 512 to 8K and 155 at 126K, about 1.6 to 1.9 times the prose rate, which is the drafter getting an easy job. Result: 18 of 22 trials valid, status partial. The leg ran 5.5 min. Raw result: [bisoneer/context-speed](https://github.com/bisoneer/context-speed/blob/main/data/raw/qwen3.8-flash-next-iq3xxs-131k.json).
 
 ## Notes
 

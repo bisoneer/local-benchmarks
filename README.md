@@ -2,7 +2,7 @@
 
 Results from running standardized LLM benchmarks on local hardware — MATH-500, HumanEval+, MMLU, LiveCodeBench, GPQA-Diamond, IFEval, tool-eval-bench, HermesAgent-20, refusal, instruction following, and speculative decode comparisons.
 
-Methodology: [jbrck/local-model-battery](https://github.com/jbrck/local-model-battery). See [Methodology](#methodology) below for the runner and the caveats.
+Methodology: [bisoneer/local-model-battery](https://github.com/bisoneer/local-model-battery). See [Methodology](#methodology) below for the runner and the caveats.
 
 Each system tested gets its own directory under [hardware/](hardware/):
 
@@ -19,7 +19,7 @@ Or start from a question:
 
 ## Methodology
 
-The battery itself lives in [jbrck/local-model-battery](https://github.com/jbrck/local-model-battery). Its runner is `scripts/run_battery.py`. The automation layer, the caveats, and the outside harnesses used alongside the battery are covered in [hardware/rtx-3090/methodology.md](hardware/rtx-3090/methodology.md). The dual RTX 3080 box has its own page: [hardware/rtx-3080-20gb-dual-mod/methodology.md](hardware/rtx-3080-20gb-dual-mod/methodology.md).
+The battery itself lives in [bisoneer/local-model-battery](https://github.com/bisoneer/local-model-battery). Its runner is `scripts/run_battery.py`. The automation layer, the caveats, and the outside harnesses used alongside the battery are covered in [hardware/rtx-3090/methodology.md](hardware/rtx-3090/methodology.md). The dual RTX 3080 box has its own page: [hardware/rtx-3080-20gb-dual-mod/methodology.md](hardware/rtx-3080-20gb-dual-mod/methodology.md).
 
 ## License
 
@@ -27,4 +27,4 @@ Prose and benchmark data are licensed under [CC BY 4.0](https://creativecommons.
 
 If you cite this work:
 
-> Justin Brock, *Local Benchmarks*, 2026. https://github.com/jbrck/local-benchmarks
+> Justin Brock, *Local Benchmarks*, 2026. https://github.com/bisoneer/local-benchmarks

@@ -2,7 +2,7 @@
 
 **Last updated:** 2026-12-03
 
-The battery on this box is the same one that runs on the [RTX 3090](../rtx-3090/README.md): [jbrck/local-model-battery](https://github.com/jbrck/local-model-battery). The harness definitions are in the [rtx-3090 methodology](../rtx-3090/methodology.md#what-each-harness-does). This page covers what changes on two modded 3080 cards: how models were served, how legs were scheduled, the settings that moved scores, and what these runs did not record.
+The battery on this box is the same one that runs on the [RTX 3090](../rtx-3090/README.md): [bisoneer/local-model-battery](https://github.com/bisoneer/local-model-battery). The harness definitions are in the [rtx-3090 methodology](../rtx-3090/methodology.md#what-each-harness-does). This page covers what changes on two modded 3080 cards: how models were served, how legs were scheduled, the settings that moved scores, and what these runs did not record.
 
 ## Hardware
 

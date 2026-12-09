@@ -1,6 +1,6 @@
 # MATH-500 regrade evidence
 
-Per-case regrades behind the tolerant-reader MATH-500 rows: Inkling 2 Mini (FITQ 93.0%, Maya 95.6%) and Qwen4-35B-A3B (UD-Q4_K_XL, 94.0% as scored, 12.4% strict). Made with `scripts/tools/regrade_math500.py` in `jbrck/local-model-battery`.
+Per-case regrades behind the tolerant-reader MATH-500 rows: Inkling 2 Mini (FITQ 93.0%, Maya 95.6%) and Qwen4-35B-A3B (UD-Q4_K_XL, 94.0% as scored, 12.4% strict). Made with `scripts/tools/regrade_math500.py` in `bisoneer/local-model-battery`.
 
 Each folder holds `math500-regrade-summary.json` (counts) and `math500-regrade-cases.csv` (one row per problem).
 

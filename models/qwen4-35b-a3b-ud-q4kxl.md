@@ -113,4 +113,4 @@ llama-server -m Qwen4-35B-A3B-UD-Q4_K_XL-00001-of-00002.gguf --alias qwen4-35b-a
 
 llama.cpp commit `59b7165` (2026-12-03), `qwen4exp` architecture, NVIDIA driver 595.99.02. Four slots share one 131,072-token unified KV cache and the battery ran one stream. Both cards held the model: the layer split puts about half on each and the per-layer token embedding table stays on the CPU. Both cards were power-limited to 275 W.
 
-Battery commit `b9f8814` of [jbrck/local-model-battery](https://github.com/jbrck/local-model-battery), standard v2.
+Battery commit `b9f8814` of [bisoneer/local-model-battery](https://github.com/bisoneer/local-model-battery), standard v2.

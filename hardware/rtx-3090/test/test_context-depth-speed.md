@@ -1,6 +1,6 @@
 # Context-depth speed
 
-**TL;DR:** How fast a model decodes and prefills as the prompt grows, and the deepest prompt the server will take. Run by the `ctxspeed` leg of [`jbrck/local-model-battery`](https://github.com/jbrck/local-model-battery). Inkling 2 Mini on Project Maya decodes at **123.6 tok/s at 512 tokens and 74.6 tok/s at 237K** with a 240K window, and takes a **1,015,652-token prompt** with a 1M window, where decode falls to 6.5 tok/s and the first token takes 41 minutes.
+**TL;DR:** How fast a model decodes and prefills as the prompt grows, and the deepest prompt the server will take. Run by the `ctxspeed` leg of [`bisoneer/local-model-battery`](https://github.com/bisoneer/local-model-battery). Inkling 2 Mini on Project Maya decodes at **123.6 tok/s at 512 tokens and 74.6 tok/s at 237K** with a 240K window, and takes a **1,015,652-token prompt** with a 1M window, where decode falls to 6.5 tok/s and the first token takes 41 minutes.
 
 ## What the leg does
 
@@ -137,7 +137,7 @@ Copy task, same window: the drafter pushes decode to 485.6 tok/s at 512 and 228.
 
 Run 2026-12-07 on one RTX 3090 24 GB at a 300 W limit. TensorFold 1.3.10 (`tensorfold-fitq:2866350-sm86`) serving `Qwen4-35B-A3B-FITQ-3.20bpw` with the standalone DFlash2 drafter, int8 KV, one stream, **524,288 context**. Weights take 13.9 GiB on the GPU and a 20.5 GB per-layer embedding table sits in host RAM. The prompt cache was set to 0.25 GiB. Thinking off, temperature 0, 1,024-token decode, **four trials per depth** (the other runs on this page used two).
 
-**This run is not like-for-like with the two sections above.** It wraps `ctxspeed_bench.py` and changes two things, because the stock leg gave invalid trials on this model: the model refused the filler's writing-suite and IFBench text (content about crime and jailbreaks) and stopped under the 128-token floor, and it copied the wrong fragment on the copy task. The wrapper drops those two files from the filler (MMLU, GPQA, MATH-500 and HumanEval+ remain) and marks the copy target with PASSAGE START and END lines. The prose prompt is a different essay request. Depth is still what the server counted. Wrapper: [jbrck/context-speed](https://github.com/jbrck/context-speed/blob/main/scripts/ctxspeed_robust.py).
+**This run is not like-for-like with the two sections above.** It wraps `ctxspeed_bench.py` and changes two things, because the stock leg gave invalid trials on this model: the model refused the filler's writing-suite and IFBench text (content about crime and jailbreaks) and stopped under the 128-token floor, and it copied the wrong fragment on the copy task. The wrapper drops those two files from the filler (MMLU, GPQA, MATH-500 and HumanEval+ remain) and marks the copy target with PASSAGE START and END lines. The prose prompt is a different essay request. Depth is still what the server counted. Wrapper: [bisoneer/context-speed](https://github.com/bisoneer/context-speed/blob/main/scripts/ctxspeed_robust.py).
 
 | Depth (tokens) | Prompt tokens | Decode tok/s | Decode vs 512 | Prefill tok/s | Time to first token |
 |---|---|---|---|---|---|
@@ -155,4 +155,4 @@ Prose task, median of four valid trials per depth. Decode loses 21% over a 517K 
 
 **Run:** 56 trials, 56 valid, status pass, 64.7 min. Copy task, same window: decode 645 tok/s at 512, 593 at 32K and 483 at 507K (75% retention), copy ratio 1.0 at every depth. Use the prose column for any decode comparison.
 
-Raw result: [jbrck/context-speed](https://github.com/jbrck/context-speed/blob/main/data/raw/qwen4-35b-a3b-fitq-3.20-dflash2-512k.json). No battery was run on this config. The scored Qwen4 results are the llama.cpp build on the 3080s: [Qwen4-35B-A3B (UD-Q4_K_XL)](../../../models/qwen4-35b-a3b-ud-q4kxl.md).
+Raw result: [bisoneer/context-speed](https://github.com/bisoneer/context-speed/blob/main/data/raw/qwen4-35b-a3b-fitq-3.20-dflash2-512k.json). No battery was run on this config. The scored Qwen4 results are the llama.cpp build on the 3080s: [Qwen4-35B-A3B (UD-Q4_K_XL)](../../../models/qwen4-35b-a3b-ud-q4kxl.md).
