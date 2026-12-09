@@ -23,8 +23,8 @@ The battery itself lives in [bisoneer/local-model-battery](https://github.com/bi
 
 ## License
 
-Prose and benchmark data are licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) — share and adapt, including commercially, with attribution. © 2026 Justin Brock.
+Prose and benchmark data are licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) — share and adapt, including commercially, with attribution. © 2026 bisoneer.
 
 If you cite this work:
 
-> Justin Brock, *Local Benchmarks*, 2026. https://github.com/bisoneer/local-benchmarks
+> bisoneer, *Local Benchmarks*, 2026. https://github.com/bisoneer/local-benchmarks
