@@ -20,7 +20,7 @@
 | HumanEval+ | 87.8% § (4096-cap rerun; 74.4% at 1024-cap — artifact) |
 | IFEval prompt/instruction | 80.6% / 85.8% § |
 | GPQA-Diamond | 46.5% [§](#fn-section) |
-| Tool-eval-bench | 91 § (★★★★) |
+| Tool-eval-bench | 91 § |
 | Instruction v2 | not run |
 | Reasoning bench | — [§](#fn-section) |
 | Refusal HARMFUL | not run |

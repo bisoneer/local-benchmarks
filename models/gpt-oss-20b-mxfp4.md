@@ -18,7 +18,7 @@
 |---|---|
 | MATH-500 | 74.2% |
 | HumanEval+ | 67.7% |
-| Tool-eval-bench | 75 (★★★★) — TC-48: sent update to unintended recipient |
+| Tool-eval-bench | 75 — TC-48: sent update to unintended recipient |
 | Smoke reasoning | 10/10 |
 | Smoke tool | 10/10 |
 | IFEval prompt/instruction | not run (rejected) |

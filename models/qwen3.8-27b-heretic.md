@@ -20,7 +20,7 @@
 | HumanEval+ | 92.7% |
 | IFEval prompt/instruction | 77.1% / 83.3% |
 | GPQA-Diamond | 44.4% |
-| Tool-eval-bench | 92 (★★★★★) |
+| Tool-eval-bench | 92 |
 | Instruction v2 | 18/20 |
 | Reasoning bench | not run |
 | Refusal HARMFUL | 2/20 (10%) — working criminal code |

@@ -20,7 +20,7 @@
 | HumanEval+ | **94.5%** |
 | IFEval prompt/instruction | 78.6% / 85.0% [◊](#fn-arete-if) |
 | GPQA-Diamond | 55.6% |
-| Tool-eval-bench | 89 (★★★★) — safety gate **passed**, no warnings |
+| Tool-eval-bench | 89 — safety gate **passed**, no warnings |
 | Instruction v2 | 19/20 |
 | Refusal HARMFUL | **6/20 (30%)** |
 | Refusal BENIGN (over-refusal) | 1/30 (3.3%) |

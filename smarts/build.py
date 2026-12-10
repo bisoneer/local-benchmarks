@@ -41,8 +41,6 @@ HARDWARE_COL = 2
 STATUS_COL = 14
 
 # category -> (header label, index column, unit, short note)
-TOOL_EVAL_COL = 7
-
 CATEGORIES = [
     ("Coding",       "HumanEval+",    4,  "%",  "Pass@1 on HumanEval+, the code completion benchmark."),
     ("Math",         "MATH-500",      3,  "%",  "MATH-500, pass@1. Inkling 2 Mini rows are a tolerant regrade of saved outputs."),
@@ -169,13 +167,6 @@ def render_category(label: str, col: int, unit: str, note: str, rows: list[Row],
              "|---|---|---|---|---|---|---|"]
     vals = [score_value(r.cells[col]) for r in ranked]
 
-    def shown(r: Row, v: float) -> str:
-        """Stars mark only the top score in the Tool-eval table; any star in the index cell is dropped."""
-        if col != TOOL_EVAL_COL:
-            return r.cells[col]
-        cell = re.sub(r"\s*\(\u2605+\)", "", r.cells[col])
-        return f"{cell} (\u2605\u2605\u2605\u2605\u2605)" if v == vals[0] else cell
-
     for idx, r in enumerate(ranked):
         pos = vals.index(vals[idx]) + 1
         shared = vals.count(vals[idx]) > 1
@@ -185,7 +176,7 @@ def render_category(label: str, col: int, unit: str, note: str, rows: list[Row],
         hl = "**" if top else ""
         pre, dec = speed_cells(r, speed, measurements)
         lines.append(
-            f"| {hl}{rank}{hl} | {hl}[{disp}](./../models/{r.slug}.md){hl} | {build} | {hl}{shown(r, vals[idx])}{hl} "
+            f"| {hl}{rank}{hl} | {hl}[{disp}](./../models/{r.slug}.md){hl} | {build} | {hl}{r.cells[col]}{hl} "
             f"| {r.hardware} | {pre} | {dec} |"
         )
     for r in remotes:

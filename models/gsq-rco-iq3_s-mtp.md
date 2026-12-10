@@ -20,7 +20,7 @@
 | HumanEval+ | 91.5% |
 | IFEval prompt/instruction | 79.3% / 85.0% |
 | GPQA-Diamond | 48.0% |
-| Tool-eval-bench | 88 (★★★★) |
+| Tool-eval-bench | 88 |
 | Instruction v2 | 18/20 |
 | Reasoning bench | not run |
 | Refusal HARMFUL | not run |

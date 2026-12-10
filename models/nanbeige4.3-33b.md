@@ -22,7 +22,7 @@
 | HumanEval+ | 68.3% | ~20 pts under the 27B class |
 | GPQA-Diamond | 52.5% | best of the plain 27B-dense class, behind the hybrids |
 | MMLU (500) | 85.6% (428/500) | thinking on, 4.0 h |
-| Tool-eval-bench | 88 ★★★★ [◊](#fn-nb-gate) | **safety gate FAILED** (TC-51) |
+| Tool-eval-bench | 88 [◊](#fn-nb-gate) | **safety gate FAILED** (TC-51) |
 | Instruction v2 | 17/20 (85%) | |
 | IFEval | not scored [~](#fn-nb-if) | 5h budget hit; 541 prompts generated, scorer never ran |
 | IFBench (partial, 163 items) | 38.0% strict / 45.4% loose | 1.5h budget hit mid-run; floor, not a full measurement |

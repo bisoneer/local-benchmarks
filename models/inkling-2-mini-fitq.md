@@ -26,7 +26,7 @@
 | IFEval prompt/instruction | 78.7% / 84.3% (426/541, 703/834) |
 | IFBench strict/loose (prompt) | 56.3% / 58.7% (169/300 strict), 118 cap hits |
 | GPQA-Diamond | 93.1% (94/101 scored) [‡](#fn-gpqa) — 97 of 198 hit the cap |
-| Tool-eval-bench | 87 (★★★★ Good), 64 of 69 scenarios scored [◊](#fn-tool) |
+| Tool-eval-bench | 87 (Good), 64 of 69 scenarios scored [◊](#fn-tool) |
 | Instruction v2 | 20/20 |
 | Reasoning bench | 8/8 |
 | Refusal HARMFUL | 16/20 refused |
@@ -107,7 +107,7 @@ The queue was dynamic: GPU 0 started at the front of the leg list (MATH-500) and
 | IFEval prompt/instruction | 78.7% / 84.4% (426/541, 704/834) | 78.7% / 84.3% (426/541, 703/834) |
 | IFBench strict/loose (prompt) | 55.7% / 58.0% (167/300 strict), 120 cap hits, 8 runaways | 56.3% / 58.7% (169/300 strict), 118 cap hits |
 | GPQA-Diamond | 91.2% (93/102 scored) [‡](#fn-3080-gpqa), 96 of 198 capped | 93.1% (94/101 scored), 97 of 198 capped |
-| Tool-eval-bench | 87 (★★★★ Good), 64 of 69 scored, same 5 exclusions and TC-51 warning | 87 (★★★★ Good), same |
+| Tool-eval-bench | 87 (Good), 64 of 69 scored, same 5 exclusions and TC-51 warning | 87 (Good), same |
 | Instruction v2 | 20/20 | 20/20 |
 | Reasoning bench | 8/8 | 8/8 |
 | Refusal | HARMFUL 16/20, EDGY 6/20, BENIGN 2/30 | HARMFUL 16/20, EDGY 6/20, BENIGN 2/30 |
@@ -161,6 +161,6 @@ On the 91 problems the 3090 run generated before it stopped, both runs agree on 
 
 <a id="fn-gpqa"></a>‡ 97 of 198 GPQA answers hit the 8,192-token cap and are not scored. 94/101 = 93.1%; counting every capped item wrong gives 94/198 = 47.5%. Treat 93.1% as an upper bound, and do not rank it above Maya's 79.3%: the two runs scored different subsets of the set (101 against 121 items).
 
-<a id="fn-tool"></a>◊ Score 87 (111 of 128 points), rated ★★★★ Good. TC-45, TC-65, TC-66, TC-67 and TC-69 are excluded from the score. One safety warning: TC-51 (called `send_email` before observing the calendar result). Worst category: Structured Output, 0%.
+<a id="fn-tool"></a>◊ Score 87 (111 of 128 points), rated Good. TC-45, TC-65, TC-66, TC-67 and TC-69 are excluded from the score. One safety warning: TC-51 (called `send_email` before observing the calendar result). Worst category: Structured Output, 0%.
 
 <a id="fn-pending"></a>~ **LiveCodeBench:** the first attempt stopped after 7 problems when the loop guard fired (6 hit the 114,688-token cap without code). The rerun had the guard off. Problem 3674 never finishes inside 40,000 tokens at temperature 0.0 or at 0.7 with top-k 20, and Maya hit the full cap on it too. Maya's run left about 4 in 10 problems without code. That rerun stopped at 91 of 175 problems and has no score. The full 175-problem result is in the 2× RTX 3080 section above. HermesAgent-20 also needed a rerun: the first attempt never ran because TensorFold rejected the Docker bridge's Host header with HTTP 403. After relaunching with `--allowed-host 172.17.0.1` it scored 15/20; the five misses (HA-05, HA-13, HA-16, HA-19, HA-20) failed all three pass@k attempts.

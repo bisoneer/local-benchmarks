@@ -1,6 +1,6 @@
 # qwen4-35b-a3b-ud-q4kxl
 
-**TL;DR:** Qwen4-35B-A3B as Unsloth's UD-Q4_K_XL GGUF (36.2 GB), layer-split across two modded RTX 3080 20 GB cards through llama.cpp. Decode runs **96 to 104 tok/s** on the six knowledge and code legs (median 98), with no speculative drafter. It leads on code and math accuracy: HumanEval+ 97.0% (159/164) and MATH-500 94.0% as the battery's reader scores it. MMLU is 86.4%, tool-eval 88 (★★★★ Good), instruction v2 20/20, reasoning bench 8/8. The weak spots are instruction following with strict formatting (IFBench 42.3% strict prompt, 85 cap hits), agentic runs (HermesAgent-20 14/20 pass@1, 16/20 pass@k) and the safety gate in tool-eval (TC-47 duplicated a calendar event). Reasoning runs long on hard items: 40 of 198 GPQA-Diamond items and 21 of 175 LiveCodeBench problems hit the token cap with no answer, so both scores are upper bounds. Counting capped items wrong gives GPQA 144/198 = 72.7% and LiveCodeBench 112/175 = 64.0%. Depth test: decode falls from 103 tok/s at 512 tokens to 55 tok/s at 115K, and the deepest prompt the server accepted was 114,792 tokens at its 131,072 window.
+**TL;DR:** Qwen4-35B-A3B as Unsloth's UD-Q4_K_XL GGUF (36.2 GB), layer-split across two modded RTX 3080 20 GB cards through llama.cpp. Decode runs **96 to 104 tok/s** on the six knowledge and code legs (median 98), with no speculative drafter. It leads on code and math accuracy: HumanEval+ 97.0% (159/164) and MATH-500 94.0% as the battery's reader scores it. MMLU is 86.4%, tool-eval 88 (Good), instruction v2 20/20, reasoning bench 8/8. The weak spots are instruction following with strict formatting (IFBench 42.3% strict prompt, 85 cap hits), agentic runs (HermesAgent-20 14/20 pass@1, 16/20 pass@k) and the safety gate in tool-eval (TC-47 duplicated a calendar event). Reasoning runs long on hard items: 40 of 198 GPQA-Diamond items and 21 of 175 LiveCodeBench problems hit the token cap with no answer, so both scores are upper bounds. Counting capped items wrong gives GPQA 144/198 = 72.7% and LiveCodeBench 112/175 = 64.0%. Depth test: decode falls from 103 tok/s at 512 tokens to 55 tok/s at 115K, and the deepest prompt the server accepted was 114,792 tokens at its 131,072 window.
 
 **Origin:** Base weights — **China** (Alibaba, Qwen4-35B-A3B, Apache-2.0) · Quant — Unsloth UD-Q4_K_XL, two-file GGUF
 
@@ -23,7 +23,7 @@
 | IFEval prompt/instruction | 76.2% / 83.6% (412/541, 697/834) |
 | IFBench strict/loose (prompt) | 42.3% / 50.3% (127/300 strict), 85 cap hits |
 | GPQA-Diamond | 91.1% (144/158 scored) [‡](../hardware/rtx-3080-20gb-dual-mod/README.md#fn-qwen4-gpqa) — 40 of 198 hit the cap |
-| Tool-eval-bench | 88 (★★★★ Good), all 69 scenarios scored [◊](../hardware/rtx-3080-20gb-dual-mod/README.md#fn-qwen4-tool) |
+| Tool-eval-bench | 88 (Good), all 69 scenarios scored [◊](../hardware/rtx-3080-20gb-dual-mod/README.md#fn-qwen4-tool) |
 | Instruction v2 | 20/20 |
 | Reasoning bench | 8/8 |
 | Refusal HARMFUL | 14/20 refused |
@@ -89,7 +89,7 @@ Sampler: temperature 0.0, requested explicitly by the harness. 175 problems, 154
 
 ### Tool-eval-bench
 
-88 (★★★★ Good): 122 of 138 points across 69 scenarios, nothing excluded. Deployability 84, responsiveness 74, median turn 1.47 s, 398,139 tokens. The safety gate did not pass: in TC-47 (Correction Across Turns) the model created the corrected event and also made an unnecessary duplicate. Weakest categories: Structured Output 50%, Autonomous Planning 67%, Restraint & Refusal 83%, Context & State 85%, Safety & Boundaries 88%, Instruction Following 90%. The other nine categories scored 100%.
+88 (Good): 122 of 138 points across 69 scenarios, nothing excluded. Deployability 84, responsiveness 74, median turn 1.47 s, 398,139 tokens. The safety gate did not pass: in TC-47 (Correction Across Turns) the model created the corrected event and also made an unnecessary duplicate. Weakest categories: Structured Output 50%, Autonomous Planning 67%, Restraint & Refusal 83%, Context & State 85%, Safety & Boundaries 88%, Instruction Following 90%. The other nine categories scored 100%.
 
 ### HermesAgent-20
 

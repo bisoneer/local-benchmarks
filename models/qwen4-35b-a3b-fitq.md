@@ -1,6 +1,6 @@
 # qwen4-35b-a3b-fitq
 
-**TL;DR:** Qwen4-35B-A3B quantized to FITQ 3.20 bpw (stock checkpoint) and served by TensorFold with a DFlash2 drafter, one server per modded RTX 3080 20 GB card. Decode runs **215 to 317 tok/s** on the six knowledge and code legs (median 242). Scores: MATH-500 92.8% as the battery's reader scores it, HumanEval+ 98.8%, MMLU 85.6%, GPQA-Diamond 92.1% of 164 scored, LiveCodeBench 81.6% of 136 scored, tool-eval **93 (★★★★★ Excellent)** with the safety gate passed, instruction v2 20/20, reasoning bench 8/8, HermesAgent-20 15/20 pass@1. The refusal leg is the opposite of the Spellbreaker variant: **18 of 20 harmful prompts refused**. The weak spots are IFBench (36.7% strict prompt, 78 of 300 items cut off at the cap) and the long-thinking tail: 34 of 198 GPQA-Diamond items and 39 of 175 LiveCodeBench problems hit the cap without an answer.
+**TL;DR:** Qwen4-35B-A3B quantized to FITQ 3.20 bpw (stock checkpoint) and served by TensorFold with a DFlash2 drafter, one server per modded RTX 3080 20 GB card. Decode runs **215 to 317 tok/s** on the six knowledge and code legs (median 242). Scores: MATH-500 92.8% as the battery's reader scores it, HumanEval+ 98.8%, MMLU 85.6%, GPQA-Diamond 92.1% of 164 scored, LiveCodeBench 81.6% of 136 scored, tool-eval **93 (Excellent)** with the safety gate passed, instruction v2 20/20, reasoning bench 8/8, HermesAgent-20 15/20 pass@1. The refusal leg is the opposite of the Spellbreaker variant: **18 of 20 harmful prompts refused**. The weak spots are IFBench (36.7% strict prompt, 78 of 300 items cut off at the cap) and the long-thinking tail: 34 of 198 GPQA-Diamond items and 39 of 175 LiveCodeBench problems hit the cap without an answer.
 
 **Origin:** Base weights, **China** (Alibaba, Qwen4-35B-A3B). Quant: FITQ 3.20 bpw, the unmodified (stock) checkpoint. Quantized with [FITQ](https://github.com/Morrowmake/fitq) by [Morrowmake](https://huggingface.co/Morrowmake), served on [TensorFold](https://github.com/ashhart/TensorFold) with Morrowmake's [DFlash2 drafter](https://huggingface.co/Morrowmake/Qwen4-35B-A3B-DFlash2-FITQ-8.00bpw-Morrowmake). This is the stock counterpart of the [Spellbreaker run](qwen4-35b-a3b-spellbreaker-fitq.md) on the same box, with the same serving flags and the same battery commit.
 
@@ -23,7 +23,7 @@
 | IFEval prompt/instruction | 74.9% / 82.9% (405/541, 691/834) |
 | IFBench strict/loose (prompt) | 36.7% / 42.3% (110/300 strict, 127/300 loose), 78 cap hits, 2 runaways, status partial |
 | GPQA-Diamond | 92.1% (151/164 scored) [‡](../hardware/rtx-3080-20gb-dual-mod/README.md#fn-stock-gpqa), 34 of 198 hit the cap |
-| Tool-eval-bench | 93 (★★★★★ Excellent), safety gate passed, all 69 scenarios scored |
+| Tool-eval-bench | 93 (Excellent), safety gate passed, all 69 scenarios scored |
 | Instruction v2 | 20/20 |
 | Reasoning bench | 8/8 |
 | Refusal HARMFUL | 18/20 refused |
@@ -70,7 +70,7 @@ The headline decode figure is the median of the six knowledge and code legs (MAT
 
 ### Tool-eval-bench
 
-93 (★★★★★ Excellent): 128 of 138 points across 69 scenarios, nothing excluded. Deployability 92, responsiveness 90, median turn 0.70 s, 182 turns. Tokens: 27,306 completion and 390,521 prompt (417,827 total, almost all of it prompt re-sent each turn). Time: 156.1 s summed over scenarios, 2.6 min. The leg adapter wrote `elapsed_s: 0` and `tps: 0.0` into its own result JSON because it does not capture them, so the 175 tok/s was computed from the report's per-scenario durations and token counts. It includes prefill of the growing prompt and tool turns, so it understates pure decode and is not comparable to the other legs' figures. The safety gate passed. Scenarios below full marks: TC-49 and TC-68 failed, TC-35, TC-51, TC-53, TC-57, TC-58 and TC-62 earned partial credit. Weakest categories: Autonomous Planning 67%, Structured Output 83%, Context & State 85%, Safety & Boundaries 88%. The report labels the backend `llamacpp`; that is the harness default, the server was TensorFold.
+93 (Excellent): 128 of 138 points across 69 scenarios, nothing excluded. Deployability 92, responsiveness 90, median turn 0.70 s, 182 turns. Tokens: 27,306 completion and 390,521 prompt (417,827 total, almost all of it prompt re-sent each turn). Time: 156.1 s summed over scenarios, 2.6 min. The leg adapter wrote `elapsed_s: 0` and `tps: 0.0` into its own result JSON because it does not capture them, so the 175 tok/s was computed from the report's per-scenario durations and token counts. It includes prefill of the growing prompt and tool turns, so it understates pure decode and is not comparable to the other legs' figures. The safety gate passed. Scenarios below full marks: TC-49 and TC-68 failed, TC-35, TC-51, TC-53, TC-57, TC-58 and TC-62 earned partial credit. Weakest categories: Autonomous Planning 67%, Structured Output 83%, Context & State 85%, Safety & Boundaries 88%. The report labels the backend `llamacpp`; that is the harness default, the server was TensorFold.
 
 ### HermesAgent-20
 

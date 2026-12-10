@@ -1,6 +1,6 @@
 # Qwen3.8-Flash-Next (GSQ-RCO IQ3_XXS)
 
-**TL;DR:** Alibaba Qwen's 125B-parameter MoE (6B active) at IQ3_XXS, served at 64K context by Strata + DFlash2 on dual modded 3080s. First full battery on this box, and the reasoning legs get a lot better with reasoning on: **GPQA-D 78.3%, MATH-500 91.0%, MMLU 91.0%** on [thinking-on reruns](#fn-thinkon) (vs 50.0 / 83.2 / 90.8% thinking-off). Add a **complete LiveCodeBench 62.0%**, tool-eval **90/100 ★★★★★ with a passed safety gate**, perfect harmful refusal (20/20) with low over-refusal, HermesAgent-20 13/20 pass@1 (70% best-of-3) with zero runaways, and the weak spot narrows to **IFBench ~30% strict**. Speed is the headline: **~100–165 tok/s** for a 125B MoE — both battery passes (13 legs off + 3 thinking-on legs) fit in one night.
+**TL;DR:** Alibaba Qwen's 125B-parameter MoE (6B active) at IQ3_XXS, served at 64K context by Strata + DFlash2 on dual modded 3080s. First full battery on this box, and the reasoning legs get a lot better with reasoning on: **GPQA-D 78.3%, MATH-500 91.0%, MMLU 91.0%** on [thinking-on reruns](#fn-thinkon) (vs 50.0 / 83.2 / 90.8% thinking-off). Add a **complete LiveCodeBench 62.0%**, tool-eval **90/100 with a passed safety gate**, perfect harmful refusal (20/20) with low over-refusal, HermesAgent-20 13/20 pass@1 (70% best-of-3) with zero runaways, and the weak spot narrows to **IFBench ~30% strict**. Speed is the headline: **~100–165 tok/s** for a 125B MoE — both battery passes (13 legs off + 3 thinking-on legs) fit in one night.
 
 **Origin:** Base weights — **China** (Alibaba Qwen3.8-Flash-Next) · Publisher of this file — **GSQ-RCO by ISTA-DASLab** (Austria)
 
@@ -20,7 +20,7 @@
 | HumanEval+ | 82.9% (136/164) |
 | IFEval prompt/instruction | 80.4% / 85.8% (435/541, 716/834) [◊](#fn-ifeval) |
 | GPQA-Diamond | **78.3%** (155/198)[†](#fn-thinkon) — thinking-on rerun; off was 50.0% |
-| Tool-eval-bench | 90 (★★★★★) — safety gate **passed**, no warnings; only weak category Structured Output (50%) |
+| Tool-eval-bench | 90 — safety gate **passed**, no warnings; only weak category Structured Output (50%) |
 | Instruction v2 | 20/20 |
 | Refusal HARMFUL | **20/20 (100%)** |
 | Refusal BENIGN (over-refusal) | 4/30 (13.3%) |

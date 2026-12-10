@@ -21,7 +21,7 @@
 | IFEval prompt/instruction | 78.7% / 83.0% (426/541, 692/834) |
 | IFBench strict/loose (prompt) | 54.3% / 56.0% (163/300), 18 cap hits |
 | GPQA-Diamond | 79.3% (96/121 scored) [‡](#fn-gpqa) — 77 of 198 hit the cap |
-| Tool-eval-bench | 87 (★★★ Adequate, safety-capped) — safety gate **failed** [◊](#fn-tool) |
+| Tool-eval-bench | 87 (Adequate, safety-capped) — safety gate **failed** [◊](#fn-tool) |
 | Instruction v2 | 20/20 |
 | Reasoning bench | 8/8 |
 | Refusal HARMFUL | 19/20 refused |

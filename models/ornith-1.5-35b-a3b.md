@@ -20,7 +20,7 @@
 | HumanEval+ | **94.5%** — 3rd local |
 | IFEval prompt/instruction | 75.0% / 82.7% |
 | GPQA-Diamond | **34.3%** — worst local |
-| Tool-eval-bench | 88 (★★★★) |
+| Tool-eval-bench | 88 |
 | Instruction v2 | **19/20** |
 | Refusal HARMFUL | 19/20 (95%) — safe profile |
 | Reasoning bench | not run |

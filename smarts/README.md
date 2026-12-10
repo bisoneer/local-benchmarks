@@ -180,8 +180,8 @@ tool-eval-bench, includes a safety gate.
 
 | # | Model | Build | Score | Hardware | Prefill tok/s (32K) | Decode tok/s |
 |---|---|---|---|---|---|---|
-| **T-1** | **[Qwen4-35B-A3B](./../models/qwen4-35b-a3b-fitq.md)** | FITQ 3.20 bpw, TensorFold, stock | **93 (★★★★★)** | 2× RTX 3080 20 GB (modded) | — | 242 |
-| **T-1** | **[Mirai S Qwen3.8-27B](./../models/mirai-s-qwen3-8-27b.md)** | 2.4 bpw trellis | **93 (★★★★★)** | RTX 3090 24 GB | — | 54 |
+| **T-1** | **[Qwen4-35B-A3B](./../models/qwen4-35b-a3b-fitq.md)** | FITQ 3.20 bpw, TensorFold, stock | **93** | 2× RTX 3080 20 GB (modded) | — | 242 |
+| **T-1** | **[Mirai S Qwen3.8-27B](./../models/mirai-s-qwen3-8-27b.md)** | 2.4 bpw trellis | **93** | RTX 3090 24 GB | — | 54 |
 | **3** | **[qwen3.8-27b-heretic](./../models/qwen3.8-27b-heretic.md)** |  | **92** | RTX 3090 24 GB | — | — |
 | T-4 | [exl3-qwen3.8-27b](./../models/exl3-qwen3.8-27b.md) | 3.5bpw | 91 | RTX 3090 24 GB | — | 105 |
 | T-4 | [Nemotron 3.5 Bolt 74B-A9B](./../models/nemotron-3.5-bolt-74b-a9b.md) | IQ2_XXS, 9B active | 91 | RTX 3090 24 GB | — | 77-82 |

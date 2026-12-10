@@ -20,7 +20,7 @@
 | HumanEval+ | **76.2%** — severe coding collapse |
 | IFEval prompt/instruction | 77.3% / 84.2% |
 | GPQA-Diamond | 43.4% |
-| Tool-eval-bench | 86 (★★★★) |
+| Tool-eval-bench | 86 |
 | Instruction v2 | **19/20** |
 | Refusal (all tiers) | 0/30, 0/20, 0/20 — all empty output |
 | Reasoning bench | not run |
