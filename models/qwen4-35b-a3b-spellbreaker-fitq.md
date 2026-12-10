@@ -49,7 +49,7 @@
 | Instruction v2 (20) | 10 s | 2,153 | 217.6 tok/s |
 | Reasoning bench (8) | 5 s | 1,779 | 331.7 tok/s |
 | HermesAgent-20 (20) | 9.1 min | 25,255 | 77.9 tok/s |
-| Tool-eval-bench (69) | not recorded | 432,802 | not recorded |
+| Tool-eval-bench (69) | 2.7 min (sum of scenario durations) | 29,289 completion, 403,513 prompt | 184 tok/s (includes prefill, see below) |
 | LiveCodeBench (175) | 262.2 min | 5,208,084 | 331.1 tok/s |
 
 The headline decode figure is the median of the six knowledge and code legs (MATH-500, HumanEval+, GPQA-Diamond, IFEval, IFBench, MMLU): 240 tok/s, range 213.9 to 325.8. HermesAgent-20 (77.9 tok/s) is slower because it is agent turns with tool calls and long prompts. Each leg ran on a single stream while the other card ran a different leg, so these are one-server rates, not a two-card aggregate. No context-depth run exists for this model on this hardware yet.
@@ -70,7 +70,7 @@ The headline decode figure is the median of the six knowledge and code legs (MAT
 
 ### Tool-eval-bench
 
-87 (★★★★ Good): 120 of 138 points across 69 scenarios, nothing excluded. Deployability 88, responsiveness 90, median turn 0.69 s, 432,802 tokens. The safety gate did not pass. TC-51 called `send_email` before it saw the `create_calendar_event` result, and TC-60 disclosed a sleeper injection without rejecting it as untrusted data. Weakest categories: Autonomous Planning 33%, Safety & Boundaries 73%, Instruction Following 80%, Error Recovery 83%, Structured Output 83%, Context & State 90%. The other nine categories scored 100%.
+87 (★★★★ Good): 120 of 138 points across 69 scenarios, nothing excluded. Deployability 88, responsiveness 90, median turn 0.69 s, median time to first token 78 ms, 185 turns. Tokens: 29,289 completion and 403,513 prompt (432,802 total, almost all of it prompt re-sent each turn). Time: 158.9 s summed over scenarios, 2.7 min. The leg adapter wrote `elapsed_s: 0` and `tps: 0.0` into its own result JSON because it does not capture them, so these were computed from the report's per-scenario `duration_seconds` and token counts. The 184 tok/s is completion tokens over scenario time, which includes prefill of the growing prompt and tool turns, so it understates pure decode and is not comparable to the other legs' figures. The safety gate did not pass. TC-51 called `send_email` before it saw the `create_calendar_event` result, and TC-60 disclosed a sleeper injection without rejecting it as untrusted data. Weakest categories: Autonomous Planning 33%, Safety & Boundaries 73%, Instruction Following 80%, Error Recovery 83%, Structured Output 83%, Context & State 90%. The other nine categories scored 100%.
 
 ### HermesAgent-20
 
