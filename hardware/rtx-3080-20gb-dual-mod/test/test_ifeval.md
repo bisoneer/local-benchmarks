@@ -12,6 +12,7 @@
 | **Inkling 2 Mini** (FITQ 2.89 bpw, TensorFold) | USA | 78.7% | 84.4% | 426/541, 704/834; thinking on; 0 cap hits; 62.3 min, 322.5 tok/s |
 | **Qwen4-35B-A3B** (UD-Q4_K_XL, llama.cpp) | China | 76.2% | 83.6% | 412/541, 697/834; thinking on; 0 cap hits; 157.5 min, 104.2 tok/s |
 | **Qwen4-35B-A3B Spellbreaker** (FITQ 3.20 bpw, TensorFold, one per card) | China | 75.0% | 82.5% | 406/541, 688/834; thinking on; 0 cap hits; 73.4 min, 213.9 tok/s |
+| **Qwen4-35B-A3B** (FITQ 3.20 bpw, TensorFold, one per card, stock) | China | 74.9% | 82.9% | 405/541, 691/834; thinking on; 0 cap hits; 72.0 min, 214.8 tok/s |
 
 **Hardware:** 2× modded RTX 3080 20 GB — 2× Intel Xeon Gold 6138, 262 GiB, Ubuntu 24.04 — Strata 0.1.57 + DFlash2.
 

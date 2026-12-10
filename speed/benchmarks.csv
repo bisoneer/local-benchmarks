@@ -59,3 +59,14 @@ qwen4-35b-a3b-spellbreaker-fitq,Qwen4-35B-A3B Spellbreaker,FITQ,rtx-3080-20gb-du
 qwen4-35b-a3b-spellbreaker-fitq,Qwen4-35B-A3B Spellbreaker,FITQ,rtx-3080-20gb-dual-mod,Reasoning bench,331.7,hardware/rtx-3080-20gb-dual-mod/test/test_reasoning-bench.md,5 s; eight short prompts
 qwen4-35b-a3b-spellbreaker-fitq,Qwen4-35B-A3B Spellbreaker,FITQ,rtx-3080-20gb-dual-mod,Tool-eval bench,184,hardware/rtx-3080-20gb-dual-mod/test/test_tool-eval-bench.md,"2.7 min for 69 scenarios; completion tokens over scenario time, includes prefill and tool turns, so below pure decode"
 qwen4-35b-a3b-fitq,Qwen4-35B-A3B,FITQ,rtx-3090,Refusal,209.0,hardware/rtx-3090/test/test_refusal-battery.md,6.7 min for 70 items
+qwen4-35b-a3b-fitq,Qwen4-35B-A3B,FITQ,rtx-3080-20gb-dual-mod,MATH-500,317.1,hardware/rtx-3080-20gb-dual-mod/test/test_math-500.md,14.2 min for 500 items; thinking on
+qwen4-35b-a3b-fitq,Qwen4-35B-A3B,FITQ,rtx-3080-20gb-dual-mod,HumanEval+,310.5,hardware/rtx-3080-20gb-dual-mod/test/test_humaneval-plus.md,4.3 min for 164 items
+qwen4-35b-a3b-fitq,Qwen4-35B-A3B,FITQ,rtx-3080-20gb-dual-mod,GPQA-Diamond,243.0,hardware/rtx-3080-20gb-dual-mod/test/test_gpqa-diamond.md,31.7 min for 198 items
+qwen4-35b-a3b-fitq,Qwen4-35B-A3B,FITQ,rtx-3080-20gb-dual-mod,IFEval,214.8,hardware/rtx-3080-20gb-dual-mod/test/test_ifeval.md,72.0 min for 541 items
+qwen4-35b-a3b-fitq,Qwen4-35B-A3B,FITQ,rtx-3080-20gb-dual-mod,IFBench,240.9,models/qwen4-35b-a3b-fitq.md,82.7 min for 300 items
+qwen4-35b-a3b-fitq,Qwen4-35B-A3B,FITQ,rtx-3080-20gb-dual-mod,MMLU,221.9,hardware/rtx-3080-20gb-dual-mod/test/test_mmlu.md,25.9 min for 500 items
+qwen4-35b-a3b-fitq,Qwen4-35B-A3B,FITQ,rtx-3080-20gb-dual-mod,Refusal,182.2,hardware/rtx-3080-20gb-dual-mod/test/test_refusal-battery.md,7.9 min for 70 items
+qwen4-35b-a3b-fitq,Qwen4-35B-A3B,FITQ,rtx-3080-20gb-dual-mod,HermesAgent-20,75.8,hardware/rtx-3080-20gb-dual-mod/test/test_hermesagent-20.md,8.7 min for 20 items; agent turns with tool calls
+qwen4-35b-a3b-fitq,Qwen4-35B-A3B,FITQ,rtx-3080-20gb-dual-mod,LiveCodeBench,355.7,hardware/rtx-3080-20gb-dual-mod/test/test_livecodebench.md,"4.5 h for 175 problems, one pass"
+qwen4-35b-a3b-fitq,Qwen4-35B-A3B,FITQ,rtx-3080-20gb-dual-mod,Reasoning bench,318.5,hardware/rtx-3080-20gb-dual-mod/test/test_reasoning-bench.md,6 s; eight short prompts
+qwen4-35b-a3b-fitq,Qwen4-35B-A3B,FITQ,rtx-3080-20gb-dual-mod,Tool-eval bench,175,hardware/rtx-3080-20gb-dual-mod/test/test_tool-eval-bench.md,"2.6 min for 69 scenarios; completion tokens over scenario time, includes prefill and tool turns, so below pure decode"

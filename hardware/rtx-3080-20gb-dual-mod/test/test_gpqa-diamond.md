@@ -12,6 +12,7 @@
 | **Inkling 2 Mini** (FITQ 2.89 bpw, TensorFold) | USA | 91.2% (93/102 scored)[‡](../README.md#fn-fitq-gpqa) | thinking on; 96 of 198 hit the 8,192-token cap and are not scored (93/198 = 47.0% if all count wrong); 72.4 min, 242.2 tok/s |
 | **Qwen4-35B-A3B** (UD-Q4_K_XL, llama.cpp) | China | 91.1% (144/158 scored)[‡](../README.md#fn-qwen4-gpqa) | thinking on; 40 of 198 hit the 8,192-token cap and are not scored (144/198 = 72.7% if all count wrong); 80.7 min, 98.9 tok/s |
 | **Qwen4-35B-A3B Spellbreaker** (FITQ 3.20 bpw, TensorFold, one per card) | China | 90.1% (146/162 scored)[‡](../README.md#fn-spell-gpqa) | thinking on; 36 of 198 hit the 8,192-token cap and are not scored (146/198 = 73.7% if all count wrong); 32.4 min, 240.9 tok/s |
+| **Qwen4-35B-A3B** (FITQ 3.20 bpw, TensorFold, one per card, stock) | China | 92.1% (151/164 scored)[‡](../README.md#fn-stock-gpqa) | thinking on; 34 of 198 hit the 8,192-token cap and are not scored (151/198 = 76.3% if all count wrong); 31.7 min, 243.0 tok/s |
 
 <a id="fn-thinkon">†</a> Thinking-on rerun 2026-11-09; battery default is thinking-off. Token cap 4096 for reasoning room.
 
