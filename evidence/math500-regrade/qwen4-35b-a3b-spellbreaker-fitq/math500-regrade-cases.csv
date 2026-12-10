@@ -1,0 +1,501 @@
+case,kind,gold,span,tokens,finish_reason,as_written,strict,current,rescued_by
+0,answered,"\left( 3, \frac{\pi}{2} \right)","\left(3,\dfrac{\pi}{2}\right)",33,stop,1,0,1,last-line
+1,answered,p - q,\sum_{j=1}^\infty \sum_{k=1}^\infty \frac{1}{(j+k)^3} = p - q,459,stop,1,0,1,last-line
+2,answered,\frac{14}{3},2 + \dfrac{5}{3} + 1 = \dfrac{14}{3},205,stop,1,0,1,last-line
+3,answered,9,9,30,stop,1,1,1,strict
+4,answered,\text{Evelyn},**Evelyn** — her point lies on the steepest line through the origin (slope ≈ 4.5,143,stop,1,0,1,last-line
+5,answered,42,"Each equilateral triangle has side length 21 ÷ 3 = 7 inches, and the hexagon's p",79,stop,1,0,1,last-line
+6,answered,27,n = 9,209,stop,1,0,1,answer-first
+7,answered,90^\circ,6-24+18=0,218,stop,1,0,1,answer-first
+8,answered,3\sqrt{13},3√13,50,stop,1,0,1,last-line
+9,answered,4,(2\cdot3\cdot4)\cdot(5+1) = 144,2372,stop,1,0,1,answer-first
+10,answered,2220,**2220** (= 30 × 74),188,stop,1,0,1,last-line
+11,answered,\frac{3}{56},3/56,2336,stop,1,0,1,last-line
+12,answered,284,(These two numbers form an amicable pair.),252,stop,1,0,1,answer-first
+13,answered,5,h = 5,31,stop,1,0,1,last-line
+14,answered,\sqrt{51},DE = \sqrt{10^2 - 7^2} = \sqrt{51},165,stop,1,0,1,last-line
+15,answered,6 - 5i,w = c + (4-2i) = (2-3i) + (4-2i) = 6 - 5i,301,stop,1,0,1,last-line
+16,answered,-50,−50,98,stop,1,0,1,last-line
+17,answered,\pi,c=\pi,735,stop,1,0,1,last-line
+18,answered,28,x = 28,1407,stop,1,0,1,last-line
+19,answered,3,"-1,-1,-1",385,stop,1,0,1,answer-first
+20,answered,6+9i,"(1+2i)·6 = 6 + 12i, then 6 + 12i − 3i = 6 + 9i",420,stop,1,0,1,last-line
+21,answered,13535,13536,461,stop,1,0,1,answer-first
+22,answered,5,- Scenario 2: (16 + 5)/(12 − 5) = 21/7 = 3,311,stop,1,0,1,answer-first
+23,answered,x=5,\sqrt{11-10}+4=1+4=5,282,stop,1,0,1,last-line
+24,answered,10,10,147,stop,1,0,1,last-line
+25,answered,"1,-2",n = -2,754,stop,0,0,0,
+26,answered,144,6 \times 24 = 144,630,stop,1,0,1,last-line
+27,answered,78,$78,184,stop,1,0,1,last-line
+28,answered,-2 + 7i,-2 + 7i,48,stop,1,0,1,last-line
+29,answered,225,225 different battalions,233,stop,1,0,1,last-line
+30,answered,52_8,52_8,54,stop,1,0,1,last-line
+31,answered,11\sqrt2,√242 = √(121 · 2) = 11√2,44,stop,1,0,1,last-line
+32,answered,720,720,117,stop,1,0,1,last-line
+33,answered,\frac{243}{625},243/625,193,stop,1,0,1,last-line
+34,answered,-125,The constant term is $-125$.,464,stop,1,0,1,last-line
+35,answered,3,4 \cdot 6 \cdot 1 = 24 \equiv 3 \pmod 7,142,stop,1,0,1,answer-first
+36,answered,"3, 5, 7",x = 5,335,stop,1,0,1,answer-first
+37,answered,72,72°,32,stop,1,0,1,last-line
+38,answered,2000,"Since 40 = 2% of the total, the total is 40 ÷ 0.02 = 2000",70,stop,1,0,1,last-line
+39,answered,23,- 12 + 11 = 23,225,stop,1,1,1,strict
+40,answered,12,12 cm,35,stop,1,0,1,last-line
+41,answered,17,17,348,stop,1,0,1,last-line
+42,answered,4,"Dividing by 2: −2 < x − 1 < 4, then adding 1: −1 < x < 5, so a + b = −1 + 5 = 4",99,stop,1,0,1,last-line
+43,answered,70 \sqrt{2},70\sqrt{2},3743,stop,1,0,1,last-line
+44,answered,1.25,Distance = √(1² + 0.75²) = √(1 + 0.5625) = √1.5625 = 1.25,127,stop,1,1,1,strict
+45,answered,2,Dividing both sides of sin A = 2 cos A by cos A gives tan A = 2,46,stop,1,0,1,last-line
+46,answered,6,n,243,stop,1,0,1,answer-first
+47,answered,5,a+b+c=5,121,stop,1,0,1,last-line
+48,answered,\frac{3}{2},"Since 4 = 2² and 8 = 2³, we need 2^(2x) = 2³, so 2x = 3 and x = 3/2",97,stop,1,0,1,last-line
+49,answered,83,x = 83,41,stop,1,0,1,last-line
+50,answered,203,"**203 coins** (7 bags of 29, plus the bag of 53 = 256, which divides evenly into",544,stop,1,0,1,last-line
+51,answered,x^5 - x^4 + x^3 - x^2 + x - 1,So x⁶ − 3 = (x + 1)(x⁵ − x⁴ + x³ − x² + x − 1) − 2,337,stop,0,0,0,
+52,answered,12,\dfrac{2.4}{0.2}=12,384,stop,1,0,1,last-line
+53,answered,-\frac{\pi}{6},-\dfrac{\pi}{6},25,stop,1,0,1,last-line
+54,answered,0.15,\frac{3}{20} = \frac{3 \times 5}{20 \times 5} = \frac{15}{100} = 0.15,63,stop,1,0,1,last-line
+55,answered,3,f(x)=3x^3+4x^2-21x+17,120,stop,1,0,1,answer-first
+56,answered,11,N = 11,68,stop,1,0,1,last-line
+57,answered,16,"Since |1 − i| = √2, we get |(1−i)⁸| = (√2)⁸ = 2⁴ = 16",71,stop,1,0,1,last-line
+58,answered,9901,(Trick: 99² + 99 + 1 = 99·(99+1) + 1 = 99·100 + 1 = 9901.),117,stop,1,0,1,last-line
+59,answered,5,"Since 50 − 6 = 44 students participate in at least one club, and 28 + 21 = 49 co",103,stop,1,0,1,last-line
+60,answered,"(6,31,-1)",x^9+6x^6+31x^3-1=(x^3-3x^2+4x-1)(x^6+3x^5+5x^4+10x^3+13x^2+4x+1).,8103,stop,0,0,0,
+61,answered,-256,a=-256,343,stop,1,0,1,last-line
+62,answered,4,\|A\boldsymbol v\|=4\|\boldsymbol v\|,333,stop,1,0,1,answer-first
+63,answered,10,5+1+0+2+2=10,432,stop,1,0,1,last-line
+64,answered,\frac{35}{64},\frac{1}{64}+\frac{7}{64}+\frac{21}{64}+\frac{35}{64}=1,1465,stop,1,0,1,answer-first
+65,answered,1,1,11,stop,1,1,1,strict
+66,answered,x^3+3x-6,- Subtract: x³ + 3x² − 3(x² − x + 2) = x³ + 3x² − 3x² + 3x − 6 = x³ + 3x − 6,229,stop,0,0,0,
+67,answered,10,(0.6s)(1.5s) = 0.9s^2,98,stop,1,0,1,answer-first
+68,answered,46,x = 46,355,stop,1,0,1,last-line
+69,answered,-1,-1,180,stop,1,0,1,last-line
+70,answered,40_9,40_9,100,stop,1,0,1,last-line
+71,answered,2516_8,(Check: 10101001110₂ = 1358₁₀ = 2516₈.),1105,stop,0,0,0,
+72,answered,3,Setting (4/3)πr³ = 4πr² gives r = 3,78,stop,1,0,1,last-line
+73,answered,\frac{3\sqrt{3}}{4},\dfrac{3\sqrt{3}}{4},79,stop,1,0,1,last-line
+74,answered,\cot x,\cot x,151,stop,1,1,1,strict
+75,answered,\frac{11}{36},11/36,116,stop,1,0,1,last-line
+76,answered,0,a + b = 0,295,stop,1,0,1,last-line
+77,answered,4,x = 4,34,stop,1,1,1,strict
+78,answered,"(-2,1)","(-2, 1)",209,stop,1,0,1,last-line
+79,answered,2,3^x = 72/8 = 9 = 3^2,77,stop,1,0,1,answer-first
+80,answered,501,501,1007,stop,1,1,1,strict
+81,answered,3,"Let t, s, g be the weights. From 2t + g = s, we get g = s − 2t. Substituting int",219,stop,1,0,1,last-line
+82,answered,\frac{3}{2},2,420,stop,1,0,1,answer-first
+83,answered,2,x = 2,936,stop,1,0,1,last-line
+84,answered,-1,-10 + (2)(-3) = -16,562,stop,1,0,1,answer-first
+85,answered,\sqrt{5},r = \sqrt{5},124,stop,1,0,1,last-line
+86,answered,240,240 outfits,20,stop,1,0,1,last-line
+87,answered,1,x = 1,276,stop,1,0,1,last-line
+88,answered,2,"[8,\infty)",825,stop,1,0,1,answer-first
+89,answered,21,"(Steps: gcd(3339, 2961) = gcd(2961, 378) = gcd(378, 315) = gcd(315, 63) = 63; th",378,stop,1,0,1,last-line
+90,answered,\frac{3}{2},He should multiply 10 by **3/2** (giving 15),36,stop,0,0,0,
+91,answered,1,f(1) = \frac{0}{-1} = 0,122,stop,1,0,1,answer-first
+92,answered,\frac{448}{15625},P(X=4)=\binom{7}{4}\left(\frac{1}{5}\right)^4\left(\frac{4}{5}\right)^3 = 35\cdo,240,stop,1,0,1,last-line
+93,answered,33,"Completing the square: (x − 5)² + (y + 3)² = 34 − c, so radius² = 34 − c = 1, gi",123,stop,1,0,1,last-line
+94,answered,80,80^\circ,3731,stop,1,0,1,last-line
+95,answered,-4,y = -4,97,stop,1,0,1,last-line
+96,answered,1 \pm \sqrt{19},x = 1\pm\sqrt{19},980,stop,1,0,1,last-line
+97,answered,\text{east},"2250° ÷ 360° = 6.25 turns, so the leftover is 0.25 × 360° = 90°. Turning right (",119,stop,1,0,1,answer-first
+98,answered,2k+2,2k + 2,46,stop,1,0,1,last-line
+99,answered,\begin{pmatrix} -1/3 \\ 2/3 \\ 5/3 \end{pmatrix},"\mathbf{a}\times\mathbf{v} = (z-y,\; x-z,\; y-x) = (1,\,-2,\,1)",541,stop,1,0,1,answer-first
+100,answered,145^\circ,145^\circ,2681,stop,1,1,1,strict
+101,answered,850,850,5122,stop,1,1,1,strict
+102,answered,(a+5)(b+2),Grouping: (ab + 5b) + (2a + 10) = b(a + 5) + 2(a + 5) = (a + 5)(b + 2),111,stop,1,0,1,last-line
+103,answered,"(3,4]",3 < \lambda \le 4,3198,stop,0,0,0,
+104,answered,40,40,2324,stop,1,1,1,strict
+105,answered,29,"Sorted 2005 values: 11, 11, 19, **29, 29**, 41, 136, 524 → median = (29 + 29)/2 ",157,stop,1,1,1,strict
+106,answered,\frac43,"Since the numerator and denominator both have degree 3, the horizontal asymptote",55,stop,1,0,1,last-line
+107,answered,9,"Primes less than 30: 2, 3, 5, 7, 11, 13, 17, 19, 23, 29. Removing 2 (the only ev",155,stop,1,0,1,answer-first
+108,answered,2,k=2,565,stop,1,0,1,last-line
+109,answered,120^\circ,\theta = 120^\circ,364,stop,1,0,1,last-line
+110,cap_hit_empty,504,,8192,length,0,0,0,
+111,answered,210,- Total: 35 × 6 = 210,76,stop,1,1,1,strict
+112,answered,13,"A=2, B=2, C=3, D=6",304,stop,1,0,1,answer-first
+113,answered,8000,- 90² − 10² = 8100 − 100 = 8000,134,stop,1,1,1,strict
+114,answered,-5,CD = -5,159,stop,1,0,1,last-line
+115,answered,1260,ELLIPSE has 7 letters with E twice and L twice: 7!/(2!·2!) = 5040/4 = 1260,102,stop,1,0,1,last-line
+116,answered,2,"Since 256^(1/2) = 16 = 2⁴, we have 2^(2x) = 2⁴, so 2x = 4 and x = 2",94,stop,1,0,1,last-line
+117,answered,3,"Squaring both sides: 3x − 5 = 4, so 3x = 9, giving x = 3. Checking: √(3·3 − 5) =",114,stop,1,0,1,answer-first
+118,answered,81,81,451,stop,1,1,1,strict
+119,answered,-9,achieved by 1 + 2 + 3 − (4 + 5 + 6) = 6 − 15 = −9,504,stop,1,0,1,last-line
+120,answered,\text{even},even,200,stop,1,0,1,last-line
+121,answered,6,Multiply through by 6: 3x + 2x = 30 → 5x = 30 → x = 6,78,stop,1,0,1,last-line
+122,answered,9,"Since sales × cost is constant: 15 × 1500 = 22,500, so 22,500 ÷ 2500 = 9",99,stop,1,0,1,last-line
+123,answered,8,\text{Area}=\tfrac12\left|0+0+\left(4\cdot 2-\tfrac83\cdot 0\right)+\left(\tfrac,841,stop,1,0,1,last-line
+124,answered,\frac{11}{2},11/2,165,stop,1,0,1,last-line
+125,answered,-3,13 - 16 = -3,122,stop,1,0,1,last-line
+126,answered,1+274i,z_{2002}=z_1=F(z_0)=\dfrac{\frac{1}{137}+2i}{\frac{1}{137}}=1+274i,643,stop,1,0,1,last-line
+127,answered,4210_{5},555 = 4(125) + 2(25) + 1(5) + 0(1) = 500 + 50 + 5 + 0,220,stop,1,0,1,answer-first
+128,answered,36,"February has at most 29 days. Walking every third day, the fewest walking days o",488,stop,1,0,1,last-line
+129,answered,\frac{3840}{289},[ACD]=60\cdot\left(\frac{8}{17}\right)^2=\frac{3840}{289}\approx 13.29.,429,stop,1,0,1,answer-first
+130,answered,13,-11213141\equiv -5\equiv 13\pmod{18},313,stop,1,0,1,answer-first
+131,answered,8,f(3) = 81a - 9b + 3 + 5 = 0 + 8 = 8,176,stop,1,0,1,last-line
+132,answered,4,4,65,stop,1,0,1,last-line
+133,answered,120,120°,137,stop,1,0,1,last-line
+134,answered,16,h+k+a+b = -3+2+12+5 = 16,230,stop,1,0,1,last-line
+135,answered,9,"Count the factors of 5: ⌊42/5⌋ = 8, plus ⌊42/25⌋ = 1, giving 9 (there are plenty",87,stop,1,0,1,answer-first
+136,answered,64,n = 96/(3/2) = 64,736,stop,1,0,1,last-line
+137,answered,204_5,"(413₅ = 108, and 108 ÷ 2 = 54 = 2·25 + 0·5 + 4 = 204₅)",252,stop,0,0,0,
+138,answered,\frac{1}{3},\frac{1}{6},741,stop,0,0,0,
+139,answered,1,x=y=\tfrac{\sqrt2}{2},309,stop,1,0,1,answer-first
+140,answered,13,"\gcd(13,13)=13",165,stop,1,0,1,last-line
+141,answered,2,"Since the bags must hold equal amounts, he's essentially dividing the pencils in",356,stop,1,0,1,answer-first
+142,answered,28800,2 \cdot 14400 = 28800,709,stop,1,0,1,last-line
+143,answered,3 \sqrt{5},3\sqrt{5},280,stop,1,0,1,last-line
+144,answered,"(15,-29)","(15, -29)",60,stop,1,0,1,last-line
+145,answered,-2,z^{85} + \frac{1}{z^{85}} = -1 - 1 = -2,365,stop,1,0,1,last-line
+146,answered,\frac{\sqrt{3}}{3},\frac{3}{\sqrt{27}}=\frac{3}{3\sqrt{3}}=\frac{1}{\sqrt{3}}=\frac{\sqrt{3}}{3},72,stop,1,0,1,last-line
+147,answered,16,16,1142,stop,1,1,1,strict
+148,answered,11,"Cross-multiplying: 2(x − 5) = 3 · 4 = 12, so x − 5 = 6, giving x = 11",85,stop,1,0,1,last-line
+149,answered,49,"Since 49 ÷ 2, 3, 4, and 6 each leave remainder 1, and 49 = 7 × 7 divides evenly ",251,stop,1,0,1,answer-first
+150,answered,1,"f(2015,2)=1",2481,stop,1,0,1,last-line
+151,answered,144,144,163,stop,1,1,1,strict
+152,answered,8,[ENG]=\tfrac{144}{18}=8,706,stop,1,0,1,last-line
+153,answered,\frac{2}{21},\dfrac{8}{84}=\dfrac{2}{21},129,stop,1,0,1,last-line
+154,cap_hit_empty,2\sqrt{113},,8192,length,0,0,0,
+155,answered,\frac{1}{4},1/4,64,stop,1,0,1,last-line
+156,answered,30^\circ,\angle APB=60^\circ-30^\circ=30^\circ,249,stop,1,0,1,last-line
+157,answered,\frac65,a+b+c = \tfrac{6}{5},485,stop,1,0,1,last-line
+158,answered,2107,2107,205,stop,1,0,1,last-line
+159,answered,3.21,b + c = 3.21,169,stop,1,0,1,last-line
+160,answered,18,"Since 16 × 18 = 288, the greater integer is 18",89,stop,1,0,1,answer-first
+161,answered,6,\log_2 64 = 6,39,stop,1,0,1,last-line
+162,answered,\dfrac{17}{50},17/50,143,stop,1,0,1,last-line
+163,cap_hit_empty,-\frac{35}{9},,8192,length,0,0,0,
+164,answered,-\sqrt{3},= \frac{\sqrt3 \sin 10^\circ}{-\sin 10^\circ} = -\sqrt{3},1019,stop,1,0,1,last-line
+165,answered,\frac{4}{9},2/5,89,stop,0,0,0,
+166,answered,\frac{270}7\text{ degrees},\angle BAC=\frac{900}{7}-\frac{630}{7}=\frac{270}{7}.,2091,stop,1,0,1,last-line
+167,answered,65,65 cubic units,34,stop,1,0,1,last-line
+168,answered,19,19,886,stop,1,1,1,strict
+169,answered,12,"The triangle is isosceles with base 6, so the altitude to that base splits it in",107,stop,1,0,1,last-line
+170,answered,1736,(-56)\cdot\frac{125-1}{4}=-56\cdot 31=-1736,1309,stop,1,0,1,last-line
+171,answered,\frac{13}{15},\frac{13}{15},187,stop,1,0,1,last-line
+172,answered,350,a_8,186,stop,1,0,1,answer-first
+173,answered,4,4,468,stop,1,1,1,strict
+174,answered,2,y = 2 \pm \sqrt{5},118,stop,1,0,1,answer-first
+175,answered,3,7n = 91,454,stop,1,0,1,answer-first
+176,answered,.0000672,\frac{21}{2^2\cdot 5^7}\cdot\frac{2^5}{2^5}=\frac{21\cdot 32}{2^7\cdot 5^7}=\fra,602,stop,1,0,1,last-line
+177,answered,30^\circ,30^\circ,2845,stop,1,1,1,strict
+178,answered,60,60,28,stop,1,1,1,strict
+179,answered,5x - 7y + 11z + 4 = 0,5x - 7y + 11z + 4 = 0,367,stop,1,0,1,last-line
+180,answered,3,"**3** — namely 10, 25, and 50",86,stop,1,0,1,last-line
+181,answered,\frac{\sqrt{3}}{3},\dfrac{\sqrt{3}}{3},812,stop,1,1,1,strict
+182,answered,1251,1251 students,35,stop,1,0,1,last-line
+183,answered,23,23,198,stop,1,0,1,last-line
+184,answered,"(2,\infty)","(2,\infty)",1663,stop,1,1,1,strict
+185,answered,1,k = 1,131,stop,1,0,1,last-line
+186,answered,7,n>1,169,stop,1,0,1,answer-first
+187,answered,7,7 nickels (and 4 dimes),110,stop,1,0,1,last-line
+188,answered,6,|\lfloor x\rfloor|=6,724,stop,1,0,1,last-line
+189,answered,160,160 \text{ m},1225,stop,1,0,1,last-line
+190,answered,\frac{13}{18},13/18,226,stop,1,0,1,last-line
+191,answered,0,"Since 3(4) + 2b = 12 gives 12 + 2b = 12, so 2b = 0 and b = 0",79,stop,1,0,1,last-line
+192,answered,30,QM = \sqrt{34^2 - 16^2} = \sqrt{1156 - 256} = \sqrt{900} = 30,168,stop,1,0,1,last-line
+193,answered,4,"\pm 1, \pm\tfrac12",370,stop,1,0,1,answer-first
+194,answered,\frac{1}{4},\dfrac{1}{4},1164,stop,1,1,1,strict
+195,answered,24,p(0)+p(4)=6r+24-6r=24,370,stop,1,0,1,last-line
+196,answered,1600,(21+19)^2 = 40^2 = 1600,157,stop,1,0,1,last-line
+197,answered,6,3 \cdot 2 = 6,475,stop,1,0,1,last-line
+198,answered,"10,\!080","10,080",129,stop,1,0,1,last-line
+199,answered,17,x = 17,28,stop,1,1,1,strict
+200,answered,40,- 70 yaps × (4 daps / 7 yaps) = 40 daps,138,stop,1,0,1,last-line
+201,answered,66,21 + 45 = 66,349,stop,1,0,1,last-line
+202,answered,\frac{2}{3},P = 2/3,172,stop,1,0,1,last-line
+203,answered,12,(-1)^{611} + 3^{11} + (-3)^{11} + 3(4) + 1 = -1 + 177147 - 177147 + 13 = 12,242,stop,1,0,1,last-line
+204,answered,0,0,3660,stop,1,1,1,strict
+205,answered,\begin{pmatrix} -2 \\ -14 \\ -7 \end{pmatrix},\mathbf{A}\begin{pmatrix} -13 \\ 3 \\ 4 \end{pmatrix} = -\begin{pmatrix} 2 \\ 4 ,285,stop,1,0,1,last-line
+206,answered,"\left( \frac{3}{2}, -13 \right)","(m,b) = \left(\dfrac{3}{2}, -13\right)",100,stop,1,0,1,last-line
+207,answered,28,"Choosing 2 toppings from 8 where order doesn't matter: C(8,2) = (8 × 7) / 2 = 28",52,stop,1,0,1,last-line
+208,answered,1,"**1** — only 60 (since lcm(3, 4, 5) = 60, and 60 is the only multiple of 60 amon",197,stop,0,0,0,
+209,answered,16,A + B = 16,256,stop,1,0,1,last-line
+210,answered,10,10,723,stop,1,0,1,last-line
+211,answered,5,5 - 125 + 125 = 5,185,stop,1,0,1,last-line
+212,answered,56,56,80,stop,1,0,1,last-line
+213,answered,2,2,955,stop,1,1,1,strict
+214,answered,110,p = 110,428,stop,1,1,1,strict
+215,answered,2,x^3 - 2x + 1 = (2x + 1) - 2x + 1 = 2,156,stop,1,0,1,last-line
+216,answered,6,- 24 Blinkets ÷ 4 = 6 Trinkets,104,stop,1,0,1,last-line
+217,answered,"11,\! 111,\! 111,\! 100","Since 450 = 2 · 9 · 25, the number must end in 00 (only 0/1 digits allowed for d",460,stop,1,0,1,last-line
+218,answered,"(-1,6)","(-1, 6)",34,stop,1,0,1,last-line
+219,answered,\frac{1}{2},"(Checking all 36 equally likely pairs gives 18 shaded outcomes, confirming 1/2.)",2152,stop,1,0,1,answer-first
+220,answered,\frac{16}{27},"Each mile multiplies the amount by 2/3, so after 3 miles: 2 · (2/3)³ = 2 · 8/27 ",91,stop,1,0,1,last-line
+221,answered,900,"Since 240 = 2⁴ · 3 · 5, we need 2² · 3² · 5² = 4 · 9 · 25 = 900, giving 240 · 90",147,stop,1,0,1,answer-first
+222,answered,54,[\triangle CDE]=9\cdot 6=54,471,stop,1,0,1,last-line
+223,answered,14,2+1+6+0+5=14,245,stop,1,0,1,last-line
+224,answered,\frac{9}{256},\left(\tfrac{3}{16}\right)^2=\tfrac{9}{256},664,stop,1,0,1,last-line
+225,answered,11,3(4)-1 = 11,222,stop,1,0,1,last-line
+226,answered,3,"(If both boxes were required to be non‑empty, the answer would be 2: 4+1 and 3+2",221,stop,1,0,1,answer-first
+227,answered,\text{(C)},(C),19,stop,1,0,1,last-line
+228,answered,288 \pi,\frac{4}{3}\pi(6)^3=288\pi,652,stop,1,0,1,last-line
+229,answered,90,"Yann has 10 choices; Camille then has 9 remaining choices, giving 10 × 9 = 90 or",48,stop,1,0,1,last-line
+230,answered,\frac{16}{5},4\cdot\tfrac{16}{25} + \tfrac{256}{25} = \tfrac{320}{25}=16,299,stop,1,0,1,answer-first
+231,answered,10,"- Thus Amy = 6, Ben = 2, Chris = 10",353,stop,1,0,1,last-line
+232,answered,\frac{1997}{2},\dfrac{1997}{2},1394,stop,1,1,1,strict
+233,answered,30^\circ,30^\circ,213,stop,1,0,1,last-line
+234,answered,34,34,122,stop,1,0,1,last-line
+235,answered,\frac 59,5/9,62,stop,1,0,1,last-line
+236,answered,12,12,2624,stop,1,1,1,strict
+237,answered,22,x+y+z = 22,198,stop,1,0,1,last-line
+238,answered,-4,x=-4,182,stop,1,0,1,last-line
+239,answered,16,a+b+c+d = 16,1138,stop,1,0,1,last-line
+240,answered,116,\angle PQR = 180^\circ - 64^\circ = 116^\circ,1295,stop,1,0,1,last-line
+241,answered,17,17,159,stop,1,0,1,last-line
+242,answered,"\$32,\!348","32,348",2348,stop,1,0,1,last-line
+243,answered,3,"The third side must satisfy 3 − 1 < x < 3 + 1, i.e. 2 < x < 4, so the only integ",81,stop,1,0,1,answer-first
+244,answered,8,"Check: sum = 6·180° = 1080°, so the omitted angle is 1080° − 1070° = 10°, which ",433,stop,1,0,1,answer-first
+245,answered,-13x+3,-13x + 3,1272,stop,1,0,1,last-line
+246,answered,8,"Twelve meals feed 18 people, so each meal feeds 18/12 = 1.5 people. To feed 12 p",99,stop,1,0,1,last-line
+247,answered,\frac{10}{11},\dfrac{p(3)}{p(4)}=\dfrac{10}{11},453,stop,1,0,1,last-line
+248,answered,\begin{pmatrix} -1 & 0 \\ 0 & -1 \end{pmatrix},-\mathbf I + \mathbf A - \mathbf A = \begin{pmatrix} -1 & 0 \\ 0 & -1\end{pmatri,498,stop,1,0,1,last-line
+249,answered,17,17\cdot 19 = 323 = 14\cdot 23 + 1,380,stop,1,0,1,answer-first
+250,answered,13,a + b + m = 4 + 12 - 3 = 13,162,stop,1,0,1,last-line
+251,answered,540,3^6 - \binom{3}{1}2^6 + \binom{3}{2}1^6 = 729 - 192 + 3 = 540,368,stop,1,0,1,last-line
+252,answered,81,4(20.25) = 81,224,stop,1,0,1,last-line
+253,answered,\frac{1}{8},"(2 feet = 24 inches, and 3/24 = 1/8)",48,stop,1,0,1,answer-first
+254,answered,28,\binom{6+3-1}{3-1} = \binom{8}{2} = 28,88,stop,1,0,1,last-line
+255,answered,\text{(E)},(E),36,stop,1,0,1,last-line
+256,answered,\frac{8}{21},8/21,66,stop,1,0,1,last-line
+257,answered,864 \mbox{ inches}^2,"Since 1 foot = 12 inches, a cube of volume 1 cubic foot has side length 12 inche",110,stop,1,0,1,last-line
+258,answered,16,"Blue = 16, Yellow = 12 (ratio 16:12 = 4:3). After adding 5 blue and removing 3 y",184,stop,1,0,1,answer-first
+259,answered,22,(5+\sqrt{3})(5-\sqrt{3}) = 25 - 3 = 22,64,stop,1,0,1,last-line
+260,answered,120^\circ,\angle ABC = 120^\circ,309,stop,1,0,1,last-line
+261,answered,76^\circ,"Since AB is a diameter, the inscribed angle ∠C subtending it is 90°. Thus ∠B = 1",92,stop,1,0,1,last-line
+262,answered,4,10^x = 9990 + 10 = 10000 = 10^4,72,stop,1,0,1,answer-first
+263,answered,15,"Interior + exterior = 180°, and interior = 6.5 × exterior, so 7.5 × exterior = 1",115,stop,1,0,1,last-line
+264,cap_hit_empty,1\frac{4}{5},,8192,length,0,0,0,
+265,answered,4005,"The nth odd number is 2n − 1, so the 2003rd term is 2(2003) − 1 = 4005",80,stop,1,0,1,last-line
+266,answered,\dfrac{33}{100},"There are 33 multiples of 3 between 1 and 100 (3, 6, 9, …, 99), so the probabili",100,stop,1,0,1,last-line
+267,answered,180^\circ,m\angle J + m\angle H = 360° - 90° - 90° = 180°,133,stop,1,0,1,last-line
+268,answered,1,"The sum is 55, and 55 = 9·6 + 1, so the remainder is 1",64,stop,1,0,1,answer-first
+269,answered,6,Arrangements of 4 medals where 2 are identical of one type and 2 of another: 4!/,61,stop,1,0,1,last-line
+270,answered,10,$10,132,stop,1,0,1,last-line
+271,answered,333,997 \cdot 333 = 332001 \equiv 1 \pmod{1000},253,stop,1,0,1,answer-first
+272,answered,1030,a+b = 121 + 909 = 1030,260,stop,1,0,1,last-line
+273,answered,1250,"0.00125. Then 1,000,000 × 0.00125 = ",142,stop,1,0,1,answer-first
+274,answered,18+2\pi,18 + 2\pi,149,stop,1,0,1,last-line
+275,answered,7,7,45,stop,1,1,1,strict
+276,answered,11,x=(120-n^2)^2,280,stop,1,0,1,answer-first
+277,answered,\sqrt{53},"Numerically, √53 ≈ 7.2801",113,stop,0,0,0,
+278,answered,255,255,27,stop,1,1,1,strict
+279,answered,7\pi,7π,153,stop,1,0,1,last-line
+280,answered,8,2\cdot2\cdot2 = 8,132,stop,1,0,1,last-line
+281,answered,36^\circ,\angle A = 180^\circ - 72^\circ - 72^\circ = 36^\circ.,908,stop,1,0,1,last-line
+282,answered,129,129,547,stop,1,0,1,last-line
+283,answered,1,\left(\tfrac{37}{8}\cdot\tfrac{8}{37}\right)^{55} = 1^{55} = 1,101,stop,1,0,1,last-line
+284,answered,3 \pm 2 \sqrt{2},"3 + 2\sqrt{2},\; 3 - 2\sqrt{2},\; -3 + 2\sqrt{2},\; -3 - 2\sqrt{2}",2044,stop,0,0,0,
+285,answered,440,440,949,stop,1,1,1,strict
+286,answered,\frac{17}{21},\dfrac{17}{21},1688,stop,1,1,1,strict
+287,answered,36,0.6 min = 36 seconds,328,stop,1,0,1,last-line
+288,answered,7,\sqrt{4361/89} = \sqrt{49} = 7,440,stop,1,0,1,last-line
+289,answered,16,a=b=c=d,135,stop,1,0,1,answer-first
+290,answered,4,r=4,295,stop,1,0,1,last-line
+291,answered,63,9 \times 7 = 63,112,stop,1,0,1,last-line
+292,answered,898,898,888,stop,1,1,1,strict
+293,answered,"\left(\frac{3}{5},\frac{8}{3}\right]","\left(\dfrac{3}{5}, \dfrac{8}{3}\right]",200,stop,1,0,1,last-line
+294,answered,58,"The sum of three consecutive integers is 3 times the middle one, so it must be a",389,stop,1,0,1,answer-first
+295,answered,11,11,370,stop,1,1,1,strict
+296,answered,\text{(B)},x,347,stop,1,0,1,answer-first
+297,answered,103,- Check: 2(110) = 220 = 7(31) + 3. ✓,265,stop,0,0,0,
+298,answered,\begin{pmatrix} -18 \\ -49 \\ 96 \end{pmatrix},\begin{pmatrix} -18 \\ -49 \\ 96 \end{pmatrix},207,stop,1,0,1,last-line
+299,answered,63,9 \times 7 = 63,135,stop,1,0,1,last-line
+300,answered,12,6 \times 2 = 12,142,stop,1,0,1,last-line
+301,answered,5.4 \text{ cents},- Average: 233 ÷ 43 ≈ 5.4 cents,372,stop,1,0,1,last-line
+302,answered,5,5,639,stop,1,0,1,last-line
+303,answered,28,28,1143,stop,1,1,1,strict
+304,answered,9,x = 1,274,stop,0,0,0,
+305,answered,\frac9{19},Squaring both sides: 2x/(3x−1) = 9/4 → 8x = 27x − 9 → 19x = 9 → x = 9/19,208,stop,0,0,0,
+306,answered,6,6,2150,stop,1,1,1,strict
+307,answered,"(-\infty, 0]","Then y = log₂√(sin x) = ½·log₂(sin x) ≤ log₂1 = 0, with y = 0 attained at x = 90",243,stop,1,0,1,last-line
+308,answered,1+2\sqrt{3},2\sqrt3+1,938,stop,1,0,1,last-line
+309,answered,14,**14** — from 3 × 4 × 7 = 84,708,stop,0,0,0,
+310,answered,49,\frac{7}{30}@\frac{10}{21} = (7)(10)\left(\frac{21}{30}\right) = 70 \cdot \frac{,265,stop,1,0,1,last-line
+311,answered,3,"Reducing each term mod 9 by its digit sum: 1, 3, 6, 1, 6, 3, 1, 0 — which total ",206,stop,1,0,1,answer-first
+312,answered,"(5,\infty)","(5, \infty)",35,stop,1,0,1,last-line
+313,answered,12\pi,- Speed: (2/3)(18π) = 12π inches per second,369,stop,1,0,1,last-line
+314,answered,"(2,4)","(2, 4)",36,stop,1,0,1,last-line
+315,answered,41,b = 287,210,stop,1,0,1,answer-first
+316,answered,12,AB + B = 10 + 2 = 12,305,stop,1,0,1,last-line
+317,answered,0,0,177,stop,1,0,1,last-line
+318,answered,\frac{11+9a}{20},\frac{4(4+6a)-5(1+3a)}{20}=\frac{16+24a-5-15a}{20}=\frac{9a+11}{20},126,stop,1,0,1,last-line
+319,answered,-128,"|x − 4| = 12 gives x = 16 or x = −8, and 16 · (−8) = −128",89,stop,1,0,1,last-line
+320,answered,-\frac{24}{25},\cos\angle RPS = -\cos\angle RPQ = -\sqrt{1-(7/25)^2} = -\frac{24}{25},148,stop,1,0,1,last-line
+321,answered,10,"The robot's speed is 1000 m ÷ 9000 s = 1/9 m/s, so in 90 seconds it travels 90 ×",102,stop,1,0,1,last-line
+322,answered,-1,"Since q(1) = b + 1, then f(q(1)) = (b + 1) − 3 = b − 2 = −3, giving b = −1",90,stop,1,0,1,last-line
+323,answered,\frac{1}{3},1/3,231,stop,1,0,1,last-line
+324,cap_hit_empty,120,,8192,length,0,0,0,
+325,answered,4,- 288π ÷ 72π = 4,141,stop,1,1,1,strict
+326,answered,\frac{9}{100},-0.09,320,stop,1,0,1,last-line
+327,answered,15,15,3548,stop,1,1,1,strict
+328,answered,3,3 distinct values,685,stop,1,0,1,last-line
+329,answered,4,4 inches per second,41,stop,1,0,1,last-line
+330,answered,1940,1940,155,stop,1,0,1,last-line
+331,answered,\frac{13}{6},"Since 5/√80 = √5/4, √845/9 = 13√5/9, and √45 = 3√5, dividing by √5 gives 1/4 + 1",300,stop,1,0,1,answer-first
+332,answered,2,y,215,stop,1,0,1,answer-first
+333,answered,3,3,157,stop,1,0,1,last-line
+334,answered,-120,"Adding all three equations: 2(a+b+c) = 0, so a+b+c = 0. Then c = −8, a = 3, b = ",184,stop,1,0,1,last-line
+335,answered,3,3,209,stop,1,0,1,last-line
+336,answered,26000,Using the difference of squares: (513 − 487)(513 + 487) = 26 × 1000 = 26000,99,stop,1,0,1,last-line
+337,answered,6,"The three integers are 4, 5, and 6: their product is 120, their mean is 5, and 1",173,stop,1,0,1,answer-first
+338,answered,4343_6,Check: 4·216 + 3·36 + 4·6 + 3 = 864 + 108 + 24 + 3 = 999,221,stop,0,0,0,
+339,answered,2k,2k,152,stop,1,0,1,last-line
+340,answered,55^\circ,55^\circ,1688,stop,1,1,1,strict
+341,answered,-2,Check: 2·(1/−2) − 1 = −1 − 1 = −2 ✓,194,stop,1,0,1,last-line
+342,answered,2,"Since 7/4 = 1.75 < x < 7/3 ≈ 2.33, the only integer is 2 (and 2/7 ≈ 0.286 lies b",126,stop,1,0,1,answer-first
+343,answered,"58,500","- Total: 650 × 90 = 58,500",109,stop,1,1,1,strict
+344,answered,5,4a+3 = 7a-12 \Rightarrow 15 = 3a \Rightarrow a = 5,82,stop,1,0,1,last-line
+345,answered,1,t(4) = 3 - g(4) = 3 - \sqrt{4} = 3 - 2 = 1,89,stop,1,0,1,last-line
+346,answered,66,"Cube both sides: x² − 4x + 4 = 16³ = 4096, so (x − 2)² = 4096, giving x − 2 = ±6",255,stop,1,0,1,last-line
+347,answered,6r^2-4r-24,"So A = 6, B = −4, C = −24",275,stop,0,0,0,
+348,answered,4495,4485,52,stop,0,0,0,
+349,answered,10080,5040,176,stop,0,0,0,
+350,answered,4,4,62,stop,1,0,1,last-line
+351,answered,\frac{1}{16},\frac{\sin\left(\frac{32\pi}{15}\right)}{16\sin\left(\frac{2\pi}{15}\right)}=\fr,646,stop,1,0,1,last-line
+352,answered,11 \sqrt{5} + 11,11 + 11\sqrt{5},3948,stop,1,0,1,last-line
+353,answered,480,720 - 240 = 480,132,stop,1,0,1,last-line
+354,answered,81,3^7/27 = 2187/27 = 81,128,stop,1,0,1,last-line
+355,answered,100,100,1167,stop,1,1,1,strict
+356,answered,"(-\sqrt{3}, \sqrt{3})","(-\sqrt{3},\ \sqrt{3})",152,stop,1,0,1,last-line
+357,answered,4,"(9,6)",209,stop,1,0,1,answer-first
+358,answered,\text{ellipse},\sqrt{10},221,stop,1,0,1,answer-first
+359,answered,6,6,570,stop,1,1,1,strict
+360,answered,\frac{7}{4},\begin{pmatrix} -7 \\ 7/4 \end{pmatrix},184,stop,1,0,1,answer-first
+361,answered,16 \sqrt{3},2a = 16\sqrt{3},323,stop,1,0,1,last-line
+362,answered,\frac14,\dfrac{1}{4},107,stop,1,0,1,last-line
+363,answered,2,3 + 1/x = 7/x → 3 = 6/x → x = 2 (check: 3 + ½ = 3.5 = 7/2 ✓),103,stop,1,0,1,answer-first
+364,answered,"(1,-16,-4,43)","(a,b,c,d) = (1,\,-16,\,-4,\,43)",155,stop,1,0,1,last-line
+365,answered,8,x<y,528,stop,1,0,1,answer-first
+366,answered,4,10000 = 7(1428) + 4,106,stop,1,0,1,answer-first
+367,answered,1,f^{-1}(2)=1,66,stop,1,0,1,last-line
+368,answered,31,8 + 8 + 15 = 31,89,stop,1,0,1,last-line
+369,answered,21,Area = ½(9 + 5)(3) = 21 cm²,359,stop,1,0,1,last-line
+370,answered,-41,-41,39,stop,1,0,1,last-line
+371,answered,17,|a|+|b|+|c| = 8+8+1 = 17,752,stop,1,0,1,last-line
+372,answered,90^\circ,40^\circ,1245,stop,1,0,1,answer-first
+373,answered,1+2i,\dfrac{(-3+4i)(1-2i)}{(1+2i)(1-2i)} = \dfrac{-3+6i+4i+8}{5} = \dfrac{5+10i}{5} =,447,stop,1,0,1,last-line
+374,answered,4,- 8 − 4 = 4,64,stop,1,1,1,strict
+375,answered,25,2+3+7+13 = 25,192,stop,1,0,1,last-line
+376,answered,"(8,-2)","(8,-2)",183,stop,1,0,1,last-line
+377,answered,6,6,399,stop,1,0,1,last-line
+378,answered,3,"**3** — namely 17, 53, and 71",156,stop,1,0,1,last-line
+379,answered,12,- 12th: 11.6/8.6 ≈ 1.349 ← closest to 1.35,414,stop,1,0,1,answer-first
+380,answered,"(0,9) \cup (9,36)","x \in (0,9)\cup(9,36)",240,stop,1,0,1,last-line
+381,answered,\frac{1}{2},\dfrac{9/2}{9}=\dfrac12,743,stop,1,0,1,last-line
+382,answered,\frac{20000}{\pi},\dfrac{20000}{\pi},611,stop,1,1,1,strict
+383,answered,"x \in [-2,7]","[-2, 7]",67,stop,1,0,1,last-line
+384,answered,15x - 80,15x - 80,45,stop,1,0,1,last-line
+385,answered,22,22 more euros than pounds,234,stop,1,0,1,last-line
+386,answered,11,"-3, -2, -1, 0, 1, 2, 3, 4, 5, 6, 7",178,stop,1,0,1,answer-first
+387,answered,18,18,70,stop,1,0,1,last-line
+388,answered,\frac{11}{2},x \ge \tfrac{11}{2},182,stop,1,0,1,answer-first
+389,answered,\frac{\sqrt{21}}{5},RS=\sqrt{5^2-2^2}=\sqrt{21},308,stop,1,0,1,answer-first
+390,answered,12,a+b=10+2=12,564,stop,1,0,1,last-line
+391,answered,0,f^{-1}(0)+f^{-1}(6)=3+(-3)=0,636,stop,1,0,1,last-line
+392,answered,\sqrt{66},\sqrt{66},1047,stop,1,1,1,strict
+393,answered,\frac 34,3/4,46,stop,1,0,1,last-line
+394,answered,-\frac{3}{8},z = \tfrac98,492,stop,0,0,0,
+395,answered,4,64^{1/3}=4,691,stop,1,0,1,last-line
+396,answered,2,\tfrac12\cdot 2\cdot 2 = 2,534,stop,1,0,1,last-line
+397,answered,23,"Solving: 3x + 2 + 2x = 17 → 5x = 15 → x = 3, so 6(3) + 5 = 23",104,stop,1,0,1,last-line
+398,answered,\text{Navin},$38.61,415,stop,1,0,1,answer-first
+399,answered,326.5,326.5,25,stop,1,1,1,strict
+400,cap_hit_empty,\frac{14}{3},,8192,length,0,0,0,
+401,answered,\frac{13}{4},\dfrac{13}{4},713,stop,1,1,1,strict
+402,answered,1 - 12i,1 − 12i,140,stop,1,0,1,last-line
+403,answered,3,"Common digits: 1, 5, and 6 — three of them",442,stop,1,0,1,answer-first
+404,answered,3,3,33,stop,1,1,1,strict
+405,answered,60,"5 × 4 × 3 = **60** (this is P(5,3) = 5!/2!)",115,stop,1,0,1,answer-first
+406,answered,0,0 — 2004 = 12 × 167 exactly,56,stop,0,0,0,
+407,answered,9,9,55,stop,1,0,1,last-line
+408,answered,\begin{pmatrix} 1/5 \\ -18/5 \end{pmatrix},\begin{pmatrix} 1/5\\ -18/5\end{pmatrix},1970,stop,1,0,1,last-line
+409,answered,2 \sqrt{5},2c=2\sqrt5,573,stop,1,0,1,last-line
+410,answered,6,The number 214206 has digit sum 2+1+4+2+0+6 = 15 (divisible by 3) and ends in an,257,stop,1,0,1,answer-first
+411,answered,60,60 handshakes,25,stop,1,0,1,last-line
+412,answered,406,406,544,stop,1,1,1,strict
+413,answered,5r^5,5r⁵,42,stop,0,0,0,
+414,answered,10,10,187,stop,1,0,1,last-line
+415,answered,9,9,381,stop,1,0,1,last-line
+416,answered,\frac{1}{8},\frac{(\sqrt5-2)+(3-\sqrt5)}{8}=\frac18,329,stop,1,0,1,last-line
+417,answered,-2,g(1) = f(1-1) = f(0) = -2,58,stop,1,0,1,last-line
+418,answered,2\sqrt{5},d = \frac{|2(6) - 0 - 2|}{\sqrt{2^2 + (-1)^2}} = \frac{10}{\sqrt{5}} = 2\sqrt{5},132,stop,1,0,1,last-line
+419,answered,\begin{pmatrix} -7 \\ 16 \\ 5 \end{pmatrix},"**v** = (-7, 16, 5)",446,stop,0,0,0,
+420,answered,\begin{pmatrix} 16/49 \\ 48/49 \\ 24/49 \end{pmatrix},\|\mathbf{b}\| = 7,450,stop,0,0,0,
+421,answered,27,27,4148,stop,1,1,1,strict
+422,answered,"\{1\pm\sqrt{5},-2\}","\{-2,\ 1+\sqrt5,\ 1-\sqrt5\}",2112,stop,1,0,1,last-line
+423,answered,1440,1440,321,stop,1,0,1,last-line
+424,answered,600,"Since y = k/√x, we get k = 15√24 = 30√6. Then when y = 3, √x = 30√6/3 = 10√6, so",137,stop,1,0,1,last-line
+425,answered,3R^2,AF^2+BF^2+CF^2 = 3R^2,3484,stop,1,0,1,last-line
+426,answered,6\sqrt{2},6\sqrt{2},58,stop,1,0,1,last-line
+427,answered,29,29 cents,43,stop,1,0,1,last-line
+428,answered,64,d=\tfrac12,276,stop,1,0,1,answer-first
+429,answered,50,ab^2 = \sqrt{25} = 5,378,stop,1,0,1,answer-first
+430,answered,4.5,4.5,13,stop,1,1,1,strict
+431,answered,"\left[ \frac{\pi^2}{8}, \frac{5 \pi^2}{4} \right]","\left[\frac{\pi^2}{8},\ \frac{5\pi^2}{4}\right]",690,stop,1,0,1,last-line
+432,answered,331,S=331,661,stop,1,0,1,last-line
+433,answered,.35625,\frac{57}{160}=\frac{57\times 3125}{160\times 3125}=\frac{178125}{500000}=\frac{,275,stop,1,0,1,last-line
+434,answered,32,= \tfrac12(8\sqrt2)(4\sqrt2) = \tfrac12(64) = 32,187,stop,1,0,1,last-line
+435,answered,"(-\infty, 2) \cup (3, \infty)",x^2-5x+6=(x-2)(x-3)>0 \iff x<2 \text{ or } x>3.,130,stop,1,0,1,answer-first
+436,answered,4,\binom{4}{2}\cdot\frac{25}{36}\cdot\frac{1}{36} = 6\cdot\frac{25}{1296} = \frac{,479,stop,1,0,1,answer-first
+437,answered,3,\square = 8-5 = 3,206,stop,1,0,1,last-line
+438,answered,4,4,850,stop,1,0,1,last-line
+439,answered,x^8 + x^7 + x^6 + x^5 + x^4 + x^3 + x^2 + x + 1,\frac{x^9+1}{x-1} = x^8+x^7+\cdots+x+1 + \frac{2}{x-1}.,386,stop,0,0,0,
+440,answered,14,(u^2+3u-4) - (u^2+3u-18) = 14,150,stop,1,0,1,last-line
+441,answered,550,- Savings: 800 − 250 = 550 gallons,116,stop,1,0,1,last-line
+442,answered,256,\sqrt{65536}=256,154,stop,1,0,1,last-line
+443,answered,45,"(Check: 9, 45, 81 with common difference 36.)",157,stop,1,0,1,answer-first
+444,answered,\frac{1}{2},\tfrac12,5081,stop,1,0,1,last-line
+445,answered,15,15,1645,stop,1,1,1,strict
+446,answered,8,n=8,306,stop,1,0,1,last-line
+447,answered,9,"Girls must be a multiple of 13 (0, 13, 26, …) and exceed half of 35, so there ar",110,stop,1,0,1,last-line
+448,answered,44,17\cdot 44 = 748 = 9\cdot 83 + 1,317,stop,1,0,1,answer-first
+449,answered,47,47,48,stop,1,1,1,strict
+450,answered,64,64,317,stop,1,0,1,last-line
+451,answered,\frac{639}{40},"**639/40 inches** (i.e., 15 39/40 inches)",116,stop,0,0,0,
+452,answered,143,11(a+b)=11\cdot 13=143,172,stop,1,0,1,last-line
+453,answered,10,- 8th grade: 5 × 2 = **10** (7th grade gets 4 × 2 = 8),121,stop,1,0,1,answer-first
+454,answered,y = 2x + 3,y = 2x+3,418,stop,1,0,1,last-line
+455,answered,6,"C(6,5) = 6!/(5!·1!) = 6 — equivalently, choosing 5 of 6 to include is the same a",61,stop,1,0,1,last-line
+456,answered,"-2,1","1, −2",390,stop,0,0,0,
+457,answered,0,0,12,stop,1,1,1,strict
+458,answered,41,(41 and 43 are the only twin primes in the 30–50 range.),396,stop,1,0,1,answer-first
+459,answered,\$18.90,54(0.15) + 27(0.40) = 8.10 + 10.80 = \,375,stop,1,0,1,answer-first
+460,answered,75^\circ,\angle STR = 180^\circ - 105^\circ = 75^\circ.,878,stop,1,0,1,last-line
+461,answered,12,12,168,stop,1,0,1,last-line
+462,answered,59,. Converting the whole dollars (,217,stop,1,0,1,answer-first
+463,answered,2,x = -3,51,stop,0,0,0,
+464,answered,9,y = 3\sqrt{5},324,stop,1,0,1,answer-first
+465,answered,121,"Numbers with exactly three divisors are squares of primes: 4, 9, 25, 49, **121**",80,stop,1,0,1,answer-first
+466,answered,8 \pi,=\dfrac{\pi}{9}(1+3+5+7+11+13+15+17)=\dfrac{72\pi}{9}=8\pi,357,stop,1,0,1,last-line
+467,answered,15\mbox{ cm}^2,The triangle has a base of 10 cm along the bottom side and a height of 3 cm (the,101,stop,1,0,1,last-line
+468,answered,8,"Since 2 < √t < 3.5, squaring gives 4 < t < 12.25, so t ∈ {5, 6, 7, 8, 9, 10, 11,",179,stop,1,0,1,answer-first
+469,answered,25,25,28,stop,1,0,1,last-line
+470,answered,27648,"a=1,\ b=2,\ c=3,\ d=4",497,stop,1,0,1,answer-first
+471,answered,84,(20·80 + 8·90 + 2·100) ÷ 30 = (1600 + 720 + 200) ÷ 30 = 2520 ÷ 30 = 84,124,stop,1,1,1,strict
+472,answered,137 \frac{1}{2},137½ miles,33,stop,1,0,1,last-line
+473,answered,7,n=7,571,stop,1,0,1,last-line
+474,answered,3,\log_2 3 \cdot \log_3 4 \cdots \log_7 8 = \log_2 8 = 3,78,stop,1,0,1,last-line
+475,answered,29,29,847,stop,1,1,1,strict
+476,answered,200,200 feet,38,stop,1,0,1,last-line
+477,answered,2,"The two-digit perfect squares are 16, 25, 36, 49, 64, 81. Those ending in 6 are ",153,stop,1,0,1,answer-first
+478,answered,\frac{2}{1005},\dfrac{2}{1005},1953,stop,1,1,1,strict
+479,answered,2,2,349,stop,1,1,1,strict
+480,answered,1,1,452,stop,1,1,1,strict
+481,answered,8n^2 + 4n + 1,\dfrac{f(2n+1)}{f(1)}=\dfrac{4n^2+2n+\frac12}{\frac12}=8n^2+4n+1,741,stop,1,0,1,last-line
+482,answered,202,202,347,stop,1,1,1,strict
+483,answered,\frac{8}{15},\tan A = \dfrac{2\cdot\frac14}{1-\frac1{16}} = \dfrac{8}{15},395,stop,1,0,1,last-line
+484,answered,10,x=10,572,stop,1,0,1,last-line
+485,answered,13,A\to B\to D\to C = 6+3+4 = 13,1111,stop,1,0,1,last-line
+486,answered,216,216 in³,128,stop,1,0,1,last-line
+487,answered,2,"The sum is 78, and 78 = 4·19 + 2",43,stop,1,0,1,answer-first
+488,answered,\$36,$36,28,stop,1,0,1,last-line
+489,answered,15,f(15)=15,363,stop,1,0,1,last-line
+490,answered,14,14,2743,stop,1,1,1,strict
+491,answered,64,64,129,stop,1,0,1,last-line
+492,answered,y = -2x,y = -2x,52,stop,1,0,1,last-line
+493,answered,20,a+b+c=11+9+6=26,265,stop,0,0,0,
+494,answered,\frac{1}{4},\dfrac{1}{4},1607,stop,1,1,1,strict
+495,answered,"(2,12) \cup (12,102)","(2,12)\cup(12,102)",174,stop,1,0,1,last-line
+496,answered,\frac{5}{13},"Since 3z + 1 = 4 + 3i with modulus 5, and 5z + 7 = 12 + 5i with modulus 13, we g",146,stop,1,0,1,last-line
+497,answered,\frac{7}{2},4 - 4\cdot\tfrac12\cdot\tfrac12\cdot\tfrac12 = 4 - \tfrac12 = \tfrac72.,1576,stop,1,0,1,last-line
+498,answered,-1,(a_9)^9=(a_1^3)^3=(-1)^3=-1,556,stop,1,0,1,last-line
+499,answered,106^\circ,\angle AHB = 180^\circ - 38^\circ - 36^\circ = 106^\circ,313,stop,1,0,1,last-line

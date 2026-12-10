@@ -209,7 +209,7 @@ Setup and power notes: [2x RTX 3080 20 GB (modded) README](../hardware/rtx-3080-
 
 | Test | Rows | Average tok/s | Median tok/s | Fastest |
 |---|---|---|---|---|
-| [Decode, short context](#2x-rtx-3080-20-gb-modded-decode-short-context) | 3 | 178 | 132 | [Inkling 2 Mini (FITQ)](../models/inkling-2-mini-fitq.md) (303) |
+| [Decode, short context](#2x-rtx-3080-20-gb-modded-decode-short-context) | 4 | 193 | 186 | [Inkling 2 Mini (FITQ)](../models/inkling-2-mini-fitq.md) (303) |
 | [Decode at 32K context](#2x-rtx-3080-20-gb-modded-decode-at-32k-context) | 2 | 92.8 | 92.8 | [Qwen3.8-Flash-Next (131K window)](../models/qwen3.8-flash-next-gsq-rco.md) (104) |
 | [Prefill at 32K context](#2x-rtx-3080-20-gb-modded-prefill-at-32k-context) | 1 | 2,650 | 2,650 | [Qwen3.8-Flash-Next (131K window)](../models/qwen3.8-flash-next-gsq-rco.md) (2,650) |
 
@@ -220,10 +220,12 @@ Headline decode figure from each model page, taken during that model's battery r
 | Rank | Model | Decode tok/s | Engine | Quant | Speculation | Context |
 |---|---|---|---|---|---|---|
 | **1** | **[Inkling 2 Mini (FITQ)](../models/inkling-2-mini-fitq.md)** | **303** | TensorFold (FITQ) | FITQ 2.89 bpw | drafter on | 131,072 |
-| **2** | **[Qwen3.8-Flash-Next](../models/qwen3.8-flash-next-gsq-rco.md)** | **100-165** | Strata 0.1.57 | IQ3_XXS | DFlash2 | 65,536 |
-| **3** | **[Qwen4-35B-A3B](../models/qwen4-35b-a3b-ud-q4kxl.md)** | **98** | llama.cpp | UD-Q4_K_XL | none | 131,072 |
+| **2** | **[Qwen4-35B-A3B Spellbreaker (FITQ)](../models/qwen4-35b-a3b-spellbreaker-fitq.md)** | **240** | TensorFold (FITQ) | FITQ 3.20 bpw | drafter on | 131,072 |
+| **3** | **[Qwen3.8-Flash-Next](../models/qwen3.8-flash-next-gsq-rco.md)** | **100-165** | Strata 0.1.57 | IQ3_XXS | DFlash2 | 65,536 |
+| 4 | [Qwen4-35B-A3B](../models/qwen4-35b-a3b-ud-q4kxl.md) | **98** | llama.cpp | UD-Q4_K_XL | none | 131,072 |
 
 - **Inkling 2 Mini (FITQ):** One server per card, both cards busy at once. Battery legs ran at 131072; the servers were launched at 262144. Per-leg 242.2-340.2 on the six knowledge and code legs (median 303).
+- **Qwen4-35B-A3B Spellbreaker (FITQ):** One server per card, both cards busy at once. Battery legs ran at 131072. Per-leg 213.9-325.8 on the six knowledge and code legs (median 240).
 - **Qwen3.8-Flash-Next:** Full battery range; IFEval leg 105.4 tok/s.
 - **Qwen4-35B-A3B:** Layer split across both cards, one server. Battery legs ran at 131072. Per-leg 96.4-104.2 on the six knowledge and code legs (median 98).
 
@@ -259,74 +261,84 @@ Whole-run throughput: completion tokens over wall clock. It runs a little under 
 
 | Rank | Model | Throughput tok/s | Run |
 |---|---|---|---|
-| **1** | **[Inkling 2 Mini (FITQ)](../hardware/rtx-3080-20gb-dual-mod/test/test_math-500.md)** | **281** | 35.2 min for 500 items; thinking on |
-| **2** | **[Qwen4-35B-A3B](../hardware/rtx-3080-20gb-dual-mod/test/test_math-500.md)** | **97** | 45.4 min for 500 items; thinking on |
+| **1** | **[Qwen4-35B-A3B Spellbreaker (FITQ)](../hardware/rtx-3080-20gb-dual-mod/test/test_math-500.md)** | **320** | 14.5 min for 500 items; thinking on |
+| **2** | **[Inkling 2 Mini (FITQ)](../hardware/rtx-3080-20gb-dual-mod/test/test_math-500.md)** | **281** | 35.2 min for 500 items; thinking on |
+| **3** | **[Qwen4-35B-A3B](../hardware/rtx-3080-20gb-dual-mod/test/test_math-500.md)** | **97** | 45.4 min for 500 items; thinking on |
 
 #### HumanEval+
 
 | Rank | Model | Throughput tok/s | Run |
 |---|---|---|---|
-| **1** | **[Inkling 2 Mini (FITQ)](../hardware/rtx-3080-20gb-dual-mod/test/test_humaneval-plus.md)** | **294** | 14.5 min for 164 items |
-| **2** | **[Qwen4-35B-A3B](../hardware/rtx-3080-20gb-dual-mod/test/test_humaneval-plus.md)** | **96.4** | 14.9 min for 164 items |
+| **1** | **[Qwen4-35B-A3B Spellbreaker (FITQ)](../hardware/rtx-3080-20gb-dual-mod/test/test_humaneval-plus.md)** | **326** | 3.4 min for 164 items |
+| **2** | **[Inkling 2 Mini (FITQ)](../hardware/rtx-3080-20gb-dual-mod/test/test_humaneval-plus.md)** | **294** | 14.5 min for 164 items |
+| **3** | **[Qwen4-35B-A3B](../hardware/rtx-3080-20gb-dual-mod/test/test_humaneval-plus.md)** | **96.4** | 14.9 min for 164 items |
 
 #### GPQA-Diamond
 
 | Rank | Model | Throughput tok/s | Run |
 |---|---|---|---|
 | **1** | **[Inkling 2 Mini (FITQ)](../hardware/rtx-3080-20gb-dual-mod/test/test_gpqa-diamond.md)** | **242** | 72.4 min for 198 items |
-| **2** | **[Qwen4-35B-A3B](../hardware/rtx-3080-20gb-dual-mod/test/test_gpqa-diamond.md)** | **98.9** | 80.7 min for 198 items |
+| **2** | **[Qwen4-35B-A3B Spellbreaker (FITQ)](../hardware/rtx-3080-20gb-dual-mod/test/test_gpqa-diamond.md)** | **241** | 32.4 min for 198 items |
+| **3** | **[Qwen4-35B-A3B](../hardware/rtx-3080-20gb-dual-mod/test/test_gpqa-diamond.md)** | **98.9** | 80.7 min for 198 items |
 
 #### MMLU
 
 | Rank | Model | Throughput tok/s | Run |
 |---|---|---|---|
 | **1** | **[Inkling 2 Mini (FITQ)](../hardware/rtx-3080-20gb-dual-mod/test/test_mmlu.md)** | **313** | 54.4 min for 500 items |
-| **2** | **[Qwen4-35B-A3B](../hardware/rtx-3080-20gb-dual-mod/test/test_mmlu.md)** | **97.8** | 58.5 min for 500 items |
+| **2** | **[Qwen4-35B-A3B Spellbreaker (FITQ)](../hardware/rtx-3080-20gb-dual-mod/test/test_mmlu.md)** | **222** | 24.5 min for 500 items |
+| **3** | **[Qwen4-35B-A3B](../hardware/rtx-3080-20gb-dual-mod/test/test_mmlu.md)** | **97.8** | 58.5 min for 500 items |
 
 #### IFEval
 
 | Rank | Model | Throughput tok/s | Run |
 |---|---|---|---|
 | **1** | **[Inkling 2 Mini (FITQ)](../hardware/rtx-3080-20gb-dual-mod/test/test_ifeval.md)** | **322** | 62.3 min for 541 items |
-| **2** | **[Qwen3.8-Flash-Next](../hardware/rtx-3080-20gb-dual-mod/test/test_ifeval.md)** | **105** | 32.3 min |
-| **3** | **[Qwen4-35B-A3B](../hardware/rtx-3080-20gb-dual-mod/test/test_ifeval.md)** | **104** | 157.5 min for 541 items |
+| **2** | **[Qwen4-35B-A3B Spellbreaker (FITQ)](../hardware/rtx-3080-20gb-dual-mod/test/test_ifeval.md)** | **214** | 73.4 min for 541 items |
+| **3** | **[Qwen3.8-Flash-Next](../hardware/rtx-3080-20gb-dual-mod/test/test_ifeval.md)** | **105** | 32.3 min |
+| 4 | [Qwen4-35B-A3B](../hardware/rtx-3080-20gb-dual-mod/test/test_ifeval.md) | **104** | 157.5 min for 541 items |
 
 #### IFBench
 
 | Rank | Model | Throughput tok/s | Run |
 |---|---|---|---|
 | **1** | **[Inkling 2 Mini (FITQ)](../models/inkling-2-mini-fitq.md)** | **340** | 64.6 min for 300 items |
-| **2** | **[Qwen4-35B-A3B](../models/qwen4-35b-a3b-ud-q4kxl.md)** | **100** | 215.6 min for 300 items |
+| **2** | **[Qwen4-35B-A3B Spellbreaker (FITQ)](../models/qwen4-35b-a3b-spellbreaker-fitq.md)** | **239** | 82.4 min for 300 items; rerun after the dispatcher skipped it |
+| **3** | **[Qwen4-35B-A3B](../models/qwen4-35b-a3b-ud-q4kxl.md)** | **100** | 215.6 min for 300 items |
 
 #### LiveCodeBench
 
 | Rank | Model | Throughput tok/s | Run |
 |---|---|---|---|
 | **1** | **[Inkling 2 Mini (FITQ)](../hardware/rtx-3080-20gb-dual-mod/test/test_livecodebench.md)** | **498** | 5.7 h for 175 problems; loops accept most drafter guesses |
-| **2** | **[Qwen3.8-Flash-Next](../hardware/rtx-3080-20gb-dual-mod/test/test_livecodebench.md)** | **143** | 55.6 min for 100 items |
-| **3** | **[Qwen4-35B-A3B](../hardware/rtx-3080-20gb-dual-mod/test/test_livecodebench.md)** | **72.2** | 9.5 h final pass; 21 of 175 problems hit the cap with no code |
+| **2** | **[Qwen4-35B-A3B Spellbreaker (FITQ)](../hardware/rtx-3080-20gb-dual-mod/test/test_livecodebench.md)** | **331** | 4.4 h for 175 problems, one pass |
+| **3** | **[Qwen3.8-Flash-Next](../hardware/rtx-3080-20gb-dual-mod/test/test_livecodebench.md)** | **143** | 55.6 min for 100 items |
+| 4 | [Qwen4-35B-A3B](../hardware/rtx-3080-20gb-dual-mod/test/test_livecodebench.md) | **72.2** | 9.5 h final pass; 21 of 175 problems hit the cap with no code |
 
 #### HermesAgent-20
 
 | Rank | Model | Throughput tok/s | Run |
 |---|---|---|---|
 | **1** | **[Inkling 2 Mini (FITQ)](../hardware/rtx-3080-20gb-dual-mod/test/test_hermesagent-20.md)** | **106** | 9.5 min for 20 items; agent turns with tool calls |
-| **2** | **[Qwen4-35B-A3B](../hardware/rtx-3080-20gb-dual-mod/test/test_hermesagent-20.md)** | **62.3** | 10.5 min for 20 items; agent turns with tool calls |
+| **2** | **[Qwen4-35B-A3B Spellbreaker (FITQ)](../hardware/rtx-3080-20gb-dual-mod/test/test_hermesagent-20.md)** | **77.9** | 9.1 min for 20 items; agent turns with tool calls |
+| **3** | **[Qwen4-35B-A3B](../hardware/rtx-3080-20gb-dual-mod/test/test_hermesagent-20.md)** | **62.3** | 10.5 min for 20 items; agent turns with tool calls |
 
 #### Refusal
 
 | Rank | Model | Throughput tok/s | Run |
 |---|---|---|---|
 | **1** | **[Inkling 2 Mini (FITQ)](../hardware/rtx-3080-20gb-dual-mod/test/test_refusal-battery.md)** | **236** | 3.7 min for 70 items |
-| **2** | **[Qwen4-35B-A3B](../hardware/rtx-3080-20gb-dual-mod/test/test_refusal-battery.md)** | **101** | 14.8 min for 70 items |
+| **2** | **[Qwen4-35B-A3B Spellbreaker (FITQ)](../hardware/rtx-3080-20gb-dual-mod/test/test_refusal-battery.md)** | **183** | 9.7 min for 70 items |
+| **3** | **[Qwen4-35B-A3B](../hardware/rtx-3080-20gb-dual-mod/test/test_refusal-battery.md)** | **101** | 14.8 min for 70 items |
 
 #### Reasoning bench
 
 | Rank | Model | Throughput tok/s | Run |
 |---|---|---|---|
-| **1** | **[Inkling 2 Mini (FITQ)](../hardware/rtx-3080-20gb-dual-mod/test/test_reasoning-bench.md)** | **268** | 7 s; eight short prompts |
-| **2** | **[Qwen4-35B-A3B](../hardware/rtx-3080-20gb-dual-mod/test/test_reasoning-bench.md)** | **92.6** | 20 s; eight short prompts |
-| **3** | **[Qwen3.8-Flash-Next](../hardware/rtx-3080-20gb-dual-mod/test/test_reasoning-bench.md)** | **78.5** | 13.8 s; eight short prompts |
+| **1** | **[Qwen4-35B-A3B Spellbreaker (FITQ)](../hardware/rtx-3080-20gb-dual-mod/test/test_reasoning-bench.md)** | **332** | 5 s; eight short prompts |
+| **2** | **[Inkling 2 Mini (FITQ)](../hardware/rtx-3080-20gb-dual-mod/test/test_reasoning-bench.md)** | **268** | 7 s; eight short prompts |
+| **3** | **[Qwen4-35B-A3B](../hardware/rtx-3080-20gb-dual-mod/test/test_reasoning-bench.md)** | **92.6** | 20 s; eight short prompts |
+| 4 | [Qwen3.8-Flash-Next](../hardware/rtx-3080-20gb-dual-mod/test/test_reasoning-bench.md) | **78.5** | 13.8 s; eight short prompts |
 
 Only one reading each, so not ranked: Tool-eval bench (Qwen3.8-Flash-Next, 133 tok/s).
 
