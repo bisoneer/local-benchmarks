@@ -5,7 +5,7 @@ Usage: python3 -I smarts/build.py            (writes smarts/README.md)
 
 The models index is the single source: one row per model+hardware, so
 cross-hardware ranking is possible and every cell carries its own footnotes.
-Ranks here are by score, best first. The top 3 ranked rows in each table are
+Ranks here are by score, best first. Rows tied on score share a T- rank and are\nordered fastest decode first. The top 3 ranked rows in each table are
 bolded (any row tied at 3rd place is also bolded). Remote/datacenter baselines
 are listed at the bottom of each table, marked REMOTE, and never ranked.
 Rejected and pruned rows still rank if they have a score. Each row carries its
@@ -41,6 +41,8 @@ HARDWARE_COL = 2
 STATUS_COL = 14
 
 # category -> (header label, index column, unit, short note)
+TOOL_EVAL_COL = 7
+
 CATEGORIES = [
     ("Coding",       "HumanEval+",    4,  "%",  "Pass@1 on HumanEval+, the code completion benchmark."),
     ("Math",         "MATH-500",      3,  "%",  "MATH-500, pass@1. Inkling 2 Mini rows are a tolerant regrade of saved outputs."),
@@ -137,6 +139,16 @@ def speed_cells(row: Row, speed, measurements) -> tuple[str, str]:
     return (speed.format_range(prefill[0]) if prefill else dash, decode_cell)
 
 
+def decode_rate(row: Row, speed, measurements) -> float:
+    """Fastest decode tok/s for a row (top of a range), used only to order tied scores. Unmeasured sorts last."""
+    hw_key = next((k for k, v in speed.HARDWARE.items() if v["index_label"] == row.hardware), None)
+    mine = [m for m in measurements if m.model_key == row.slug and m.hardware == hw_key and m.metric == speed.METRIC_DECODE]
+    headline = [m for m in mine if m.depth_tokens is None]
+    deep = [m for m in mine if m.depth_tokens == PREFILL_DEPTH_TOKENS and m.config == DEFAULT_PREFILL_CONFIG.get(row.slug)]
+    pick = headline or deep
+    return pick[0].tok_s_high if pick else -1.0
+
+
 def split_name(raw: str) -> tuple[str, str]:
     """Return (display name, build). Build is the trailing parenthetical: quant and engine."""
     name = raw.replace("**", "").strip()
@@ -149,13 +161,21 @@ def split_name(raw: str) -> tuple[str, str]:
 def render_category(label: str, col: int, unit: str, note: str, rows: list[Row], speed, measurements) -> list[str]:
     scored = [r for r in rows if score_value(r.cells[col]) is not None]
     ranked = [r for r in scored if not is_remote(r)]
-    ranked.sort(key=lambda r: score_value(r.cells[col]), reverse=True)
+    ranked.sort(key=lambda r: (score_value(r.cells[col]), decode_rate(r, speed, measurements)), reverse=True)
     remotes = sorted((r for r in scored if is_remote(r)), key=lambda r: score_value(r.cells[col]), reverse=True)
 
     lines = [f"## {label}", "", note, "",
              "| # | Model | Build | Score | Hardware | Prefill tok/s (32K) | Decode tok/s |",
              "|---|---|---|---|---|---|---|"]
     vals = [score_value(r.cells[col]) for r in ranked]
+
+    def shown(r: Row, v: float) -> str:
+        """Stars mark only the top score in the Tool-eval table; any star in the index cell is dropped."""
+        if col != TOOL_EVAL_COL:
+            return r.cells[col]
+        cell = re.sub(r"\s*\(\u2605+\)", "", r.cells[col])
+        return f"{cell} (\u2605\u2605\u2605\u2605\u2605)" if v == vals[0] else cell
+
     for idx, r in enumerate(ranked):
         pos = vals.index(vals[idx]) + 1
         shared = vals.count(vals[idx]) > 1
@@ -165,7 +185,7 @@ def render_category(label: str, col: int, unit: str, note: str, rows: list[Row],
         hl = "**" if top else ""
         pre, dec = speed_cells(r, speed, measurements)
         lines.append(
-            f"| {hl}{rank}{hl} | {hl}[{disp}](./../models/{r.slug}.md){hl} | {build} | {hl}{r.cells[col]}{hl} "
+            f"| {hl}{rank}{hl} | {hl}[{disp}](./../models/{r.slug}.md){hl} | {build} | {hl}{shown(r, vals[idx])}{hl} "
             f"| {r.hardware} | {pre} | {dec} |"
         )
     for r in remotes:
@@ -188,6 +208,7 @@ def build() -> str:
         "page for caveats; several scores are partial or regraded.",
         "",
         "**Bold marks the top three rows in each table** (any row tied at 3rd place is bold too). "
+        "Rows tied on score keep a shared T- rank and are listed fastest decode first. "
         "Remote/datacenter baselines are listed at the bottom under **REMOTE** and never ranked.",
         "",
         "Speed columns come from [speed.csv](../speed/speed.csv). **Decode** is the headline short-context rate. "
