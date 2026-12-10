@@ -340,7 +340,12 @@ Whole-run throughput: completion tokens over wall clock. It runs a little under 
 | **3** | **[Qwen4-35B-A3B](../hardware/rtx-3080-20gb-dual-mod/test/test_reasoning-bench.md)** | **92.6** | 20 s; eight short prompts |
 | 4 | [Qwen3.8-Flash-Next](../hardware/rtx-3080-20gb-dual-mod/test/test_reasoning-bench.md) | **78.5** | 13.8 s; eight short prompts |
 
-Only one reading each, so not ranked: Tool-eval bench (Qwen3.8-Flash-Next, 133 tok/s).
+#### Tool-eval bench
+
+| Rank | Model | Throughput tok/s | Run |
+|---|---|---|---|
+| **1** | **[Qwen4-35B-A3B Spellbreaker (FITQ)](../hardware/rtx-3080-20gb-dual-mod/test/test_tool-eval-bench.md)** | **184** | 2.7 min for 69 scenarios; completion tokens over scenario time, includes prefill and tool turns, so below pure decode |
+| **2** | **[Qwen3.8-Flash-Next](../hardware/rtx-3080-20gb-dual-mod/test/test_tool-eval-bench.md)** | **133** | 10.8 min; 566K tokens |
 
 ### Not measured
 
