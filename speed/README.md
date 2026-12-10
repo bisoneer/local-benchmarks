@@ -188,7 +188,8 @@ Whole-run throughput: completion tokens over wall clock. It runs a little under 
 | Rank | Model | Throughput tok/s | Run |
 |---|---|---|---|
 | **1** | **[Inkling 2 Mini (FITQ)](../models/inkling-2-mini-fitq.md)** | **247** | 3.1 min for 70 items |
-| **2** | **[Inkling 2 Mini (Maya)](../models/inkling-2-mini-maya.md)** | **131** | 5.6 min for 70 items |
+| **2** | **[Qwen4-35B-A3B (FITQ)](../hardware/rtx-3090/test/test_refusal-battery.md)** | **209** | 6.7 min for 70 items |
+| **3** | **[Inkling 2 Mini (Maya)](../models/inkling-2-mini-maya.md)** | **131** | 5.6 min for 70 items |
 
 #### Reasoning bench
 

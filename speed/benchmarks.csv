@@ -58,3 +58,4 @@ qwen4-35b-a3b-spellbreaker-fitq,Qwen4-35B-A3B Spellbreaker,FITQ,rtx-3080-20gb-du
 qwen4-35b-a3b-spellbreaker-fitq,Qwen4-35B-A3B Spellbreaker,FITQ,rtx-3080-20gb-dual-mod,LiveCodeBench,331.1,hardware/rtx-3080-20gb-dual-mod/test/test_livecodebench.md,"4.4 h for 175 problems, one pass"
 qwen4-35b-a3b-spellbreaker-fitq,Qwen4-35B-A3B Spellbreaker,FITQ,rtx-3080-20gb-dual-mod,Reasoning bench,331.7,hardware/rtx-3080-20gb-dual-mod/test/test_reasoning-bench.md,5 s; eight short prompts
 qwen4-35b-a3b-spellbreaker-fitq,Qwen4-35B-A3B Spellbreaker,FITQ,rtx-3080-20gb-dual-mod,Tool-eval bench,184,hardware/rtx-3080-20gb-dual-mod/test/test_tool-eval-bench.md,"2.7 min for 69 scenarios; completion tokens over scenario time, includes prefill and tool turns, so below pure decode"
+qwen4-35b-a3b-fitq,Qwen4-35B-A3B,FITQ,rtx-3090,Refusal,209.0,hardware/rtx-3090/test/test_refusal-battery.md,6.7 min for 70 items
