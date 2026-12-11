@@ -26,7 +26,7 @@ Setup and power notes: [RTX 3090 24 GB README](../hardware/rtx-3090/README.md#sy
 
 | Test | Rows | Average tok/s | Median tok/s | Fastest |
 |---|---|---|---|---|
-| [Decode, short context](#rtx-3090-24-gb-decode-short-context) | 16 | 93.9 | 48 | [Inkling 2 Mini (FITQ)](../models/inkling-2-mini-fitq.md) (338) |
+| [Decode, short context](#rtx-3090-24-gb-decode-short-context) | 17 | 104 | 54 | [Inkling 2 Mini (FITQ)](../models/inkling-2-mini-fitq.md) (338) |
 | [Decode at 32K context](#rtx-3090-24-gb-decode-at-32k-context) | 7 | 106 | 83.4 | [Inkling 2 Mini (256K window)](../hardware/rtx-3090/test/test_context-depth-speed.md) (178) |
 | [Prefill at 32K context](#rtx-3090-24-gb-prefill-at-32k-context) | 7 | 2,301 | 1,128 | [Inkling 2 Mini (256K window)](../hardware/rtx-3090/test/test_context-depth-speed.md) (7,489) |
 
@@ -37,23 +37,25 @@ Headline decode figure from each model page, taken during that model's battery r
 | Rank | Model | Decode tok/s | Engine | Quant | Speculation | Context |
 |---|---|---|---|---|---|---|
 | **1** | **[Inkling 2 Mini (FITQ)](../models/inkling-2-mini-fitq.md)** | **338** | TensorFold (FITQ) | FITQ 2.89 bpw | drafter on | 131,072 |
-| **2** | **[LFM2.5-24B-A2B](../models/lfm2.5-24b-a2b.md)** | **191** | llama.cpp (mainline) | Q4_K_M | none | 131,072 |
-| **3** | **[Spark-X2.5-4B](../models/spark-x2.5-4b.md)** | **185** | llama.cpp b10828+ | Q4_K_M | not stated | 65,536 |
-| 4 | [Inkling 2 Mini](../models/inkling-2-mini-maya.md) | **173** | Project Maya ik2 | UD-Q4_K_XL | drafter on | 131,072 |
-| 5 | [Nemotron Cascade 2 30B A3B](../models/nemotron-cascade-2-30b.md) | **140-186** | llama.cpp | Q3_K_M | not stated | 32,768 |
-| 6 | [Qwen3.8-27B EXL3](../models/exl3-qwen3.8-27b.md) | **105** | exllamav3 | EXL3 3.5bpw | not stated | not stated |
-| 7 | [Nemotron 3.5 Bolt 74B-A9B](../models/nemotron-3.5-bolt-74b-a9b.md) | **77-82** | llama.cpp b11670 | IQ2_XXS | not stated | 65,536 |
-| 8 | [Mirai S Qwen3.8-27B](../models/mirai-s-qwen3-8-27b.md) | **54** | Mirai S-ada (llama.cpp fork) | 2.4 bpw trellis | MTP | 262,144 |
-| 9 | [Muse Glimmer 30B](../models/muse-glimmer-30b.md) | **41-43** | llama.cpp (build-muse-glimmer) | Q4_K_M | not stated | 32,768 |
-| 10 | [Arete-27B](../models/arete-27b.md) | **32-39** | llama.cpp | Q4_K_M | not stated | 131,072 |
-| 11 | [Nanbeige4.3-33B](../models/nanbeige4.3-33b.md) | **34.6** | llama.cpp (build-muse) | Q4_K_S | not stated | 32,768 |
-| T-12 | [Qwen3.8-27B-TurboFCFusion](../models/qwen3.8-27b-turbofcfusion.md) | **31** | llama.cpp | Q4_K_M | not stated | 8,192 |
-| T-12 | [Coder390-EfficientThink](../models/coder390-efficientthink.md) | **31** | llama.cpp | Q3LynnStyle-Q8MTP | not stated | 131,072 |
-| 14 | [Holo4-27B](../models/holo4-27b.md) | **23.1** | llama.cpp (prismML build) | Q4_K_M | not stated | 131,072 |
-| 15 | [OrcaSAQ-2-27B](../models/orcasaq2-27b.md) | **11.6** | vLLM OrcaSAQ2-kernel | not stated | not stated | 262,144 |
-| 16 | [GLM-5.3-Flash-Maya-S24](../models/glm-5.3-flash-maya-s24.md) | **4.5** | llama.cpp (--n-cpu-moe 38) | IQ2_XXS_S experts / Q4_K attention | not stated | 8,192 |
+| **2** | **[Qwen4-35B-A3B (FITQ)](../models/qwen4-35b-a3b-fitq.md)** | **270** | TensorFold (FITQ) | FITQ 3.20 bpw | drafter on | 131,072 |
+| **3** | **[LFM2.5-24B-A2B](../models/lfm2.5-24b-a2b.md)** | **191** | llama.cpp (mainline) | Q4_K_M | none | 131,072 |
+| 4 | [Spark-X2.5-4B](../models/spark-x2.5-4b.md) | **185** | llama.cpp b10828+ | Q4_K_M | not stated | 65,536 |
+| 5 | [Inkling 2 Mini](../models/inkling-2-mini-maya.md) | **173** | Project Maya ik2 | UD-Q4_K_XL | drafter on | 131,072 |
+| 6 | [Nemotron Cascade 2 30B A3B](../models/nemotron-cascade-2-30b.md) | **140-186** | llama.cpp | Q3_K_M | not stated | 32,768 |
+| 7 | [Qwen3.8-27B EXL3](../models/exl3-qwen3.8-27b.md) | **105** | exllamav3 | EXL3 3.5bpw | not stated | not stated |
+| 8 | [Nemotron 3.5 Bolt 74B-A9B](../models/nemotron-3.5-bolt-74b-a9b.md) | **77-82** | llama.cpp b11670 | IQ2_XXS | not stated | 65,536 |
+| 9 | [Mirai S Qwen3.8-27B](../models/mirai-s-qwen3-8-27b.md) | **54** | Mirai S-ada (llama.cpp fork) | 2.4 bpw trellis | MTP | 262,144 |
+| 10 | [Muse Glimmer 30B](../models/muse-glimmer-30b.md) | **41-43** | llama.cpp (build-muse-glimmer) | Q4_K_M | not stated | 32,768 |
+| 11 | [Arete-27B](../models/arete-27b.md) | **32-39** | llama.cpp | Q4_K_M | not stated | 131,072 |
+| 12 | [Nanbeige4.3-33B](../models/nanbeige4.3-33b.md) | **34.6** | llama.cpp (build-muse) | Q4_K_S | not stated | 32,768 |
+| T-13 | [Qwen3.8-27B-TurboFCFusion](../models/qwen3.8-27b-turbofcfusion.md) | **31** | llama.cpp | Q4_K_M | not stated | 8,192 |
+| T-13 | [Coder390-EfficientThink](../models/coder390-efficientthink.md) | **31** | llama.cpp | Q3LynnStyle-Q8MTP | not stated | 131,072 |
+| 15 | [Holo4-27B](../models/holo4-27b.md) | **23.1** | llama.cpp (prismML build) | Q4_K_M | not stated | 131,072 |
+| 16 | [OrcaSAQ-2-27B](../models/orcasaq2-27b.md) | **11.6** | vLLM OrcaSAQ2-kernel | not stated | not stated | 262,144 |
+| 17 | [GLM-5.3-Flash-Maya-S24](../models/glm-5.3-flash-maya-s24.md) | **4.5** | llama.cpp (--n-cpu-moe 38) | IQ2_XXS_S experts / Q4_K attention | not stated | 8,192 |
 
 - **Inkling 2 Mini (FITQ):** Battery legs ran at 131072; the server was launched at 262144. Per-leg 277.2-388.9 on the six knowledge and code legs (median 338).
+- **Qwen4-35B-A3B (FITQ):** One server, one stream. Battery legs ran at 131072. Per-leg 243.8-361.6 on the six knowledge and code legs (median 270).
 - **LFM2.5-24B-A2B:** Flat across every battery leg (187.8-192.9).
 - **Inkling 2 Mini:** Battery legs ran at 131072; the server was launched at 240K. Per-leg 157.7-175.7 on the six knowledge and code legs.
 - **Nemotron Cascade 2 30B A3B:** Page gives a range.
@@ -127,61 +129,69 @@ Whole-run throughput: completion tokens over wall clock. It runs a little under 
 
 | Rank | Model | Throughput tok/s | Run |
 |---|---|---|---|
-| **1** | **[Inkling 2 Mini (FITQ)](../models/inkling-2-mini-fitq.md)** | **312** | 32.2 min for 500 items; thinking on |
-| **2** | **[Inkling 2 Mini (Maya)](../models/inkling-2-mini-maya.md)** | **173** | 48.0 min for 500 items; thinking on |
-| **3** | **[Nemotron 3.5 Bolt 74B-A9B](../models/nemotron-3.5-bolt-74b-a9b.md)** | **77.2** | 167.1 min; thinking on |
+| **1** | **[Qwen4-35B-A3B (FITQ)](../hardware/rtx-3090/test/test_math-500.md)** | **362** | 12.1 min for 500 items; thinking on |
+| **2** | **[Inkling 2 Mini (FITQ)](../models/inkling-2-mini-fitq.md)** | **312** | 32.2 min for 500 items; thinking on |
+| **3** | **[Inkling 2 Mini (Maya)](../models/inkling-2-mini-maya.md)** | **173** | 48.0 min for 500 items; thinking on |
+| 4 | [Nemotron 3.5 Bolt 74B-A9B](../models/nemotron-3.5-bolt-74b-a9b.md) | **77.2** | 167.1 min; thinking on |
 
 #### HumanEval+
 
 | Rank | Model | Throughput tok/s | Run |
 |---|---|---|---|
-| **1** | **[Inkling 2 Mini (FITQ)](../models/inkling-2-mini-fitq.md)** | **324** | 12.2 min for 164 items |
-| **2** | **[Inkling 2 Mini (Maya)](../models/inkling-2-mini-maya.md)** | **176** | 20.5 min for 164 items |
-| **3** | **[Nemotron 3.5 Bolt 74B-A9B](../models/nemotron-3.5-bolt-74b-a9b.md)** | **78.3** | 44.9 min |
+| **1** | **[Qwen4-35B-A3B (FITQ)](../hardware/rtx-3090/test/test_humaneval-plus.md)** | **354** | 3.8 min for 164 items |
+| **2** | **[Inkling 2 Mini (FITQ)](../models/inkling-2-mini-fitq.md)** | **324** | 12.2 min for 164 items |
+| **3** | **[Inkling 2 Mini (Maya)](../models/inkling-2-mini-maya.md)** | **176** | 20.5 min for 164 items |
+| 4 | [Nemotron 3.5 Bolt 74B-A9B](../models/nemotron-3.5-bolt-74b-a9b.md) | **78.3** | 44.9 min |
 
 #### GPQA-Diamond
 
 | Rank | Model | Throughput tok/s | Run |
 |---|---|---|---|
 | **1** | **[Inkling 2 Mini (FITQ)](../models/inkling-2-mini-fitq.md)** | **277** | 64.1 min for 198 items |
-| **2** | **[Inkling 2 Mini (Maya)](../models/inkling-2-mini-maya.md)** | **173** | 94.1 min for 198 items |
+| **2** | **[Qwen4-35B-A3B (FITQ)](../hardware/rtx-3090/test/test_gpqa-diamond.md)** | **271** | 29.0 min for 198 items |
+| **3** | **[Inkling 2 Mini (Maya)](../models/inkling-2-mini-maya.md)** | **173** | 94.1 min for 198 items |
 
 #### MMLU
 
 | Rank | Model | Throughput tok/s | Run |
 |---|---|---|---|
 | **1** | **[Inkling 2 Mini (FITQ)](../models/inkling-2-mini-fitq.md)** | **353** | 48.1 min for 500 items |
-| **2** | **[Inkling 2 Mini (Maya)](../models/inkling-2-mini-maya.md)** | **161** | 79.0 min for 500 items |
-| **3** | **[Mirai S Qwen3.8-27B](../models/mirai-s-qwen3-8-27b.md)** | **71.1** | 83.6 min for 500 items |
+| **2** | **[Qwen4-35B-A3B (FITQ)](../hardware/rtx-3090/test/test_mmlu.md)** | **258** | 21.7 min for 500 items |
+| **3** | **[Inkling 2 Mini (Maya)](../models/inkling-2-mini-maya.md)** | **161** | 79.0 min for 500 items |
+| 4 | [Mirai S Qwen3.8-27B](../models/mirai-s-qwen3-8-27b.md) | **71.1** | 83.6 min for 500 items |
 
 #### IFEval
 
 | Rank | Model | Throughput tok/s | Run |
 |---|---|---|---|
 | **1** | **[Inkling 2 Mini (FITQ)](../models/inkling-2-mini-fitq.md)** | **369** | 54.5 min for 541 items |
-| **2** | **[Inkling 2 Mini (Maya)](../models/inkling-2-mini-maya.md)** | **158** | 80.3 min for 541 items |
+| **2** | **[Qwen4-35B-A3B (FITQ)](../hardware/rtx-3090/test/test_ifeval.md)** | **244** | 64.1 min for 541 items |
+| **3** | **[Inkling 2 Mini (Maya)](../models/inkling-2-mini-maya.md)** | **158** | 80.3 min for 541 items |
 
 #### IFBench
 
 | Rank | Model | Throughput tok/s | Run |
 |---|---|---|---|
 | **1** | **[Inkling 2 Mini (FITQ)](../models/inkling-2-mini-fitq.md)** | **389** | 56.5 min for 300 items |
-| **2** | **[Inkling 2 Mini (Maya)](../models/inkling-2-mini-maya.md)** | **160** | 76.1 min for 300 items |
+| **2** | **[Qwen4-35B-A3B (FITQ)](../models/qwen4-35b-a3b-fitq.md)** | **269** | 73.7 min for 300 items |
+| **3** | **[Inkling 2 Mini (Maya)](../models/inkling-2-mini-maya.md)** | **160** | 76.1 min for 300 items |
 
 #### LiveCodeBench
 
 | Rank | Model | Throughput tok/s | Run |
 |---|---|---|---|
-| **1** | **[LFM2.5-24B-A2B](../models/lfm2.5-24b-a2b.md)** | **191** | 3.07 h; 1.92M generation tokens |
-| **2** | **[Mirai S Qwen3.8-27B (bounded)](../hardware/rtx-3090/test/test_livecodebench.md)** | **70.3** | 5.89 h; 1.49M generation tokens |
-| **3** | **[Mirai S Qwen3.8-27B (xhigh unbounded)](../hardware/rtx-3090/test/test_livecodebench.md)** | **68.7** | 14.10 h; 3.49M generation tokens |
+| **1** | **[Qwen4-35B-A3B (FITQ)](../models/qwen4-35b-a3b-fitq.md)** | **401** | 4.3 h for 175 problems, one pass |
+| **2** | **[LFM2.5-24B-A2B](../models/lfm2.5-24b-a2b.md)** | **191** | 3.07 h; 1.92M generation tokens |
+| **3** | **[Mirai S Qwen3.8-27B (bounded)](../hardware/rtx-3090/test/test_livecodebench.md)** | **70.3** | 5.89 h; 1.49M generation tokens |
+| 4 | [Mirai S Qwen3.8-27B (xhigh unbounded)](../hardware/rtx-3090/test/test_livecodebench.md) | **68.7** | 14.10 h; 3.49M generation tokens |
 
 #### HermesAgent-20
 
 | Rank | Model | Throughput tok/s | Run |
 |---|---|---|---|
-| **1** | **[Inkling 2 Mini (FITQ)](../models/inkling-2-mini-fitq.md)** | **80.5** | 8.4 min for 20 items; agent turns with tool calls |
-| **2** | **[Inkling 2 Mini (Maya)](../models/inkling-2-mini-maya.md)** | **60.6** | 7.4 min for 20 items; agent turns with tool calls |
+| **T-1** | **[Inkling 2 Mini (FITQ)](../models/inkling-2-mini-fitq.md)** | **80.5** | 8.4 min for 20 items; agent turns with tool calls |
+| **T-1** | **[Qwen4-35B-A3B (FITQ)](../hardware/rtx-3090/test/test_hermesagent-20.md)** | **80.5** | 4.2 min for 20 items; agent turns with tool calls |
+| **3** | **[Inkling 2 Mini (Maya)](../models/inkling-2-mini-maya.md)** | **60.6** | 7.4 min for 20 items; agent turns with tool calls |
 
 #### Refusal
 
@@ -195,8 +205,11 @@ Whole-run throughput: completion tokens over wall clock. It runs a little under 
 
 | Rank | Model | Throughput tok/s | Run |
 |---|---|---|---|
-| **1** | **[Nanbeige4.3-33B](../models/nanbeige4.3-33b.md)** | **34.6** | 8 prompts; decode rate from the bench JSON |
-| **2** | **[Arete-27B](../models/arete-27b.md)** | **32.1** | 8 prompts; decode rate from the bench JSON |
+| **1** | **[Qwen4-35B-A3B (FITQ)](../hardware/rtx-3090/test/test_reasoning-bench.md)** | **364** | 5 s; eight short prompts |
+| **2** | **[Nanbeige4.3-33B](../models/nanbeige4.3-33b.md)** | **34.6** | 8 prompts; decode rate from the bench JSON |
+| **3** | **[Arete-27B](../models/arete-27b.md)** | **32.1** | 8 prompts; decode rate from the bench JSON |
+
+Only one reading each, so not ranked: Tool-eval bench (Qwen4-35B-A3B (FITQ), 196 tok/s).
 
 ### Not measured
 

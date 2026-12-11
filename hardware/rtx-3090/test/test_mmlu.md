@@ -14,6 +14,7 @@
 | **Nemotron 3.5 Bolt 74B-A9B** (IQ2_XXS, 9B active) | USA | 88.2% (441/500) [※](#fn-bolt-mmlu) | cap-rescued from 78.4% at the 4096 default; 3rd local now Mirai S |
 | **Inkling 2 Mini** (UD-Q4_K_XL, Project Maya) | USA | 76.2% (381/500) | 19 items hit the 8,192 cap; 79.0 min |
 | **Inkling 2 Mini** (FITQ 2.89 bpw, TensorFold) | USA | 75.4% (377/500) | 84 items hit the 8,192 cap; 48.1 min |
+| **Qwen4-35B-A3B** (FITQ 3.20 bpw, TensorFold, stock) | China | 86.4% (432/500) | 8 items hit the 8,192 cap; 21.7 min, 258.5 tok/s |
 | **Mirai S Qwen3.8-27B** (2.4 bpw trellis) | China | 87.0% (435/500) | thinking on; author claims 89.8% — not reproduced on this sample |
 | **Nanbeige4.3-33B** (Q4_K_S) | China | 85.6% (428/500) | thinking on; 4.0 h |
 

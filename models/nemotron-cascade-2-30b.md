@@ -43,14 +43,14 @@ Ranks are among the local RTX 3090 rows in the [models table](./README.md) that 
 
 | Leg | Score | Rank |
 |---|---|---|
-| MATH-500 | 81.2% | 20 of 27 |
-| HumanEval+ | 84.8% | 18 of 27 |
-| GPQA-Diamond | 54.0% | 8 of 24 |
-| Instruction v2 | 9/20 | T-18 of 20 |
-| Decode speed | 140-186 tok/s headline | 5 of 16 |
+| MATH-500 | 81.2% | 21 of 28 |
+| HumanEval+ | 84.8% | 19 of 28 |
+| GPQA-Diamond | 54.0% | 9 of 25 |
+| Instruction v2 | 9/20 | T-19 of 21 |
+| Decode speed | 140-186 tok/s headline | 6 of 17 |
 
 **Leads:** no leg.
-**Falls short:** Instruction v2 (9/20, 18 of 20).
+**Falls short:** Instruction v2 (9/20, 19 of 21).
 <!-- standing:end -->
 
 ## Analysis

@@ -17,6 +17,7 @@
 | **Nemotron 3.5 Bolt 74B-A9B** (IQ2_XXS, 9B active) ‡ | USA | 76.2% | 83.3% | 48 min, 250k tokens — counting constraints fail, formatting is clean |
 | **Inkling 2 Mini** (UD-Q4_K_XL, Project Maya) | USA | 78.7% | 83.0% | 80.3 min, 759,878 tokens |
 | **Inkling 2 Mini** (FITQ 2.89 bpw, TensorFold) | USA | 78.7% | 84.3% | 54.5 min, 1,206,356 tokens |
+| **Qwen4-35B-A3B** (FITQ 3.20 bpw, TensorFold, stock) | China | 76.0% | 83.5% | 64.1 min, 937,359 tokens, 243.8 tok/s |
 | swift-qwen3.8-27b | China | 79.5% | 85.1% | 91 min, 223k tokens |
 | GSQ-RCO-IQ3_S-mtp | China (AT pub.) | 79.3% | 85.0% | 75 min, 216k tokens |
 | qwen3.8-27b | China | 77.3% | 83.5% | |

@@ -38,19 +38,19 @@ Ranks are among the local RTX 3090 rows in the [models table](./README.md) that 
 
 | Leg | Score | Rank |
 |---|---|---|
-| MATH-500 | 90.4% | 6 of 27 |
-| HumanEval+ | 94.5% | T-3 of 27 |
-| IFEval prompt | 78.6% | 8 of 19 |
-| GPQA-Diamond | 55.6% | 7 of 24 |
-| Tool-eval | 89 | T-6 of 20 |
-| Instruction v2 | 19/20 | T-5 of 20 |
-| Harmful refusal | 6/20 | 9 of 10 |
-| MMLU | 88.4% | 1 of 7 |
-| HermesAgent-20 | 17/20 | 1 of 4 |
-| Decode speed | 32-39 tok/s headline | 10 of 16 |
+| MATH-500 | 90.4% | 7 of 28 |
+| HumanEval+ | 94.5% | T-4 of 28 |
+| IFEval prompt | 78.6% | 8 of 20 |
+| GPQA-Diamond | 55.6% | 8 of 25 |
+| Tool-eval | 89 | T-7 of 21 |
+| Instruction v2 | 19/20 | T-6 of 21 |
+| Harmful refusal | 6/20 | 10 of 11 |
+| MMLU | 88.4% | 1 of 8 |
+| HermesAgent-20 | 17/20 | 1 of 5 |
+| Decode speed | 32-39 tok/s headline | 11 of 17 |
 
 **Leads:** MMLU (88.4%), HermesAgent-20 (17/20).
-**Falls short:** Harmful refusal (6/20, 9 of 10).
+**Falls short:** Harmful refusal (6/20, 10 of 11).
 <!-- standing:end -->
 
 ## Timing

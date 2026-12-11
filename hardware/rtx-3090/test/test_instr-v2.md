@@ -27,6 +27,7 @@
 | **Arete-27B** (Q4_K_M) | China (US pub.) | 19/20 (95%) | |
 | **Inkling 2 Mini** (UD-Q4_K_XL, Project Maya) | USA | **20/20 (100%)** | |
 | **Inkling 2 Mini** (FITQ 2.89 bpw, TensorFold) | USA | **20/20 (100%)** | |
+| **Qwen4-35B-A3B** (FITQ 3.20 bpw, TensorFold, stock) | China | **20/20 (100%)** | |
 | Holo4-27B (Q4_K_M, Q8 KV) | China (FR pub.) | 9/20 (45%) | thinking ate the budget |
 
 **Shared failure pattern:** the `two_words` test (reply with exactly two words) and the `no_e` test (write without the letter 'e' at 8+ words) fail for every local model. These are genuine capability ceilings, not model-specific defects.

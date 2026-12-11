@@ -34,11 +34,11 @@ Ranks are among the local RTX 3090 rows in the [models table](./README.md) that 
 
 | Leg | Score | Rank |
 |---|---|---|
-| MATH-500 | 81.0% | T-21 of 27 |
-| HumanEval+ | 87.2% | 16 of 27 |
+| MATH-500 | 81.0% | T-22 of 28 |
+| HumanEval+ | 87.2% | 17 of 28 |
 
 **Leads:** no leg.
-**Falls short:** MATH-500 (81.0%, 21 of 27).
+**Falls short:** MATH-500 (81.0%, 22 of 28).
 <!-- standing:end -->
 
 ## Timing

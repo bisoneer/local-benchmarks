@@ -70,3 +70,13 @@ qwen4-35b-a3b-fitq,Qwen4-35B-A3B,FITQ,rtx-3080-20gb-dual-mod,HermesAgent-20,75.8
 qwen4-35b-a3b-fitq,Qwen4-35B-A3B,FITQ,rtx-3080-20gb-dual-mod,LiveCodeBench,355.7,hardware/rtx-3080-20gb-dual-mod/test/test_livecodebench.md,"4.5 h for 175 problems, one pass"
 qwen4-35b-a3b-fitq,Qwen4-35B-A3B,FITQ,rtx-3080-20gb-dual-mod,Reasoning bench,318.5,hardware/rtx-3080-20gb-dual-mod/test/test_reasoning-bench.md,6 s; eight short prompts
 qwen4-35b-a3b-fitq,Qwen4-35B-A3B,FITQ,rtx-3080-20gb-dual-mod,Tool-eval bench,175,hardware/rtx-3080-20gb-dual-mod/test/test_tool-eval-bench.md,"2.6 min for 69 scenarios; completion tokens over scenario time, includes prefill and tool turns, so below pure decode"
+qwen4-35b-a3b-fitq,Qwen4-35B-A3B,FITQ,rtx-3090,MATH-500,361.6,hardware/rtx-3090/test/test_math-500.md,12.1 min for 500 items; thinking on
+qwen4-35b-a3b-fitq,Qwen4-35B-A3B,FITQ,rtx-3090,HumanEval+,354.2,hardware/rtx-3090/test/test_humaneval-plus.md,3.8 min for 164 items
+qwen4-35b-a3b-fitq,Qwen4-35B-A3B,FITQ,rtx-3090,GPQA-Diamond,270.9,hardware/rtx-3090/test/test_gpqa-diamond.md,29.0 min for 198 items
+qwen4-35b-a3b-fitq,Qwen4-35B-A3B,FITQ,rtx-3090,IFEval,243.8,hardware/rtx-3090/test/test_ifeval.md,64.1 min for 541 items
+qwen4-35b-a3b-fitq,Qwen4-35B-A3B,FITQ,rtx-3090,IFBench,269.3,models/qwen4-35b-a3b-fitq.md,73.7 min for 300 items
+qwen4-35b-a3b-fitq,Qwen4-35B-A3B,FITQ,rtx-3090,MMLU,258.5,hardware/rtx-3090/test/test_mmlu.md,21.7 min for 500 items
+qwen4-35b-a3b-fitq,Qwen4-35B-A3B,FITQ,rtx-3090,HermesAgent-20,80.5,hardware/rtx-3090/test/test_hermesagent-20.md,4.2 min for 20 items; agent turns with tool calls
+qwen4-35b-a3b-fitq,Qwen4-35B-A3B,FITQ,rtx-3090,LiveCodeBench,400.8,models/qwen4-35b-a3b-fitq.md,"4.3 h for 175 problems, one pass"
+qwen4-35b-a3b-fitq,Qwen4-35B-A3B,FITQ,rtx-3090,Reasoning bench,364.5,hardware/rtx-3090/test/test_reasoning-bench.md,5 s; eight short prompts
+qwen4-35b-a3b-fitq,Qwen4-35B-A3B,FITQ,rtx-3090,Tool-eval bench,196,hardware/rtx-3090/test/test_tool-eval-bench.md,"2.4 min for 69 scenarios; completion tokens over scenario time, includes prefill"

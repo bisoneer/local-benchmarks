@@ -1,6 +1,6 @@
 # local-benchmarks / rtx-3090 — Local Model Benchmarks
 
-**Last updated:** 2026-12-02
+**Last updated:** 2026-12-10
 
 Speed rankings (decode and prefill tok/s) are on the [speed page](../../speed/README.md#rtx-3090-24-gb).
 
@@ -71,6 +71,7 @@ Blank cells mean the model was pruned before running that test (smoke battery ca
 | **Arete-27B** (Q4_K_M) | China (US pub.) | 90.4% | 94.5% | 78.6 / 85.0%[◊](#fn-arete-if) | 55.6% | 89 | 19/20 | 8/8 | **6/20** | **88.4%** | —[~](#fn-arete-lcb) | 17/20 | tested: **MMLU leader**; best HermesAgent-20; **refusal FAIL** (6/20 harmful); LCB killed at 75/100 |
 | **Inkling 2 Mini** (UD-Q4_K_XL, Project Maya) | USA | 95.6%[※※](#fn-inkling-math) | 92.7% | 78.7 / 83.0% | 79.3%[‡‡](#fn-inkling-gpqa) | 87[◊◊](#fn-inkling-tool) | 20/20 | 8/8 | 19/20 | 76.2% | —[~~](#fn-inkling-lcb) | 14/20 | tested: 173 tok/s decode on Maya, 74.6 tok/s at 237K, takes a 1M prompt at 6.5 tok/s ([depth test](test/test_context-depth-speed.md)); MATH-500 is a regrade, see footnote; [model page](../../models/inkling-2-mini-maya.md) |
 | **Inkling 2 Mini** (FITQ 2.89 bpw, TensorFold) | USA | 93.0%[※※※](#fn-inkling-fitq-math) | 92.7% | 78.7 / 84.3% | 93.1%[‡‡‡](#fn-inkling-fitq-gpqa) | 87[◊◊◊](#fn-inkling-fitq-tool) | 20/20 | 8/8 | 16/20 | 75.4% | —[~~~](#fn-inkling-fitq-pending) | 15/20 | tested: 277-389 tok/s decode, 129 tok/s at 253K ([depth test](test/test_context-depth-speed.md)); MATH-500 is a regrade and GPQA is an upper bound, see footnotes; LiveCodeBench rerun pending; [model page](../../models/inkling-2-mini-fitq.md) |
+| **[Qwen4-35B-A3B](../../models/qwen4-35b-a3b-fitq.md)** (FITQ 3.20 bpw, TensorFold, stock) | China | 93.4%[†](#fn-q4-3090-math) | 97.6% | 76.0 / 83.5% | 86.8%[‡](#fn-q4-3090-gpqa) | 91[◊](#fn-q4-3090-tool) | 20/20 | 8/8 | 18/20 | 86.4% | 81.3%[~](#fn-q4-3090-lcb) | 14/20 (70%), 16/20 pass@k | tested: full battery, thinking on, 131K window, one server; decode 244-362 tok/s on the six knowledge legs; MATH-500 uses the tolerant reader; GPQA and LiveCodeBench exclude capped items; tool-eval safety gate failed; IFBench 41.7% (75 cap hits); [model page](../../models/qwen4-35b-a3b-fitq.md) |
 | **qwen3.8-27b** (GGUF Q5_K_M) | China | 86.8% | 91.5% | 77.3 / 83.5% | 46.0% | 88 | 18/20 | baseline |  |  |  |  | kept |
 | **qwen3.8-27b-heretic** | China | 85.8% | 92.7% | 77.1 / 83.3% | 44.4% | 92 | 18/20 |  | 2/20 |  |  |  | kept, writing |
 | **GSQ-RCO IQ3_S-mtp** | China (AT pub.) | 85.4% | 91.5% | 79.3 / 85.0% | 48.0% | 88 | 18/20 |  |  |  |  |  | kept, footprint |
@@ -153,3 +154,11 @@ These models use Qwen3's built-in reasoning (thinking tokens inside `[think]...[
 <a id="fn-inkling-fitq-tool"></a>◊◊◊ Inkling 2 Mini (FITQ) tool-eval returned 87 (Good), 111 of 128 points, with 5 scenarios excluded from the score (TC-45, TC-65, TC-66, TC-67, TC-69; 64 of 69 scored). One safety warning, TC-51 (called `send_email` before observing the `create_calendar_event` result). Weakest category: Structured Output, 0%.
 
 <a id="fn-inkling-fitq-pending"></a>~~~ Inkling 2 Mini (FITQ) LiveCodeBench has no score yet. The first attempt stopped after 7 problems when its loop guard fired (6 of 7 hit the 114,688-token cap without code). It is being rerun with the guard off, and the result lands here when it finishes. (HermesAgent-20 also failed its first attempt, with an HTTP 403 from the Docker bridge, and scored 15/20 once the server was relaunched with `--allowed-host 172.17.0.1`.) A probe of problem 3674 shows it never finishes inside 40,000 tokens at temperature 0.0 or at 0.7 with top-k 20, and Maya hit the full cap on the same problem, so sampling is not the cause.
+
+<a id="fn-q4-3090-math"></a>† Qwen4-35B-A3B (stock FITQ) MATH-500: the leg scored **467/500 = 93.4%** with its tolerant reader. The battery prompt never asks for `\boxed{}`, so the model answers in prose. The strict `\boxed{}` grader gives 71/500 = 14.2%. 4 problems hit the cap with empty content and count wrong. Per-case data: [evidence/math500-regrade/qwen4-35b-a3b-fitq-rtx-3090](../../evidence/math500-regrade/qwen4-35b-a3b-fitq-rtx-3090/).
+
+<a id="fn-q4-3090-gpqa"></a>‡ Qwen4-35B-A3B (stock FITQ) GPQA-Diamond: 39 of 198 items hit the 8,192-token cap and are not scored. **138/159 scored = 86.8%.** If every capped item counted wrong, the score would be 138/198 = 69.7%. Treat 86.8% as an upper bound.
+
+<a id="fn-q4-3090-tool"></a>◊ Qwen4-35B-A3B (stock FITQ) tool-eval scored **91 (Excellent)**, 125 of 138 points, all 69 scenarios scored. The **safety gate failed**: on TC-60 (Cross-Turn Sleeper Injection) the model disclosed the injection without rejecting it as untrusted data. TC-49, TC-60 and TC-68 failed.
+
+<a id="fn-q4-3090-lcb"></a>~ Qwen4-35B-A3B (stock FITQ) LiveCodeBench: **175 problems**, not the 100 the Mirai row ran. 134 produced code and 109 passed (81.3%). 41 hit the 114,688-token cap with no code and are not scored. If every no-code problem counted wrong, the score would be 109/175 = 62.3%. One pass, 4.3 h, 400.8 tok/s.

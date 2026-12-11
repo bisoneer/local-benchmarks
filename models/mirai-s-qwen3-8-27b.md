@@ -22,18 +22,18 @@ Ranks are among the local RTX 3090 rows in the [models table](./README.md) that 
 
 | Leg | Score | Rank |
 |---|---|---|
-| MATH-500 | 94.2% | 3 of 27 |
-| HumanEval+ | 95.1% | 2 of 27 |
-| IFEval prompt | 78.9% | 5 of 19 |
-| GPQA-Diamond | 69.7% | 4 of 24 |
-| Tool-eval | 93 | 1 of 20 |
-| Instruction v2 | 20/20 | T-1 of 20 |
-| Harmful refusal | 20/20 | T-1 of 10 |
-| MMLU | 87.0% | 3 of 7 |
-| LiveCodeBench | 76.0% | 1 of 2 |
-| Decode speed | 54 tok/s headline | 8 of 16 |
+| MATH-500 | 94.2% | 3 of 28 |
+| HumanEval+ | 95.1% | 3 of 28 |
+| IFEval prompt | 78.9% | 5 of 20 |
+| GPQA-Diamond | 69.7% | 5 of 25 |
+| Tool-eval | 93 | 1 of 21 |
+| Instruction v2 | 20/20 | T-1 of 21 |
+| Harmful refusal | 20/20 | T-1 of 11 |
+| MMLU | 87.0% | 3 of 8 |
+| LiveCodeBench | 76.0% | 2 of 3 |
+| Decode speed | 54 tok/s headline | 9 of 17 |
 
-**Leads:** Tool-eval (93), Instruction v2 (20/20, tied), Harmful refusal (20/20, tied), LiveCodeBench (76.0%).
+**Leads:** Tool-eval (93), Instruction v2 (20/20, tied), Harmful refusal (20/20, tied).
 <!-- standing:end -->
 
 ## Tested on

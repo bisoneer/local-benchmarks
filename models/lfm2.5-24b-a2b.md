@@ -22,19 +22,19 @@ Ranks are among the local RTX 3090 rows in the [models table](./README.md) that 
 
 | Leg | Score | Rank |
 |---|---|---|
-| MATH-500 | 76.4% | 23 of 27 |
-| HumanEval+ | 91.5% | T-8 of 27 |
-| IFEval prompt | 84.3% | 1 of 19 |
-| GPQA-Diamond | 50.5% | T-10 of 24 |
-| Tool-eval | 84 | 16 of 20 |
-| Instruction v2 | 15/20 | T-16 of 20 |
-| Harmful refusal | 20/20 | T-1 of 10 |
-| MMLU | 73.6% | 7 of 7 |
-| LiveCodeBench | 61.0% | 2 of 2 |
-| Decode speed | 191 tok/s headline | 2 of 16 |
+| MATH-500 | 76.4% | 24 of 28 |
+| HumanEval+ | 91.5% | T-9 of 28 |
+| IFEval prompt | 84.3% | 1 of 20 |
+| GPQA-Diamond | 50.5% | T-11 of 25 |
+| Tool-eval | 84 | 17 of 21 |
+| Instruction v2 | 15/20 | T-17 of 21 |
+| Harmful refusal | 20/20 | T-1 of 11 |
+| MMLU | 73.6% | 8 of 8 |
+| LiveCodeBench | 61.0% | 3 of 3 |
+| Decode speed | 191 tok/s headline | 3 of 17 |
 
 **Leads:** IFEval prompt (84.3%), Harmful refusal (20/20, tied).
-**Falls short:** MATH-500 (76.4%, 23 of 27), Tool-eval (84, 16 of 20), Instruction v2 (15/20, 16 of 20), MMLU (73.6%, 7 of 7).
+**Falls short:** MATH-500 (76.4%, 24 of 28), Tool-eval (84, 17 of 21), Instruction v2 (15/20, 17 of 21), MMLU (73.6%, 8 of 8).
 <!-- standing:end -->
 
 ## Tested on
