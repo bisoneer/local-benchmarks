@@ -72,7 +72,7 @@ Rank among the local RTX 3090 rows in the [models index](./README.md) that have 
 - **Leads:** IFEval prompt (84.3%), Harmful refusal (20/20, tied).
 - **Falls short:** MATH-500 (76.4%, 24 of 28), Tool-eval (84, 17 of 21), Instruction v2 (15/20, 17 of 21), MMLU (73.6%, 8 of 8).
 
-## Speed
+## Speed per test
 
 ### Decode and time
 

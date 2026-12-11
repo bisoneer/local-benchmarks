@@ -205,7 +205,7 @@ def build_model(data, hw_all, glossary, rel_data_path):
         data_path=rel_data_path, title=data["title"], intro=intro, model_table=model_table,
         setups_table=setups_table, setups_note=data.get("setups_note"), results_table=results_table, rank=rank,
         decode_table=decode_table, runsize_table=runsize_table, speed_tables=speed_tables, details=details,
-        sections=sections, results_blocks=blocks(data.get("results_notes")), speed_blocks=blocks(data.get("speed_blocks")), serving=data.get("serving"), glossary_table=glossary_table,
+        sections=sections, results_blocks=blocks(data.get("results_notes")), speed_blocks=blocks(data.get("speed_blocks")), speed_title=data.get("speed_title"), serving=data.get("serving"), glossary_table=glossary_table,
         sources_table=sources_table, footnotes=None, has_dash=has_dash,
     )
     return ctx, fn

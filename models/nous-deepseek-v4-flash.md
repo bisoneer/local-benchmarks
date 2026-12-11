@@ -30,7 +30,7 @@ Remote baseline, not local. Tested on Remote API.
 | Reasoning bench | not run |
 | Refusal HARMFUL | not run |
 
-## Speed
+## Speed per test
 
 | Test | Total | Per item | Engine |
 |---|---|---|---|

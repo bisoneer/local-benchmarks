@@ -57,7 +57,7 @@ Tested on 2× RTX 3080 20 GB (modded).
 - Cap hits: MATH-500 5, HumanEval+ 3, GPQA-Diamond 40, IFBench 85, MMLU 9, LiveCodeBench 21 (see [LiveCodeBench](#livecodebench)).
 - IFBench logged 2 runaways. No timeouts in the scored files.
 
-## Speed
+## Speed per test
 
 | Leg | Total | Tokens | Decode |
 |---|---|---|---|

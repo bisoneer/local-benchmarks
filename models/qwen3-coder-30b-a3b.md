@@ -50,7 +50,7 @@ Rank among the local RTX 3090 rows in the [models index](./README.md) that have 
 - **Leads:** no leg.
 - **Falls short:** HumanEval+ (73.2%, 23 of 28), IFEval prompt (74.3%, 16 of 20), GPQA-Diamond (42.9%, 21 of 25), Tool-eval (68, 21 of 21).
 
-## Speed
+## Speed per test
 
 | Test | Total | Per item | Engine |
 |---|---|---|---|

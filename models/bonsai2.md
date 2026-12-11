@@ -51,7 +51,7 @@ Rank among the local RTX 3090 rows in the [models index](./README.md) that have 
 - **Leads:** no leg.
 - **Falls short:** IFEval prompt (74.3%, 16 of 20).
 
-## Speed
+## Speed per test
 
 | Test | Total | Per item | Engine |
 |---|---|---|---|

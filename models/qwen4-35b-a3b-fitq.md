@@ -88,7 +88,7 @@ Rank among the local RTX 3090 rows in the [models index](./README.md) that have 
 - **Leads:** HumanEval+ (97.6%), Instruction v2 (20/20, tied), LiveCodeBench (81.3%).
 - **Falls short:** HermesAgent-20 (14/20, 4 of 5).
 
-## Speed
+## Speed per test
 
 ### Decode
 

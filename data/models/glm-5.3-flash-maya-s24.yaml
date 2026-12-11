@@ -1,5 +1,6 @@
 slug: glm-5.3-flash-maya-s24
 title: GLM-5.3-Flash-Maya-S24
+speed_title: Speed
 status: tested
 lead: Runs on Badger-001 at 4.5 tok/s decode and 8.7 tok/s prefill. No battery was run.
 hardware:

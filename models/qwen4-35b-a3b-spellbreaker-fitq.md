@@ -54,7 +54,7 @@ The Spellbreaker variant of Qwen4-35B-A3B, quantized to FITQ 3.20 bpw (36.2 GB) 
 - Cap hits: MATH-500 6, GPQA-Diamond 36, IFBench 76, MMLU 5, LiveCodeBench 33.
 - IFBench logged 1 runaway. No timeouts.
 
-## Speed
+## Speed per test
 
 | Leg | Total | Tokens | Decode |
 |---|---|---|---|

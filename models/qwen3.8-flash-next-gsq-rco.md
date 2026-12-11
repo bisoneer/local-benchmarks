@@ -43,7 +43,7 @@ Alibaba Qwen's 125B-parameter MoE (6B active) at IQ3_XXS, served at 64K context 
 | LiveCodeBench | 62.0% (62/100) — full run, no truncation |
 | Context-depth speed | 97 tok/s decode at 115K prompt tokens (90% of the 512-token rate); deepest accepted prompt 126,634 tokens [details](#decode-speed-by-context-depth) |
 
-## Speed
+## Speed per test
 
 | Leg | Total | Per item | Engine |
 |---|---|---|---|

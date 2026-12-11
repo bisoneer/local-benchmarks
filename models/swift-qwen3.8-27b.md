@@ -51,7 +51,7 @@ Rank among the local RTX 3090 rows in the [models index](./README.md) that have 
 
 - **Leads:** Harmful refusal (20/20, tied).
 
-## Speed
+## Speed per test
 
 | Test | Total | Per item | Engine |
 |---|---|---|---|

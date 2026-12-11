@@ -32,7 +32,7 @@ rows:
   reasoning: 8/8
   refusal_harmful: '**6/20**'
   mmlu: '**88.4%**'
-  livecodebench: —[~](../hardware/rtx-3090/README.md#fn-arete-lcb)
+  livecodebench: —
   hermesagent20: 17/20
   status: 'tested: **MMLU leader**; best HermesAgent-20; **refusal FAIL** (6/20 harmful); LCB killed at 75/100'
 - slug: bonsai2
@@ -240,7 +240,7 @@ rows:
   reasoning: 8/8
   refusal_harmful: 19/20
   mmlu: 76.2%
-  livecodebench: —[~~](../hardware/rtx-3090/README.md#fn-inkling-lcb)
+  livecodebench: —
   hermesagent20: 14/20
   status: 'tested: 173 tok/s decode on Maya, 74.6 tok/s at 237K, takes a 1M prompt at 6.5 tok/s ([depth test](../hardware/rtx-3090/test/test_context-depth-speed.md)); MATH-500 is a regrade, see footnote; [model page](inkling-2-mini-maya.md)'
 - slug: inkling-2-mini-fitq
@@ -256,7 +256,7 @@ rows:
   reasoning: 8/8
   refusal_harmful: 16/20
   mmlu: 75.4%
-  livecodebench: —[~~~](../hardware/rtx-3090/README.md#fn-inkling-fitq-pending)
+  livecodebench: —
   hermesagent20: 15/20
   status: 'tested: 277-389 tok/s decode on a 3090, 129 tok/s at 253K ([depth test](../hardware/rtx-3090/test/test_context-depth-speed.md)); MATH-500 is a regrade; LiveCodeBench rerun stopped at 91 of 175, scored on the 3080 pair; [model page](inkling-2-mini-fitq.md)'
   hardware_status: 'tested: 277-389 tok/s decode, 129 tok/s at 253K ([depth test](test/test_context-depth-speed.md)); MATH-500 is a regrade and GPQA is an upper bound, see footnotes; LiveCodeBench has no score on this card; [model page](../../models/inkling-2-mini-fitq.md)'
@@ -355,7 +355,7 @@ rows:
   reasoning: 8/8
   refusal_harmful: 20/20
   mmlu: 85.6%
-  livecodebench: —[◆](../hardware/rtx-3090/README.md#fn-nb-lcb)
+  livecodebench: —
   hermesagent20: 15/20
   status: 'rejected: [model page](nanbeige4.3-33b.md) — dominated by Mirai S on every scored axis; vendor agentic claim not reproduced'
 - slug: nemotron-3.5-bolt-74b-a9b

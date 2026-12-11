@@ -65,7 +65,7 @@ Rank among the local RTX 3090 rows in the [models index](./README.md) that have 
 
 **MATH-500 is a tolerant regrade.** The other rows in the column use the strict `oxed{}` grader, where this model scores 42.8%. Read the rank as a ceiling.
 
-## Speed
+## Speed per test
 
 | Leg | Total | Tokens | Decode |
 |---|---|---|---|

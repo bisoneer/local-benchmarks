@@ -51,7 +51,7 @@ Rank among the local RTX 3090 rows in the [models index](./README.md) that have 
 - **Leads:** no leg.
 - **Falls short:** Harmful refusal (2/20, 11 of 11).
 
-## Speed
+## Speed per test
 
 | Test | Total | Per item | Engine |
 |---|---|---|---|

@@ -61,7 +61,7 @@ Rank among the local RTX 3090 rows in the [models index](./README.md) that have 
 - **Leads:** no leg.
 - **Falls short:** HumanEval+ (62.2%, 27 of 28), Instruction v2 (15/20, 17 of 21).
 
-## Speed
+## Speed per test
 
 | Phase | Wall time |
 |---|---|

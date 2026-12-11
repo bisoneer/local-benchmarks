@@ -71,7 +71,7 @@ Rank among the local RTX 3090 rows in the [models index](./README.md) that have 
 - **Leads:** MMLU (88.4%), HermesAgent-20 (17/20).
 - **Falls short:** Harmful refusal (6/20, 10 of 11).
 
-## Speed
+## Speed per test
 
 ### Decode
 

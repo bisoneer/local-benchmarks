@@ -50,7 +50,7 @@ Rank among the local RTX 3090 rows in the [models index](./README.md) that have 
 - **Leads:** no leg.
 - **Falls short:** MATH-500 (74.2%, 25 of 28), HumanEval+ (67.7%, 26 of 28), Tool-eval (75, 20 of 21).
 
-## Speed
+## Speed per test
 
 | Test | Total | Per item | Engine |
 |---|---|---|---|

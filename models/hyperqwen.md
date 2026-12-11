@@ -33,7 +33,7 @@ Rejected. The HyperQwen results were three mislabeled prose files from other mod
 
 `—` means the source data has no value.
 
-## Speed
+## Speed per test
 
 | Test | Total | Per item | Speed |
 |---|---|---|---|
