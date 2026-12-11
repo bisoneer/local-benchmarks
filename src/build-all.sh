@@ -16,4 +16,6 @@ python3 -I src/build_indexes.py --check
 python3 -I src/build_hardware.py --check
 python3 -I smarts/build.py --check
 python3 -I speed/build.py --check
+python3 -I src/linkcheck.py
+python3 -I src/lint.py
 echo "build-all OK"
