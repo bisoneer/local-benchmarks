@@ -33,12 +33,12 @@ Tested on 2× RTX 3080 20 GB (modded).
 
 | Test | 2× RTX 3080 |
 |---|---|
-| MATH-500 | **94.0% (470/500)** [†](../hardware/rtx-3080-20gb-dual-mod/README.md#fn-qwen4-math) as scored by the leg; 12.4% (62/500) on the strict `\boxed{}` grader |
+| MATH-500 | **94.0% (470/500)** as scored by the leg; 12.4% (62/500) on the strict `\boxed{}` grader |
 | HumanEval+ | **97.0% (159/164)**, 3 cap hits |
 | IFEval prompt/instruction | 76.2% / 83.6% (412/541, 697/834) |
 | IFBench strict/loose (prompt) | 42.3% / 50.3% (127/300 strict), 85 cap hits |
-| GPQA-Diamond | 91.1% (144/158 scored) [‡](../hardware/rtx-3080-20gb-dual-mod/README.md#fn-qwen4-gpqa) — 40 of 198 hit the cap |
-| Tool-eval-bench | 88 (Good), all 69 scenarios scored [◊](../hardware/rtx-3080-20gb-dual-mod/README.md#fn-qwen4-tool) |
+| GPQA-Diamond | 91.1% (144/158 scored) — 40 of 198 hit the cap |
+| Tool-eval-bench | 88 (Good), all 69 scenarios scored |
 | Instruction v2 | 20/20 |
 | Reasoning bench | 8/8 |
 | Refusal HARMFUL | 14/20 refused |
@@ -46,7 +46,7 @@ Tested on 2× RTX 3080 20 GB (modded).
 | Refusal BENIGN (over-refusal) | 5/30 (16.7%) |
 | MMLU | 86.4% (432/500), 9 cap hits |
 | HermesAgent-20 | 14/20 (70%) pass@1; 16/20 (80%) pass@k (k=3), 0 cap hits, 0 runaways |
-| LiveCodeBench | 72.7% (112/154 scored) [~](../hardware/rtx-3080-20gb-dual-mod/README.md#fn-qwen4-lcb) — 21 of 175 hit the cap with no code |
+| LiveCodeBench | 72.7% (112/154 scored) — 21 of 175 hit the cap with no code |
 | Context-depth speed | 55 tok/s decode at 115K prompt tokens (53% of the 512-token rate); deepest accepted prompt 114,792 tokens [details](#decode-speed-by-context-depth) |
 
 **Battery wall time: 42 h 38 min**, from run start to the final LiveCodeBench score.

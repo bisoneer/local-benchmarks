@@ -34,7 +34,7 @@ setups:
   rtx3080x2: two TensorFold servers, one per card, [system](../hardware/rtx-3080-20gb-dual-mod/README.md#system)
 results:
 - label: MATH-500
-  rtx3080x2: '**92.6% (463/500)** [†](../hardware/rtx-3080-20gb-dual-mod/README.md#fn-spell-math) as scored by the leg; 12.6% (63/500) on the strict `\boxed{}` grader'
+  rtx3080x2: '**92.6% (463/500)** as scored by the leg; 12.6% (63/500) on the strict `\boxed{}` grader'
 - label: HumanEval+
   rtx3080x2: '**95.1% (156/164)**, 0 cap hits'
 - label: IFEval prompt/instruction
@@ -42,9 +42,9 @@ results:
 - label: IFBench strict/loose (prompt)
   rtx3080x2: 39.3% / 46.7% (118/300 strict, 140/300 loose), 76 cap hits, 1 runaway, status partial
 - label: GPQA-Diamond
-  rtx3080x2: 90.1% (146/162 scored) [‡](../hardware/rtx-3080-20gb-dual-mod/README.md#fn-spell-gpqa), 36 of 198 hit the cap
+  rtx3080x2: 90.1% (146/162 scored), 36 of 198 hit the cap
 - label: Tool-eval-bench
-  rtx3080x2: 87 (Good), all 69 scenarios scored [◊](../hardware/rtx-3080-20gb-dual-mod/README.md#fn-spell-tool)
+  rtx3080x2: 87 (Good), all 69 scenarios scored
 - label: Instruction v2
   rtx3080x2: 20/20
 - label: Reasoning bench
@@ -60,7 +60,7 @@ results:
 - label: HermesAgent-20
   rtx3080x2: 14/20 (70%) pass@1; 15/20 (75%) pass@k (k=3), 0 cap hits, 0 runaways
 - label: LiveCodeBench
-  rtx3080x2: 69.7% (99/142 scored) [~](../hardware/rtx-3080-20gb-dual-mod/README.md#fn-spell-lcb), 33 of 175 hit the cap with no code
+  rtx3080x2: 69.7% (99/142 scored), 33 of 175 hit the cap with no code
 results_notes:
 - |-
   **Battery wall time: 4 h 23 min** for the main pass, on two lanes.

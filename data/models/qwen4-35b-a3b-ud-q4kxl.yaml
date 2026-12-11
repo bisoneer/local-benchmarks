@@ -31,7 +31,7 @@ setups:
   rtx3080x2: one llama.cpp server across both cards, [system](../hardware/rtx-3080-20gb-dual-mod/README.md#system)
 results:
 - label: MATH-500
-  rtx3080x2: '**94.0% (470/500)** [†](../hardware/rtx-3080-20gb-dual-mod/README.md#fn-qwen4-math) as scored by the leg; 12.4% (62/500) on the strict `\boxed{}` grader'
+  rtx3080x2: '**94.0% (470/500)** as scored by the leg; 12.4% (62/500) on the strict `\boxed{}` grader'
 - label: HumanEval+
   rtx3080x2: '**97.0% (159/164)**, 3 cap hits'
 - label: IFEval prompt/instruction
@@ -39,9 +39,9 @@ results:
 - label: IFBench strict/loose (prompt)
   rtx3080x2: 42.3% / 50.3% (127/300 strict), 85 cap hits
 - label: GPQA-Diamond
-  rtx3080x2: 91.1% (144/158 scored) [‡](../hardware/rtx-3080-20gb-dual-mod/README.md#fn-qwen4-gpqa) — 40 of 198 hit the cap
+  rtx3080x2: 91.1% (144/158 scored) — 40 of 198 hit the cap
 - label: Tool-eval-bench
-  rtx3080x2: 88 (Good), all 69 scenarios scored [◊](../hardware/rtx-3080-20gb-dual-mod/README.md#fn-qwen4-tool)
+  rtx3080x2: 88 (Good), all 69 scenarios scored
 - label: Instruction v2
   rtx3080x2: 20/20
 - label: Reasoning bench
@@ -57,7 +57,7 @@ results:
 - label: HermesAgent-20
   rtx3080x2: 14/20 (70%) pass@1; 16/20 (80%) pass@k (k=3), 0 cap hits, 0 runaways
 - label: LiveCodeBench
-  rtx3080x2: 72.7% (112/154 scored) [~](../hardware/rtx-3080-20gb-dual-mod/README.md#fn-qwen4-lcb) — 21 of 175 hit the cap with no code
+  rtx3080x2: 72.7% (112/154 scored) — 21 of 175 hit the cap with no code
 - label: Context-depth speed
   rtx3080x2: 55 tok/s decode at 115K prompt tokens (53% of the 512-token rate); deepest accepted prompt 114,792 tokens [details](#decode-speed-by-context-depth)
 results_notes:

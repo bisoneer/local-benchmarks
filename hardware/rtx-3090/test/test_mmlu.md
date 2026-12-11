@@ -69,4 +69,4 @@ Generative mode — the model answers in prose, the harness extracts the chosen 
 
 ---
 
-<a id="fn-bolt-mmlu">※</a> Nemotron 3.5 Bolt MMLU ran twice. **88.2% (441/500)** is the headline — the 4096-cap run (148.8 min) scored 78.4% with 77 of 500 items (15%) exhausting the cap on reasoning and emitting no answer letter; a rescue pass re-ran just those 77 at a 16,384 cap (140.5 min) and flipped 49 right. The rescued number is the headline because the 4096 cap is a harness default, not a property of the model. Twelve items never answered even at 4x the budget. See [README](../README.md#fn-bolt-mmlu).
+<a id="fn-bolt-mmlu">※</a> Nemotron 3.5 Bolt MMLU ran twice. **88.2% (441/500)** is the headline — the 4096-cap run (148.8 min) scored 78.4% with 77 of 500 items (15%) exhausting the cap on reasoning and emitting no answer letter; a rescue pass re-ran just those 77 at a 16,384 cap (140.5 min) and flipped 49 right. The rescued number is the headline because the 4096 cap is a harness default, not a property of the model. Twelve items never answered even at 4x the budget. See [README](../../../models/nemotron-3.5-bolt-74b-a9b.md).

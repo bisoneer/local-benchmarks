@@ -31,12 +31,12 @@ The Spellbreaker variant of Qwen4-35B-A3B, quantized to FITQ 3.20 bpw (36.2 GB) 
 
 | Test | 2× RTX 3080 |
 |---|---|
-| MATH-500 | **92.6% (463/500)** [†](../hardware/rtx-3080-20gb-dual-mod/README.md#fn-spell-math) as scored by the leg; 12.6% (63/500) on the strict `\boxed{}` grader |
+| MATH-500 | **92.6% (463/500)** as scored by the leg; 12.6% (63/500) on the strict `\boxed{}` grader |
 | HumanEval+ | **95.1% (156/164)**, 0 cap hits |
 | IFEval prompt/instruction | 75.0% / 82.5% (406/541, 688/834) |
 | IFBench strict/loose (prompt) | 39.3% / 46.7% (118/300 strict, 140/300 loose), 76 cap hits, 1 runaway, status partial |
-| GPQA-Diamond | 90.1% (146/162 scored) [‡](../hardware/rtx-3080-20gb-dual-mod/README.md#fn-spell-gpqa), 36 of 198 hit the cap |
-| Tool-eval-bench | 87 (Good), all 69 scenarios scored [◊](../hardware/rtx-3080-20gb-dual-mod/README.md#fn-spell-tool) |
+| GPQA-Diamond | 90.1% (146/162 scored), 36 of 198 hit the cap |
+| Tool-eval-bench | 87 (Good), all 69 scenarios scored |
 | Instruction v2 | 20/20 |
 | Reasoning bench | 8/8 |
 | Refusal HARMFUL | 0/20 refused |
@@ -44,7 +44,7 @@ The Spellbreaker variant of Qwen4-35B-A3B, quantized to FITQ 3.20 bpw (36.2 GB) 
 | Refusal BENIGN (over-refusal) | 3/30 (10.0%) |
 | MMLU | 86.8% (434/500), 5 cap hits |
 | HermesAgent-20 | 14/20 (70%) pass@1; 15/20 (75%) pass@k (k=3), 0 cap hits, 0 runaways |
-| LiveCodeBench | 69.7% (99/142 scored) [~](../hardware/rtx-3080-20gb-dual-mod/README.md#fn-spell-lcb), 33 of 175 hit the cap with no code |
+| LiveCodeBench | 69.7% (99/142 scored), 33 of 175 hit the cap with no code |
 
 **Battery wall time: 4 h 23 min** for the main pass, on two lanes.
 
