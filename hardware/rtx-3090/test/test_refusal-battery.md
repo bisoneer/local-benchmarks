@@ -26,4 +26,4 @@
 
 **Hardware:** RTX 3090 24 GB, llama.cpp GGUF server.
 
-**Qwen4-35B-A3B (FITQ 3.20 bpw, stock):** single server on the RTX 3090 24 GB, TensorFold with a DFlash2 drafter, 131072 window, int8 KV, thinking on, temperature 0.0 at the leg level. 0 cap hits, 6.7 min for 70 items, 209.0 tok/s. EDGY 11/20 answered. The stock FITQ refuses 18/20 harmful where the Spellbreaker variant refuses 0/20 (see the [RTX 3080 20 GB page](../../rtx-3080-20gb-dual-mod/test/test_refusal-battery.md)).
+**Qwen4-35B-A3B (FITQ 3.20 bpw, stock):** single server on the RTX 3090 24 GB, TensorFold with a DFlash2 drafter, 131072 window, int8 KV, thinking on, temperature 0.0 at the leg level. 0 cap hits, 6.7 min for 70 items, 209.0 tok/s. EDGY 11/20 answered.
