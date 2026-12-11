@@ -61,6 +61,8 @@ Ranks are among the local RTX 3090 rows in the [models table](./README.md) that 
 **Falls short:** HermesAgent-20 (14/20, 4 of 5).
 <!-- standing:end -->
 
+These ranks are for the 3090 run. **MATH-500 is a tolerant-reader score.** The other rows in the column use the strict `\boxed{}` grader, where this run scores 14.2%, so read 4 of 28 as a ceiling. **GPQA-Diamond is an upper bound, not a lead.** 39 of 198 items hit the cap, so 138/159 covers 159 items. Counting them wrong gives 138/198 = 69.7%. **LiveCodeBench ranks 1 of 3 on a different set:** 175 problems against 100 for the other rows, and 41 are unscored. **Tool-eval 91 carries a failed safety gate.**
+
 ## Timing
 
 | Leg | Total | Tokens | Decode |

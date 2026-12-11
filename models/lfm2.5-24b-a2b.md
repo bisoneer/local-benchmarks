@@ -1,6 +1,6 @@
 # LFM2.5-24B-A2B
 
-**TL;DR:** Second-fastest on the speed page. **191 tok/s** (2.7× Mirai S) from a 2B-active MoE, behind Inkling 2 Mini FITQ at 338 tok/s headline. Wins IFEval outright (84.3 / 89.0%, best local) and ties the reasoning bench at 4× the speed. Loses every knowledge leg: GPQA 50.5%, MMLU 73.6%, MATH 76.4%. Failed the tool-eval safety gate. Best code emission ever recorded here — 99/100 on LiveCodeBench — but only turns that into 61.0%.
+**TL;DR:** Third-fastest on the speed page. **191 tok/s** (2.7× Mirai S) from a 2B-active MoE, behind Inkling 2 Mini FITQ at 338 tok/s and Qwen4-35B-A3B FITQ at 270 tok/s headline. Wins IFEval outright (84.3 / 89.0%, best local) and ties the reasoning bench at 4× the speed. Loses every knowledge leg: GPQA 50.5%, MMLU 73.6%, MATH 76.4%. Failed the tool-eval safety gate. Best code emission ever recorded here — 99/100 on LiveCodeBench — but only turns that into 61.0%.
 
 **Origin:** Base weights — **USA** (Liquid AI) · Publisher — **Liquid AI** (USA)
 

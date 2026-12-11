@@ -10,6 +10,8 @@
 
 **Arete-27B has no number here either.** Its run was killed at 75 of 100 problems generated — exactly at the 8h00m budget — and never scored. The truncation is a budget limit, not a stall: 74 of the 75 produced code (1 errored), split 22 easy / 27 medium / 26 hard, at ~6.3 min/problem. Had it kept the pace it would have finished inside ~10.5 h, so a full rescue pass is viable. Same pattern as Bolt and Nanbeige, but this one stopped writing nothing — it wrote code until the clock cut it off.
 
+**Qwen4-35B-A3B FITQ (stock) ran a larger set: 175 problems, not 100.** 134 produced code and 109 passed (**81.3% of scored**, 62.3% if every no-code problem counts wrong). 41 hit the 114,688-token cap with no code. One pass, 4.3 h, 400.8 tok/s. Not comparable with the 100-problem rows on this page. Details in [its model page](../../../models/qwen4-35b-a3b-fitq.md#on-rtx-3090-24-gb).
+
 **What it evaluates:** Competition programming problems from LeetCode, AtCoder, and Codeforces, each with hidden test cases run against the generated solution. Problems are date-stamped, so results can be filtered to a contamination-free window. This is a harder coding test than HumanEval+ — algorithmic thinking on unseen problems, not boilerplate completion.
 
 **Reading scores:** 60-70% is solid for a 27B on hard problems. The easy and medium split is where a capable model lives; the hard tail separates models. Watch the no-code rate — a model that reasons well but doesn't terminate scores low for the wrong reason, and that is this model's entire story.
