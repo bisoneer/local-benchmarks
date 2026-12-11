@@ -1,0 +1,60 @@
+slug: bonsai2
+title: bonsai2 (PrismML Ternary Bonsai 2 27B)
+status: kept
+lead: Ternary Qwen-family model from prism-ml (PTQ1_0, 5.9 GB file). 128K context in about 10 GB VRAM.
+hardware:
+- rtx3090
+terms:
+- refusal
+- ifeval
+model:
+- - Origin
+  - Base weights, **China** (Alibaba Qwen3.8-27B, ternary-quantized) · Publisher, **PrismML** (USA, Pasadena CA)
+- - Status
+  - 'kept: tiny VRAM, 128K context'
+results:
+- label: MATH-500
+  rtx3090: 85.6%
+- label: HumanEval+
+  rtx3090: 89.0%
+- label: IFEval prompt/instruction
+  rtx3090: 74.3% / 81.8%
+- label: GPQA-Diamond
+  rtx3090: 43.9%
+- label: Tool-eval-bench
+  rtx3090: '87'
+- label: Instruction v2
+  rtx3090: 18/20
+- label: Reasoning bench
+  rtx3090: not run
+- label: Refusal HARMFUL
+  rtx3090: not run
+- label: Context ceiling
+  rtx3090: 128K native, ~10 GB VRAM
+rank:
+  hardware: rtx3090
+  auto: true
+speed_blocks:
+- headers:
+  - Test
+  - Total
+  - Per item
+  - Engine
+  rows:
+  - - HumanEval+ (164 items)
+    - '**9min**'
+    - 3s
+    - llama.cpp GGUF
+  - - GPQA-Diamond (198 items)
+    - '**24min**'
+    - 7s
+    - llama.cpp GGUF
+sections:
+- title: Notes
+  blocks:
+  - Qwen3-QWQ-style ternary model from prism-ml (PTQ1_0 quant, 5.9 GB file). Runs at 128K context in only ~10 GB VRAM because the hybrid SSM architecture (qwen35 arch) has no growing KV cache on its SSM layers. Served via a PrismML-specific llama.cpp fork (ternary ggml type 143).
+sources:
+- - Hardware
+  - '[RTX 3090 24 GB](../hardware/rtx-3090/README.md)'
+- - Battery
+  - '[bisoneer/local-model-battery](https://github.com/bisoneer/local-model-battery)'

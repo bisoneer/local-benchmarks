@@ -1,0 +1,99 @@
+slug: glm-5.3-flash-maya-s24
+title: GLM-5.3-Flash-Maya-S24
+status: tested
+lead: Runs on Badger-001 at 4.5 tok/s decode and 8.7 tok/s prefill. No battery was run.
+hardware:
+- rtx3090
+terms:
+- decode
+model:
+- - Origin
+  - Base weights, **China** (zai-org GLM-5.3-Flash) · Publisher, community (`peasantsmith`, Project Maya)
+speed_blocks:
+- headers:
+  - Metric
+  - Value
+  rows:
+  - - Decode (steady)
+    - '**4.50 tok/s**'
+  - - Prefill
+    - '**8.7 tok/s**'
+  - - Time to first token, 294-tok prompt
+    - '**34 s**'
+  - - Decode on a 294-tok LCB prompt
+    - 3.24 tok/s
+  - - Load time
+    - ~110 s
+  - - VRAM
+    - 22.3 / 24.5 GB
+  - - Swap touched
+    - ~5 GB
+  - - File size
+    - 94.7 GB (88.2 GiB), 3 shards
+- 'Both numbers move with expert placement:'
+- headers:
+  - Expert placement
+  - Decode
+  - Prefill
+  - VRAM
+  rows:
+  - - All 46 layers on CPU (`--n-cpu-moe 46`)
+    - 3.37 tok/s
+    - 5.1 tok/s
+    - 8.2 GB
+  - - 8 layers' experts on GPU (`--n-cpu-moe 38`)
+    - '**4.50 tok/s**'
+    - '**8.7 tok/s**'
+    - 22.3 GB
+- '`--n-cpu-moe 38` is the ceiling. One more layer OOMs a 24 GB card.'
+sections:
+- title: Results
+  blocks:
+  - '**None.** No leaderboard row. Every battery leg is infeasible at this speed (see Cost projection).'
+- title: Architecture
+  blocks:
+  - '- **Base:** GLM-5.3-Flash, 321B total, ~18B active MoE, MIT
+
+    - **Quant:** IQ2_XXS_S experts, Q4_K attention and shared experts, F32 router
+
+    - **Layout:** 46 layers, 288 experts / 8 active, hidden 4096, expert FFN 2048, MLA KV 256-dim, 1M native context, 3 leading dense blocks
+
+    - **GGUF arch:** `glm5-next`, registered in llama.cpp build 11670, loads clean
+
+    - **MTP:** the NextN layer is present in the file but this build logs it as an unused tensor, so no speculative decoding
+
+    - **Engine:** llama.cpp, `-ngl 99 --n-cpu-moe 38`, q8_0 KV, 8192 ctx'
+  - Project Maya's S tier keeps attention and shared experts at Q6_K; S24 drops them to Q4_K to buy ~1.5 GB more expert room on the card, which fits 8 expert layers on the 3090 instead of 6.
+- title: Cost projection (why no battery)
+  blocks:
+  - headers:
+    - Test
+    - Per problem
+    - Full leg
+    rows:
+    - - LiveCodeBench (100)
+      - ~8.3 min
+      - '**~13.8 h**'
+    - - MATH-500 (500)
+      - ~30 min
+      - '**~253 h**'
+    - - MMLU (~14k)
+      - ~28 s
+      - '**~109 h**'
+  - 'Liberator: 294-tok prompt at 8.7 tok/s prefill is 34 s, plus ~1,500 generated tokens at 3.24 tok/s. Even LCB alone lands above the 8 h guard, so it would truncate before finishing.'
+- title: Notes
+  blocks:
+  - '- The 88.2 GiB file does not fit: 62 GB RAM + 24 GB VRAM = 86 GB. About 5 GB of swap is in active use while running.
+
+    - Decode climbed 1.96 → 3.37 → 4.50 tok/s across successive requests as the hot expert set migrated into VRAM and page cache.
+
+    - Moving 8 of 43 MoE layers from CPU to GPU took prefill from 5.1 to 8.7 tok/s. The 8700K has no AVX-512.
+
+    - 8.7 tok/s prefill means a 3,000-token agent prompt takes 6 minutes before the first token.
+
+    - `run.sh` in the model directory relaunches it. It uses 22.3 GB of VRAM.'
+sources:
+- - Hardware
+  - '[RTX 3090 24 GB](../hardware/rtx-3090/README.md)'
+- - Battery
+  - '[bisoneer/local-model-battery](https://github.com/bisoneer/local-model-battery)'

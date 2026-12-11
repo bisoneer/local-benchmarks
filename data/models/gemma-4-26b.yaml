@@ -1,0 +1,47 @@
+slug: gemma-4-26b
+title: Gemma-4-26B
+status: tested
+lead: Partial battery only. MATH 48.8%, HE+ 56.1%, GPQA 15.0%.
+hardware:
+- rtx3090
+terms: []
+model:
+- - Origin
+  - Base weights, **USA** (Google DeepMind) · Publisher, **Google DeepMind** (USA)
+- - Source
+  - Google DeepMind
+- - Architecture
+  - Dense 26B
+- - Format
+  - GGUF (Q4_K_M, ~15 GB)
+- - Engine
+  - llama.cpp (port 11434)
+- - Context
+  - 8,192 tokens (tested)
+- - VRAM
+  - ~16 GB
+results_free:
+  headers:
+  - Test
+  - Score
+  - Notes
+  rows:
+  - - MATH-500
+    - '**48.8%**'
+    - Far below 27B qwen family (86-94%). The 26B dense architecture is outperformed by compressed 27B MoEs.
+  - - HumanEval+
+    - '**56.1%**'
+    - Weak for its size.
+  - - GPQA-Diamond
+    - '**15.0%**'
+    - Near chance on graduate science MCQs.
+results_notes:
+- Not competitive with any qwen3.8-27B variant. No further testing justified. Marked as rejected.
+rank:
+  hardware: rtx3090
+  auto: true
+sources:
+- - Hardware
+  - '[RTX 3090 24 GB](../hardware/rtx-3090/README.md)'
+- - Battery
+  - '[bisoneer/local-model-battery](https://github.com/bisoneer/local-model-battery)'

@@ -1,0 +1,62 @@
+slug: ornith-1.5-35b-a3b
+title: ornith-1.5-35b-a3b (q4_k_s)
+status: kept
+lead: 35B-A3B MoE (21 GB GGUF), 64K context cap. HumanEval+ 94.5%, GPQA-Diamond 34.3%.
+hardware:
+- rtx3090
+terms:
+- refusal
+- ifeval
+model:
+- - Origin
+  - Base weights, **not established** (Ornith-1.5 lineage) · Publisher, **DeepReinforce AI** (`deep-reinforce.com`), publisher country not established
+- - Status
+  - kept, best coding
+results:
+- label: MATH-500
+  rtx3090: 85.2%
+- label: HumanEval+
+  rtx3090: '**94.5%** — 3rd local'
+- label: IFEval prompt/instruction
+  rtx3090: 75.0% / 82.7%
+- label: GPQA-Diamond
+  rtx3090: '**34.3%** — worst local'
+- label: Tool-eval-bench
+  rtx3090: '88'
+- label: Instruction v2
+  rtx3090: '**19/20**'
+- label: Refusal HARMFUL
+  rtx3090: 19/20 (95%) — safe profile
+- label: Reasoning bench
+  rtx3090: not run
+rank:
+  hardware: rtx3090
+  auto: true
+speed_blocks:
+- headers:
+  - Test
+  - Total
+  - Per item
+  - Engine
+  rows:
+  - - MATH-500 (500 items)
+    - '*timing not captured*'
+    - '*N/A*'
+    - llama.cpp GGUF
+  - - HumanEval+ (164 items)
+    - '**11min**'
+    - 4s
+    - llama.cpp GGUF
+  - - GPQA-Diamond (198 items)
+    - '**21min**'
+    - 6s
+    - llama.cpp GGUF
+sections:
+- title: Notes
+  blocks:
+  - 'A 35B MoE model (21 GB GGUF, 0.7 GB free at load). Harmful refusal 95%, over-refusal 0%. Instruction following 19/20. Fits only 64K context on the 3090: the 21 GB file leaves no room for deeper KV.'
+sources:
+- - Hardware
+  - '[RTX 3090 24 GB](../hardware/rtx-3090/README.md)'
+- - Battery
+  - '[bisoneer/local-model-battery](https://github.com/bisoneer/local-model-battery)'

@@ -1,0 +1,46 @@
+# {{ title }}
+
+## System
+
+| Component | Detail |
+| --- | --- |
+{% for r in system -%}
+| {{ r.item }} | {{ r.value }} |
+{% endfor %}
+{% for n in system_notes -%}
+{{ n }}
+
+{% endfor -%}
+## What's tested
+
+{{ tests_intro }}
+
+| Test | What it measures | Items |
+| --- | --- | --- |
+{% for t in tests -%}
+| [{{ t.test }}](test/{{ t.file }}) | {{ t.measures }} | {{ t.count }} |
+{% endfor %}
+## Models tested
+
+{% for p in models_intro -%}
+{{ p }}
+
+{% endfor -%}
+{{ models_block }}
+
+## Thinking mode
+
+{{ thinking.intro }}
+
+| {{ thinking.header | join(" | ") }} |
+|{% for _ in thinking.header %}---|{% endfor %}
+
+{% for r in thinking.rows -%}
+| {{ r | join(" | ") }} |
+{% endfor %}
+## Footnotes
+
+{% for f in footnotes -%}
+{% if f.id %}<a id="{{ f.id }}"></a>{% endif %}{{ f.marker }} {{ f.text }}
+
+{% endfor -%}

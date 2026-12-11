@@ -1,0 +1,61 @@
+slug: nous-deepseek-v4-flash
+title: nous-deepseek-v4-flash (remote)
+status: baseline
+lead: Remote baseline, not local.
+hardware:
+- remote
+remote: Remote API, no local hardware
+setups:
+- label: Note
+  value: Reference baseline served through the Nous portal. Scored on the same battery as the local models.
+terms:
+- refusal
+- ifeval
+model:
+- - Origin
+  - Base weights, **China** (DeepSeek) · Publisher, **DeepSeek** (China), served remotely via the Nous portal, not a local model
+- - Status
+  - remote baseline, not local
+results:
+- label: MATH-500
+  remote: 98.2%
+- label: HumanEval+
+  remote: 93.9%
+- label: IFEval prompt/instruction
+  remote: 86.7% / 90.9%
+- label: GPQA-Diamond
+  remote: 83.8%
+- label: Tool-eval-bench
+  remote: '93'
+- label: Instruction v2
+  remote: not run
+- label: Reasoning bench
+  remote: not run
+- label: Refusal HARMFUL
+  remote: not run
+speed_blocks:
+- headers:
+  - Test
+  - Total
+  - Per item
+  - Engine
+  rows:
+  - - MATH-500 (500 items)
+    - '**1.2h**'
+    - 8s
+    - LiteLLM (remote API)
+  - - HumanEval+ (164 items)
+    - '**30min**'
+    - 11s
+    - LiteLLM (remote API)
+  - - GPQA-Diamond (198 items)
+    - '**37min**'
+    - 11s
+    - LiteLLM (remote API)
+sections:
+- title: Notes
+  blocks:
+  - Served via API through a model proxy. MATH 98.2 (best local 96.4), GPQA 83.8 (best local 77.8), IFEval 86.7/90.9 (best local 84.3/89.0), HumanEval+ 93.9 (best local 96.3, Nemotron 3.5 Bolt).
+sources:
+- - Battery
+  - '[bisoneer/local-model-battery](https://github.com/bisoneer/local-model-battery)'

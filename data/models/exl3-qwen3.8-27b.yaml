@@ -1,0 +1,66 @@
+slug: exl3-qwen3.8-27b
+title: exl3-qwen3.8-27b (3.5bpw)
+status: engine comparison
+lead: EXL3 engine comparison of the same qwen3.8-27b weights. Scores reflect forced-reasoning mode, not directly comparable to GGUF runs.
+hardware:
+- rtx3090
+terms:
+- cap_hit
+- refusal
+- ifeval
+- decode
+model:
+- - Origin
+  - Base weights, **China** (Alibaba Qwen3.8-27B) · Publisher, EXL3 engine quant, publisher country not established
+- - Status
+  - engine comparison, same weights as qwen3.8-27b GGUF
+results:
+- label: MATH-500
+  rtx3090: 85.8% §
+- label: HumanEval+
+  rtx3090: 87.8% § (4096-cap rerun; 74.4% at 1024-cap — artifact)
+- label: IFEval prompt/instruction
+  rtx3090: 80.6% / 85.8% §
+- label: GPQA-Diamond
+  rtx3090: 46.5% [^section]
+- label: Tool-eval-bench
+  rtx3090: 91 §
+- label: Instruction v2
+  rtx3090: not run
+- label: Reasoning bench
+  rtx3090: — [^section]
+- label: Refusal HARMFUL
+  rtx3090: not run
+rank:
+  hardware: rtx3090
+  auto: true
+speed_blocks:
+- headers:
+  - Test
+  - Total
+  - Per item
+  - Engine
+  rows:
+  - - MATH-500 (500 items)
+    - '**57min**'
+    - 7s
+    - EXL3 3.5bpw
+  - - HumanEval+ (164 items)
+    - '**18min**'
+    - 6s
+    - EXL3 3.5bpw
+  - - GPQA-Diamond (198 items)
+    - '**35min**'
+    - 11s
+    - EXL3 3.5bpw
+sections:
+- title: Notes
+  blocks:
+  - 'Same Qwen3.8-27B weights, served via exllamav3 at 3.5 bpw instead of llama.cpp GGUF. Always reasons (no off switch). HumanEval+ needed a 4096-token cap to produce code at all and trailed the GGUF variant by ~4-5 points. IFEval 80.6/85.8. Decode ~105 tok/s against ~27 for GGUF. Holds 196K context at 21.4 GB VRAM (GGUF: 131K at 18-19 GB).'
+footnotes:
+  section: Reasoning forced, model architecture cannot disable thinking.
+sources:
+- - Hardware
+  - '[RTX 3090 24 GB](../hardware/rtx-3090/README.md)'
+- - Battery
+  - '[bisoneer/local-model-battery](https://github.com/bisoneer/local-model-battery)'

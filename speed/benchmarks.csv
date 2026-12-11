@@ -1,0 +1,82 @@
+model_key,model,config,hardware,test,tok_s,source,note
+inkling-2-mini-fitq,Inkling 2 Mini,FITQ,rtx-3090,MATH-500,311.5,models/inkling-2-mini-fitq.md,32.2 min for 500 items; thinking on
+inkling-2-mini-fitq,Inkling 2 Mini,FITQ,rtx-3090,HumanEval+,323.5,models/inkling-2-mini-fitq.md,12.2 min for 164 items
+inkling-2-mini-fitq,Inkling 2 Mini,FITQ,rtx-3090,GPQA-Diamond,277.2,models/inkling-2-mini-fitq.md,64.1 min for 198 items
+inkling-2-mini-fitq,Inkling 2 Mini,FITQ,rtx-3090,IFEval,368.8,models/inkling-2-mini-fitq.md,54.5 min for 541 items
+inkling-2-mini-fitq,Inkling 2 Mini,FITQ,rtx-3090,IFBench,388.9,models/inkling-2-mini-fitq.md,56.5 min for 300 items
+inkling-2-mini-fitq,Inkling 2 Mini,FITQ,rtx-3090,MMLU,352.6,models/inkling-2-mini-fitq.md,48.1 min for 500 items
+inkling-2-mini-fitq,Inkling 2 Mini,FITQ,rtx-3090,Refusal,246.7,models/inkling-2-mini-fitq.md,3.1 min for 70 items
+inkling-2-mini-fitq,Inkling 2 Mini,FITQ,rtx-3090,HermesAgent-20,80.5,models/inkling-2-mini-fitq.md,8.4 min for 20 items; agent turns with tool calls
+inkling-2-mini-maya,Inkling 2 Mini,Maya,rtx-3090,MATH-500,172.9,models/inkling-2-mini-maya.md,48.0 min for 500 items; thinking on
+inkling-2-mini-maya,Inkling 2 Mini,Maya,rtx-3090,HumanEval+,175.7,models/inkling-2-mini-maya.md,20.5 min for 164 items
+inkling-2-mini-maya,Inkling 2 Mini,Maya,rtx-3090,GPQA-Diamond,173.1,models/inkling-2-mini-maya.md,94.1 min for 198 items
+inkling-2-mini-maya,Inkling 2 Mini,Maya,rtx-3090,IFEval,157.7,models/inkling-2-mini-maya.md,80.3 min for 541 items
+inkling-2-mini-maya,Inkling 2 Mini,Maya,rtx-3090,IFBench,159.6,models/inkling-2-mini-maya.md,76.1 min for 300 items
+inkling-2-mini-maya,Inkling 2 Mini,Maya,rtx-3090,MMLU,160.9,models/inkling-2-mini-maya.md,79.0 min for 500 items
+inkling-2-mini-maya,Inkling 2 Mini,Maya,rtx-3090,Refusal,130.7,models/inkling-2-mini-maya.md,5.6 min for 70 items
+inkling-2-mini-maya,Inkling 2 Mini,Maya,rtx-3090,HermesAgent-20,60.6,models/inkling-2-mini-maya.md,7.4 min for 20 items; agent turns with tool calls
+nemotron-3.5-bolt-74b-a9b,Nemotron 3.5 Bolt 74B-A9B,,rtx-3090,MATH-500,77.2,models/nemotron-3.5-bolt-74b-a9b.md,167.1 min; thinking on
+nemotron-3.5-bolt-74b-a9b,Nemotron 3.5 Bolt 74B-A9B,,rtx-3090,HumanEval+,78.3,models/nemotron-3.5-bolt-74b-a9b.md,44.9 min
+mirai-s-qwen3-8-27b,Mirai S Qwen3.8-27B,,rtx-3090,MMLU,71.1,models/mirai-s-qwen3-8-27b.md,83.6 min for 500 items
+mirai-s-qwen3-8-27b,Mirai S Qwen3.8-27B,xhigh unbounded,rtx-3090,LiveCodeBench,68.7,hardware/rtx-3090/test/test_livecodebench.md,14.10 h; 3.49M generation tokens
+mirai-s-qwen3-8-27b,Mirai S Qwen3.8-27B,bounded,rtx-3090,LiveCodeBench,70.3,hardware/rtx-3090/test/test_livecodebench.md,5.89 h; 1.49M generation tokens
+lfm2.5-24b-a2b,LFM2.5-24B-A2B,,rtx-3090,LiveCodeBench,191,models/lfm2.5-24b-a2b.md,3.07 h; 1.92M generation tokens
+nanbeige4.3-33b,Nanbeige4.3-33B,,rtx-3090,Reasoning bench,34.6,models/nanbeige4.3-33b.md,8 prompts; decode rate from the bench JSON
+arete-27b,Arete-27B,,rtx-3090,Reasoning bench,32.1,models/arete-27b.md,8 prompts; decode rate from the bench JSON
+qwen3.8-flash-next-gsq-rco,Qwen3.8-Flash-Next,,rtx-3080-20gb-dual-mod,IFEval,105.4,hardware/rtx-3080-20gb-dual-mod/test/test_ifeval.md,32.3 min
+qwen3.8-flash-next-gsq-rco,Qwen3.8-Flash-Next,,rtx-3080-20gb-dual-mod,LiveCodeBench,143.3,hardware/rtx-3080-20gb-dual-mod/test/test_livecodebench.md,55.6 min for 100 items
+qwen3.8-flash-next-gsq-rco,Qwen3.8-Flash-Next,,rtx-3080-20gb-dual-mod,Reasoning bench,78.5,hardware/rtx-3080-20gb-dual-mod/test/test_reasoning-bench.md,13.8 s; eight short prompts
+qwen3.8-flash-next-gsq-rco,Qwen3.8-Flash-Next,,rtx-3080-20gb-dual-mod,Tool-eval bench,133,hardware/rtx-3080-20gb-dual-mod/test/test_tool-eval-bench.md,10.8 min; 566K tokens
+inkling-2-mini-fitq,Inkling 2 Mini,FITQ,rtx-3080-20gb-dual-mod,MATH-500,280.8,hardware/rtx-3080-20gb-dual-mod/test/test_math-500.md,35.2 min for 500 items; thinking on
+inkling-2-mini-fitq,Inkling 2 Mini,FITQ,rtx-3080-20gb-dual-mod,HumanEval+,293.8,hardware/rtx-3080-20gb-dual-mod/test/test_humaneval-plus.md,14.5 min for 164 items
+inkling-2-mini-fitq,Inkling 2 Mini,FITQ,rtx-3080-20gb-dual-mod,GPQA-Diamond,242.2,hardware/rtx-3080-20gb-dual-mod/test/test_gpqa-diamond.md,72.4 min for 198 items
+inkling-2-mini-fitq,Inkling 2 Mini,FITQ,rtx-3080-20gb-dual-mod,IFEval,322.5,hardware/rtx-3080-20gb-dual-mod/test/test_ifeval.md,62.3 min for 541 items
+inkling-2-mini-fitq,Inkling 2 Mini,FITQ,rtx-3080-20gb-dual-mod,IFBench,340.2,models/inkling-2-mini-fitq.md,64.6 min for 300 items
+inkling-2-mini-fitq,Inkling 2 Mini,FITQ,rtx-3080-20gb-dual-mod,MMLU,312.6,hardware/rtx-3080-20gb-dual-mod/test/test_mmlu.md,54.4 min for 500 items
+inkling-2-mini-fitq,Inkling 2 Mini,FITQ,rtx-3080-20gb-dual-mod,Refusal,235.8,hardware/rtx-3080-20gb-dual-mod/test/test_refusal-battery.md,3.7 min for 70 items
+inkling-2-mini-fitq,Inkling 2 Mini,FITQ,rtx-3080-20gb-dual-mod,HermesAgent-20,106.1,hardware/rtx-3080-20gb-dual-mod/test/test_hermesagent-20.md,9.5 min for 20 items; agent turns with tool calls
+inkling-2-mini-fitq,Inkling 2 Mini,FITQ,rtx-3080-20gb-dual-mod,LiveCodeBench,497.8,hardware/rtx-3080-20gb-dual-mod/test/test_livecodebench.md,5.7 h for 175 problems; loops accept most drafter guesses
+inkling-2-mini-fitq,Inkling 2 Mini,FITQ,rtx-3080-20gb-dual-mod,Reasoning bench,268.0,hardware/rtx-3080-20gb-dual-mod/test/test_reasoning-bench.md,7 s; eight short prompts
+qwen4-35b-a3b-ud-q4kxl,Qwen4-35B-A3B,,rtx-3080-20gb-dual-mod,MATH-500,97.0,hardware/rtx-3080-20gb-dual-mod/test/test_math-500.md,45.4 min for 500 items; thinking on
+qwen4-35b-a3b-ud-q4kxl,Qwen4-35B-A3B,,rtx-3080-20gb-dual-mod,HumanEval+,96.4,hardware/rtx-3080-20gb-dual-mod/test/test_humaneval-plus.md,14.9 min for 164 items
+qwen4-35b-a3b-ud-q4kxl,Qwen4-35B-A3B,,rtx-3080-20gb-dual-mod,GPQA-Diamond,98.9,hardware/rtx-3080-20gb-dual-mod/test/test_gpqa-diamond.md,80.7 min for 198 items
+qwen4-35b-a3b-ud-q4kxl,Qwen4-35B-A3B,,rtx-3080-20gb-dual-mod,IFEval,104.2,hardware/rtx-3080-20gb-dual-mod/test/test_ifeval.md,157.5 min for 541 items
+qwen4-35b-a3b-ud-q4kxl,Qwen4-35B-A3B,,rtx-3080-20gb-dual-mod,IFBench,100.0,models/qwen4-35b-a3b-ud-q4kxl.md,215.6 min for 300 items
+qwen4-35b-a3b-ud-q4kxl,Qwen4-35B-A3B,,rtx-3080-20gb-dual-mod,MMLU,97.8,hardware/rtx-3080-20gb-dual-mod/test/test_mmlu.md,58.5 min for 500 items
+qwen4-35b-a3b-ud-q4kxl,Qwen4-35B-A3B,,rtx-3080-20gb-dual-mod,Refusal,100.6,hardware/rtx-3080-20gb-dual-mod/test/test_refusal-battery.md,14.8 min for 70 items
+qwen4-35b-a3b-ud-q4kxl,Qwen4-35B-A3B,,rtx-3080-20gb-dual-mod,HermesAgent-20,62.3,hardware/rtx-3080-20gb-dual-mod/test/test_hermesagent-20.md,10.5 min for 20 items; agent turns with tool calls
+qwen4-35b-a3b-ud-q4kxl,Qwen4-35B-A3B,,rtx-3080-20gb-dual-mod,LiveCodeBench,72.2,hardware/rtx-3080-20gb-dual-mod/test/test_livecodebench.md,9.5 h final pass; 21 of 175 problems hit the cap with no code
+qwen4-35b-a3b-ud-q4kxl,Qwen4-35B-A3B,,rtx-3080-20gb-dual-mod,Reasoning bench,92.6,hardware/rtx-3080-20gb-dual-mod/test/test_reasoning-bench.md,20 s; eight short prompts
+qwen4-35b-a3b-spellbreaker-fitq,Qwen4-35B-A3B Spellbreaker,FITQ,rtx-3080-20gb-dual-mod,MATH-500,319.5,hardware/rtx-3080-20gb-dual-mod/test/test_math-500.md,14.5 min for 500 items; thinking on
+qwen4-35b-a3b-spellbreaker-fitq,Qwen4-35B-A3B Spellbreaker,FITQ,rtx-3080-20gb-dual-mod,HumanEval+,325.8,hardware/rtx-3080-20gb-dual-mod/test/test_humaneval-plus.md,3.4 min for 164 items
+qwen4-35b-a3b-spellbreaker-fitq,Qwen4-35B-A3B Spellbreaker,FITQ,rtx-3080-20gb-dual-mod,GPQA-Diamond,240.9,hardware/rtx-3080-20gb-dual-mod/test/test_gpqa-diamond.md,32.4 min for 198 items
+qwen4-35b-a3b-spellbreaker-fitq,Qwen4-35B-A3B Spellbreaker,FITQ,rtx-3080-20gb-dual-mod,IFEval,213.9,hardware/rtx-3080-20gb-dual-mod/test/test_ifeval.md,73.4 min for 541 items
+qwen4-35b-a3b-spellbreaker-fitq,Qwen4-35B-A3B Spellbreaker,FITQ,rtx-3080-20gb-dual-mod,IFBench,238.6,models/qwen4-35b-a3b-spellbreaker-fitq.md,82.4 min for 300 items; rerun after the dispatcher skipped it
+qwen4-35b-a3b-spellbreaker-fitq,Qwen4-35B-A3B Spellbreaker,FITQ,rtx-3080-20gb-dual-mod,MMLU,221.6,hardware/rtx-3080-20gb-dual-mod/test/test_mmlu.md,24.5 min for 500 items
+qwen4-35b-a3b-spellbreaker-fitq,Qwen4-35B-A3B Spellbreaker,FITQ,rtx-3080-20gb-dual-mod,Refusal,183.1,hardware/rtx-3080-20gb-dual-mod/test/test_refusal-battery.md,9.7 min for 70 items
+qwen4-35b-a3b-spellbreaker-fitq,Qwen4-35B-A3B Spellbreaker,FITQ,rtx-3080-20gb-dual-mod,HermesAgent-20,77.9,hardware/rtx-3080-20gb-dual-mod/test/test_hermesagent-20.md,9.1 min for 20 items; agent turns with tool calls
+qwen4-35b-a3b-spellbreaker-fitq,Qwen4-35B-A3B Spellbreaker,FITQ,rtx-3080-20gb-dual-mod,LiveCodeBench,331.1,hardware/rtx-3080-20gb-dual-mod/test/test_livecodebench.md,"4.4 h for 175 problems, one pass"
+qwen4-35b-a3b-spellbreaker-fitq,Qwen4-35B-A3B Spellbreaker,FITQ,rtx-3080-20gb-dual-mod,Reasoning bench,331.7,hardware/rtx-3080-20gb-dual-mod/test/test_reasoning-bench.md,5 s; eight short prompts
+qwen4-35b-a3b-spellbreaker-fitq,Qwen4-35B-A3B Spellbreaker,FITQ,rtx-3080-20gb-dual-mod,Tool-eval bench,184,hardware/rtx-3080-20gb-dual-mod/test/test_tool-eval-bench.md,"2.7 min for 69 scenarios; completion tokens over scenario time, includes prefill and tool turns, so below pure decode"
+qwen4-35b-a3b-fitq,Qwen4-35B-A3B,FITQ,rtx-3090,Refusal,209.0,hardware/rtx-3090/test/test_refusal-battery.md,6.7 min for 70 items
+qwen4-35b-a3b-fitq,Qwen4-35B-A3B,FITQ,rtx-3080-20gb-dual-mod,MATH-500,317.1,hardware/rtx-3080-20gb-dual-mod/test/test_math-500.md,14.2 min for 500 items; thinking on
+qwen4-35b-a3b-fitq,Qwen4-35B-A3B,FITQ,rtx-3080-20gb-dual-mod,HumanEval+,310.5,hardware/rtx-3080-20gb-dual-mod/test/test_humaneval-plus.md,4.3 min for 164 items
+qwen4-35b-a3b-fitq,Qwen4-35B-A3B,FITQ,rtx-3080-20gb-dual-mod,GPQA-Diamond,243.0,hardware/rtx-3080-20gb-dual-mod/test/test_gpqa-diamond.md,31.7 min for 198 items
+qwen4-35b-a3b-fitq,Qwen4-35B-A3B,FITQ,rtx-3080-20gb-dual-mod,IFEval,214.8,hardware/rtx-3080-20gb-dual-mod/test/test_ifeval.md,72.0 min for 541 items
+qwen4-35b-a3b-fitq,Qwen4-35B-A3B,FITQ,rtx-3080-20gb-dual-mod,IFBench,240.9,models/qwen4-35b-a3b-fitq.md,82.7 min for 300 items
+qwen4-35b-a3b-fitq,Qwen4-35B-A3B,FITQ,rtx-3080-20gb-dual-mod,MMLU,221.9,hardware/rtx-3080-20gb-dual-mod/test/test_mmlu.md,25.9 min for 500 items
+qwen4-35b-a3b-fitq,Qwen4-35B-A3B,FITQ,rtx-3080-20gb-dual-mod,Refusal,182.2,hardware/rtx-3080-20gb-dual-mod/test/test_refusal-battery.md,7.9 min for 70 items
+qwen4-35b-a3b-fitq,Qwen4-35B-A3B,FITQ,rtx-3080-20gb-dual-mod,HermesAgent-20,75.8,hardware/rtx-3080-20gb-dual-mod/test/test_hermesagent-20.md,8.7 min for 20 items; agent turns with tool calls
+qwen4-35b-a3b-fitq,Qwen4-35B-A3B,FITQ,rtx-3080-20gb-dual-mod,LiveCodeBench,355.7,hardware/rtx-3080-20gb-dual-mod/test/test_livecodebench.md,"4.5 h for 175 problems, one pass"
+qwen4-35b-a3b-fitq,Qwen4-35B-A3B,FITQ,rtx-3080-20gb-dual-mod,Reasoning bench,318.5,hardware/rtx-3080-20gb-dual-mod/test/test_reasoning-bench.md,6 s; eight short prompts
+qwen4-35b-a3b-fitq,Qwen4-35B-A3B,FITQ,rtx-3080-20gb-dual-mod,Tool-eval bench,175,hardware/rtx-3080-20gb-dual-mod/test/test_tool-eval-bench.md,"2.6 min for 69 scenarios; completion tokens over scenario time, includes prefill and tool turns, so below pure decode"
+qwen4-35b-a3b-fitq,Qwen4-35B-A3B,FITQ,rtx-3090,MATH-500,361.6,hardware/rtx-3090/test/test_math-500.md,12.1 min for 500 items; thinking on
+qwen4-35b-a3b-fitq,Qwen4-35B-A3B,FITQ,rtx-3090,HumanEval+,354.2,hardware/rtx-3090/test/test_humaneval-plus.md,3.8 min for 164 items
+qwen4-35b-a3b-fitq,Qwen4-35B-A3B,FITQ,rtx-3090,GPQA-Diamond,270.9,hardware/rtx-3090/test/test_gpqa-diamond.md,29.0 min for 198 items
+qwen4-35b-a3b-fitq,Qwen4-35B-A3B,FITQ,rtx-3090,IFEval,243.8,hardware/rtx-3090/test/test_ifeval.md,64.1 min for 541 items
+qwen4-35b-a3b-fitq,Qwen4-35B-A3B,FITQ,rtx-3090,IFBench,269.3,models/qwen4-35b-a3b-fitq.md,73.7 min for 300 items
+qwen4-35b-a3b-fitq,Qwen4-35B-A3B,FITQ,rtx-3090,MMLU,258.5,hardware/rtx-3090/test/test_mmlu.md,21.7 min for 500 items
+qwen4-35b-a3b-fitq,Qwen4-35B-A3B,FITQ,rtx-3090,HermesAgent-20,80.5,hardware/rtx-3090/test/test_hermesagent-20.md,4.2 min for 20 items; agent turns with tool calls
+qwen4-35b-a3b-fitq,Qwen4-35B-A3B,FITQ,rtx-3090,LiveCodeBench,400.8,models/qwen4-35b-a3b-fitq.md,"4.3 h for 175 problems, one pass"
+qwen4-35b-a3b-fitq,Qwen4-35B-A3B,FITQ,rtx-3090,Reasoning bench,364.5,hardware/rtx-3090/test/test_reasoning-bench.md,5 s; eight short prompts
+qwen4-35b-a3b-fitq,Qwen4-35B-A3B,FITQ,rtx-3090,Tool-eval bench,196,hardware/rtx-3090/test/test_tool-eval-bench.md,"2.4 min for 69 scenarios; completion tokens over scenario time, includes prefill"

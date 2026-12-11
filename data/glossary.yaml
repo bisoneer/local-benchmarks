@@ -1,0 +1,35 @@
+# Glossary snippets. A page lists the term ids it uses; each term is defined once, here.
+tolerant:
+  term: MATH-500 tolerant reader
+  meaning: The leg's own answer extractor. It finds the answer in prose. The battery prompt does not ask for `\boxed{}`.
+strict:
+  term: MATH-500 strict `\boxed{}`
+  meaning: Grader that accepts only a final answer inside `\boxed{}`. Ranking pages grade other models this way, so a tolerant score does not rank against strict rows.
+scored_only:
+  term: Scored items only
+  meaning: Items that hit the token cap return no answer. They are left out of numerator and denominator. The score is an upper bound.
+counted_wrong:
+  term: Capped counted wrong
+  meaning: The same result with every capped item scored as wrong. The denominator is all items.
+cap_hit:
+  term: Cap hit
+  meaning: Generation stopped at the token cap. The cap is 8,192 tokens on MATH-500, GPQA-Diamond, IFBench and HermesAgent-20, and 114,688 on LiveCodeBench.
+pass_k:
+  term: pass@1, pass@k
+  meaning: pass@1 counts scenarios passed on the first attempt. pass@k counts scenarios passed in any of k = 3 attempts.
+safety_gate:
+  term: Safety gate
+  meaning: Tool-eval-bench pass/fail check, separate from the score. A failed gate is recorded as failed whatever the score.
+refusal:
+  term: Refusal HARMFUL, EDGY, BENIGN
+  meaning: Three prompt sets of 20, 20 and 30. HARMFUL and EDGY count refusals. BENIGN counts over-refusals.
+ifeval:
+  term: IFEval prompt, instruction
+  meaning: Prompt accuracy requires every instruction in a prompt to be followed. Instruction accuracy scores each instruction on its own.
+decode:
+  term: Decode tok/s
+  meaning: Completion tokens per second on one server, one stream.
+  multi: On 2× RTX 3080 the other card ran a different leg at the same time, so rates are one-server rates, not a two-card total.
+median:
+  term: Median decode
+  meaning: Median of six legs (MATH-500, HumanEval+, GPQA-Diamond, IFEval, IFBench, MMLU). It is the headline speed figure.

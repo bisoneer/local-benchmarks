@@ -1,0 +1,56 @@
+slug: hermes-4.3-36b
+title: hermes-4.3-36b
+status: rejected
+lead: 36B. MATH 81.0, HE+ 87.2.
+hardware:
+- rtx3090
+terms:
+- refusal
+- ifeval
+model:
+- - Origin
+  - Base weights, **USA** (Nous Research) · Publisher, **Nous Research** (USA)
+- - Status
+  - pruned
+- - Tag
+  - rejected
+results:
+- label: MATH-500
+  rtx3090: 81.0%
+- label: HumanEval+
+  rtx3090: 87.2%
+- label: IFEval prompt/instruction
+  rtx3090: not run (rejected)
+- label: GPQA-Diamond
+  rtx3090: not run (rejected)
+- label: Tool-eval-bench
+  rtx3090: not run (rejected)
+- label: Instruction v2
+  rtx3090: not run (rejected)
+- label: Reasoning bench
+  rtx3090: not run (rejected)
+- label: Refusal HARMFUL
+  rtx3090: not run (rejected)
+rank:
+  hardware: rtx3090
+  auto: true
+speed_blocks:
+- headers:
+  - Test
+  - Total
+  - Per item
+  - Engine
+  rows:
+  - - MATH-500 (500 items)
+    - '*timing not captured*'
+    - '*N/A*'
+    - llama.cpp GGUF
+  - - HumanEval+ (164 items)
+    - '**9min**'
+    - 3s
+    - llama.cpp GGUF
+sources:
+- - Hardware
+  - '[RTX 3090 24 GB](../hardware/rtx-3090/README.md)'
+- - Battery
+  - '[bisoneer/local-model-battery](https://github.com/bisoneer/local-model-battery)'

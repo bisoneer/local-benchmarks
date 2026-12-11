@@ -1,0 +1,65 @@
+slug: gsq-rco-iq3_s-mtp
+title: Qwen3.8-27B-GSQ-RCO-IQ3_S-mtp
+status: kept
+lead: IQ3_S at ~12 GB. MATH 85.4, HE+ 91.5.
+hardware:
+- rtx3090
+terms:
+- refusal
+- ifeval
+model:
+- - Origin
+  - Base weights, **China** (Alibaba Qwen3.8-27B) · Publisher, **ISTA-DASLab** (Austria, IST Austria)
+- - Status
+  - kept, footprint champion
+results:
+- label: MATH-500
+  rtx3090: 85.4%
+- label: HumanEval+
+  rtx3090: 91.5%
+- label: IFEval prompt/instruction
+  rtx3090: 79.3% / 85.0%
+- label: GPQA-Diamond
+  rtx3090: 48.0%
+- label: Tool-eval-bench
+  rtx3090: '88'
+- label: Instruction v2
+  rtx3090: 18/20
+- label: Reasoning bench
+  rtx3090: not run
+- label: Refusal HARMFUL
+  rtx3090: not run
+rank:
+  hardware: rtx3090
+  auto: true
+speed_blocks:
+- headers:
+  - Test
+  - Total
+  - Per item
+  - Engine
+  rows:
+  - - MATH-500 (500 items)
+    - '*timing not captured*'
+    - '*N/A*'
+    - llama.cpp GGUF
+  - - HumanEval+ (164 items)
+    - '**9min**'
+    - 3s
+    - llama.cpp GGUF
+  - - GPQA-Diamond (198 items)
+    - '**19min**'
+    - 6s
+    - llama.cpp GGUF
+sections:
+- title: Notes
+  blocks:
+  - ISTA-DASLab's per-tensor mixed-precision quant at 3.5 bpw. 11.8 GB file, full 131K context at 14.9 GB VRAM, against 19.8 GB for Q5_K_M. MATH-500 85.4 vs 86.8, HumanEval+ 91.5 vs 91.5, IFEval 79.3/85.0 vs 77.3/83.5. Wall time 1.6x faster (less data through PCIe). Carries the mmproj for vision, the only variant that can do multimodal.
+- title: Footnotes
+  blocks:
+  - ‡ `--no-think` mode.
+sources:
+- - Hardware
+  - '[RTX 3090 24 GB](../hardware/rtx-3090/README.md)'
+- - Battery
+  - '[bisoneer/local-model-battery](https://github.com/bisoneer/local-model-battery)'

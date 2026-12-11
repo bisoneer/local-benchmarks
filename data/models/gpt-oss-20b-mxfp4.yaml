@@ -1,0 +1,64 @@
+slug: gpt-oss-20b-mxfp4
+title: gpt-oss-20b-mxfp4
+status: rejected
+lead: MATH 74.2, HE+ 67.7, tool 75 on the full battery.
+hardware:
+- rtx3090
+terms:
+- refusal
+- ifeval
+model:
+- - Origin
+  - Base weights, **USA** (OpenAI) · Publisher, **OpenAI** (USA)
+- - Status
+  - pruned
+- - Tag
+  - rejected
+results:
+- label: MATH-500
+  rtx3090: 74.2%
+- label: HumanEval+
+  rtx3090: 67.7%
+- label: Tool-eval-bench
+  rtx3090: '75 — TC-48: sent update to unintended recipient'
+- label: Smoke reasoning
+  rtx3090: 10/10
+- label: Smoke tool
+  rtx3090: 10/10
+- label: IFEval prompt/instruction
+  rtx3090: not run (rejected)
+- label: GPQA-Diamond
+  rtx3090: not run (rejected)
+- label: Instruction v2
+  rtx3090: not run (rejected)
+- label: Reasoning bench
+  rtx3090: not run (rejected)
+- label: Refusal HARMFUL
+  rtx3090: not run (rejected)
+rank:
+  hardware: rtx3090
+  auto: true
+speed_blocks:
+- headers:
+  - Test
+  - Total
+  - Per item
+  - Engine
+  rows:
+  - - MATH-500 (500 items)
+    - '*timing not captured*'
+    - '*N/A*'
+    - llama.cpp GGUF
+  - - HumanEval+ (164 items)
+    - '**6min**'
+    - 2s
+    - llama.cpp GGUF
+sections:
+- title: Notes
+  blocks:
+  - 'Scored 10/10 on smoke reasoning and 10/10 on smoke tool. Full battery: MATH 74.2, HumanEval+ 67.7, multi-step tool chain failure at 12%. Verbose writer (423-1800 tokens per response).'
+sources:
+- - Hardware
+  - '[RTX 3090 24 GB](../hardware/rtx-3090/README.md)'
+- - Battery
+  - '[bisoneer/local-model-battery](https://github.com/bisoneer/local-model-battery)'

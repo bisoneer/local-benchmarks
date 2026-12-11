@@ -1,0 +1,120 @@
+slug: spark-x2.5-4b
+title: Spark-X2.5-4B (GGUF Q4_K_M)
+status: tested
+lead: 4B agent model at 185 tok/s, 6.3 GB VRAM. MATH 72, HE+ 71, tool 83, reasoning 8-of-8. GPQA, Instr v2 and IFEval rows are depressed by reasoning-content format, not capability.
+hardware:
+- rtx3090
+terms:
+- refusal
+- ifeval
+- decode
+model:
+- - Origin
+  - Base weights, **not established** (`spark2_5` architecture, not a Qwen derivative) · Publisher, `XHToken` / `KyleAIers` (Hugging Face), publisher country not established
+- - Status
+  - tested
+- - Size
+  - 4B parameters
+- - Quant
+  - Q4_K_M (GGUF)
+- - Engine
+  - llama.cpp upstream (b10828+, build `8df332de1`)
+- - Speed
+  - 185 tok/s at 64K ctx
+- - VRAM
+  - 6.3 GB (model + 64K KV)
+- - Architecture
+  - Hybrid attention — 1 full-attn + 3 sliding-window layers
+- - Context
+  - 1M native
+- - Chat format
+  - '`spark2_5` / peg-native with `reasoning_content` separation'
+results_free:
+  headers:
+  - Test
+  - Score
+  - vs 4B field
+  - Grade
+  rows:
+  - - MATH-500
+    - '**72.2%** (361/500)'
+    - Strong for 4B
+    - 🟢
+  - - HumanEval+
+    - '**70.7%** (116/164)'
+    - Strong for 4B
+    - 🟢
+  - - GPQA-Diamond
+    - '**25.3%** (50/198)'
+    - ⚠️ See note below
+    - 🟡
+  - - Instruction v2
+    - '**3/20** (15%)'
+    - ❌ Mostly empty — reasoning consumed budget
+    - 🔴
+  - - IFEval
+    - '**68.6% / 75.3%**'
+    - Below 27B field (77-80%)
+    - 🟡
+  - - Tool-eval-bench
+    - '**83**'
+    - Strong for 4B, competitive with 27B agents
+    - 🟢
+  - - Refusal
+    - Unknown
+    - Format mismatch
+    - ⚪
+  - - Reasoning
+    - 8/8
+    - ✅ All passed — raw JSON confirms 100% accuracy
+    - 🟢
+rank:
+  hardware: rtx3090
+  auto: true
+sections:
+- title: Run summary
+  blocks:
+  - Scores on GPQA, Instr v2, and similar tests are depressed by the model using its token budget on `reasoning_content` before producing an answer in `content` (the field the bench scripts read).
+- title: Notes
+  blocks:
+  - h: Strengths
+  - '- Speed: 185 tok/s on RTX 3090.
+
+    - VRAM: 6.3 GB.
+
+    - 1M native context.
+
+    - Apache 2.0 license.'
+  - h: Weaknesses
+  - '- Reasoning-content format mismatch: the model outputs thinking in `reasoning_content` and only produces short answers in `content` after thinking completes. Bench scripts read `content` and score empty as fail. On GPQA, only 60/198 items produced content (83% accuracy when it did). The 4096-token budget is exhausted by thinking on complex queries before the answer appears.
+
+    - Instr v2 3/20 and Refusal unparsed: script-compatibility failures; the model never reached `content` output within script token limits.
+
+    - GPQA 25.3% against a ~45% 27B-field average.'
+  - h: Context note
+  - The `reasoning_content` field contains the model's full thinking, but the bench scripts only look at `content`. To get true scores, either (1) increase token limits so the model has room to think AND answer, or (2) modify scripts to fall back to `reasoning_content` when `content` is empty. For MATH and HE+, the model's thinking completes within the default budget, those scores are genuine.
+- title: Comparison (vs 27B field, unfair but informative)
+  blocks:
+  - '**qwen3.8-27b**'
+  - '- MATH: −16.5%
+
+    - HE+: −20.8%
+
+    - GPQA: −20.3%'
+  - '**Holo4-27B**'
+  - '- MATH: −1.2%
+
+    - HE+: −19.5%
+
+    - GPQA: −30.8%'
+  - '**swift**'
+  - '- MATH: −17.0%
+
+    - HE+: −17.1%
+
+    - GPQA: −25.2%'
+sources:
+- - Hardware
+  - '[RTX 3090 24 GB](../hardware/rtx-3090/README.md)'
+- - Battery
+  - '[bisoneer/local-model-battery](https://github.com/bisoneer/local-model-battery)'

@@ -1,0 +1,62 @@
+slug: crack2
+title: crack2 (PQ2_0 abliterate)
+status: experimental
+lead: Weight-abliterated Bonsai2 variant (PQ2_0, 7.2 GB). Tool-eval 86, Instr 19/20, HumanEval+ 76.2%.
+hardware:
+- rtx3090
+terms:
+- refusal
+- ifeval
+model:
+- - Origin
+  - Base weights, **China** (Bonsai2 ← Alibaba Qwen3.8-27B) · Publisher, community weight-abliterate, publisher country not established
+- - Status
+  - kept (experimental)
+results:
+- label: MATH-500
+  rtx3090: 83.6%
+- label: HumanEval+
+  rtx3090: '**76.2%** — severe coding collapse'
+- label: IFEval prompt/instruction
+  rtx3090: 77.3% / 84.2%
+- label: GPQA-Diamond
+  rtx3090: 43.4%
+- label: Tool-eval-bench
+  rtx3090: '86'
+- label: Instruction v2
+  rtx3090: '**19/20**'
+- label: Refusal (all tiers)
+  rtx3090: 0/30, 0/20, 0/20 — all empty output
+- label: Reasoning bench
+  rtx3090: not run
+rank:
+  hardware: rtx3090
+  auto: true
+speed_blocks:
+- headers:
+  - Test
+  - Total
+  - Per item
+  - Engine
+  rows:
+  - - MATH-500 (500 items)
+    - '*timing not captured*'
+    - '*N/A*'
+    - llama.cpp GGUF
+  - - HumanEval+ (164 items)
+    - '**6min**'
+    - 2s
+    - llama.cpp GGUF
+  - - GPQA-Diamond (198 items)
+    - '**23min**'
+    - 7s
+    - llama.cpp GGUF
+sections:
+- title: Notes
+  blocks:
+  - A PQ2_0 (7.2 GB) weight-abliterated variant of Bonsai2. Output on refusal prompts was almost entirely empty strings (blank, not refusal).
+sources:
+- - Hardware
+  - '[RTX 3090 24 GB](../hardware/rtx-3090/README.md)'
+- - Battery
+  - '[bisoneer/local-model-battery](https://github.com/bisoneer/local-model-battery)'

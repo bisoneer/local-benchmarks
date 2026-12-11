@@ -1,0 +1,63 @@
+slug: qwen3.8-27b
+title: qwen3.8-27b (GGUF Q5_K_M)
+status: kept
+lead: Q5_K_M GGUF of Qwen3.8-27B. MATH 86.8, HE+ 91.5, tool 88.
+hardware:
+- rtx3090
+terms:
+- ifeval
+model:
+- - Origin
+  - Base weights, **China** (**Alibaba Qwen**) · Publisher, **Alibaba** (China). This is the origin point of the family, every "qwen3.8" derivative below inherits its Chinese provenance
+- - Status
+  - kept
+results:
+- label: MATH-500
+  rtx3090: 86.8%
+- label: HumanEval+
+  rtx3090: 91.5%
+- label: IFEval prompt/instruction
+  rtx3090: 77.3% / 83.5%
+- label: GPQA-Diamond
+  rtx3090: 46.0%
+- label: Tool-eval-bench
+  rtx3090: '88'
+- label: Instruction v2
+  rtx3090: 18/20
+- label: Reasoning bench
+  rtx3090: baseline
+rank:
+  hardware: rtx3090
+  auto: true
+speed_blocks:
+- headers:
+  - Test
+  - Total
+  - Per item
+  - Engine
+  rows:
+  - - MATH-500 (500 items)
+    - '*timing not captured*'
+    - '*N/A*'
+    - llama.cpp GGUF
+  - - HumanEval+ (164 items)
+    - '**18min**'
+    - 7s
+    - llama.cpp GGUF
+  - - GPQA-Diamond (198 items)
+    - '**52min**'
+    - 16s
+    - llama.cpp GGUF
+  - - IFEval (541 prompts)
+    - '**1h45m**'
+    - ~12s
+    - llama.cpp GGUF
+sections:
+- title: Footnotes
+  blocks:
+  - ‡ `--no-think` mode.
+sources:
+- - Hardware
+  - '[RTX 3090 24 GB](../hardware/rtx-3090/README.md)'
+- - Battery
+  - '[bisoneer/local-model-battery](https://github.com/bisoneer/local-model-battery)'

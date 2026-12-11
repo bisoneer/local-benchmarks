@@ -1,0 +1,34 @@
+# Hardware variables. One entry per test machine. Pages read these; never retype them in prose.
+# order: lower number leads. The RTX 3090 is the common card, so it is first on every page that shows both.
+rtx3090:
+  order: 1
+  name: RTX 3090 24 GB
+  short: RTX 3090
+  page: hardware/rtx-3090/README.md
+  gpu: 1× NVIDIA GeForce RTX 3090 24 GB
+  power_limit: 300 W
+  cpu: Intel Core i7-8700K, 6 cores / 12 threads
+  ram: 64 GB
+  os: Ubuntu 24.04
+
+rtx3080x2:
+  order: 2
+  name: 2× RTX 3080 20 GB (modded)
+  short: 2× RTX 3080
+  page: hardware/rtx-3080-20gb-dual-mod/README.md
+  gpu: 2× NVIDIA GeForce RTX 3080 20 GB (modded)
+  power_limit: 275 W
+  cpu: 2× Intel Xeon Gold 6138, 80 threads
+  ram: 262 GiB
+  os: Ubuntu 26.04.1, kernel 7.0.0-48, NVIDIA 595.112.07
+
+remote:
+  order: 3
+  name: Remote API
+  short: Remote
+  page: models/README.md
+  gpu: none, served by a remote API
+  power_limit: n/a
+  cpu: n/a
+  ram: n/a
+  os: n/a

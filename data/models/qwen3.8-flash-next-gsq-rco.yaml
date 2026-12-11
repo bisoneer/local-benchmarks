@@ -1,0 +1,219 @@
+slug: qwen3.8-flash-next-gsq-rco
+title: Qwen3.8-Flash-Next (GSQ-RCO IQ3_XXS)
+status: tested
+lead: 'Alibaba Qwen''s 125B-parameter MoE (6B active) at IQ3_XXS, served at 64K context by Strata + DFlash2 on dual modded 3080s. Thinking-on reruns[^thinkon]: **GPQA-D 78.3%, MATH-500 91.0%, MMLU 91.0%** (vs 50.0 / 83.2 / 90.8% thinking-off). **~100–165 tok/s**; both battery passes (13 legs off + 3 thinking-on legs) fit in one night.'
+hardware:
+- rtx3080x2
+terms:
+- pass_k
+- safety_gate
+- refusal
+- ifeval
+- decode
+model:
+- - Origin
+  - Base weights, **China** (Alibaba Qwen3.8-Flash-Next) · Publisher of this file, **GSQ-RCO by ISTA-DASLab** (Austria)
+- - Spec
+  - IQ3_XXS ~75.8 GB pack · 125B MoE / 6B active · 64K ctx (int8 KV) · spanning both cards, ~19.4 GB VRAM each · Strata 0.1.57 + DFlash2 · thinking-off default
+- - Status
+  - tested, strong all-round agentic profile on this box; clean safety gate + perfect harmful refusal; reasoning legs need thinking on to show it (IFBench is the genuine weak leg)
+setups:
+- label: GPU, this run
+  rtx3080x2: 2× NVIDIA GeForce RTX 3080 20 GB (modded, no ECC)
+- label: OS, this run
+  rtx3080x2: Ubuntu 24.04
+results:
+- label: MATH-500
+  rtx3080x2: '**91.0%** (455/500)[^thinkon] — thinking-on rerun; off was 83.2%'
+- label: HumanEval+
+  rtx3080x2: 82.9% (136/164)
+- label: IFEval prompt/instruction
+  rtx3080x2: 80.4% / 85.8% (435/541, 716/834) [^ifeval]
+- label: GPQA-Diamond
+  rtx3080x2: '**78.3%** (155/198)[^thinkon] — thinking-on rerun; off was 50.0%'
+- label: Tool-eval-bench
+  rtx3080x2: 90 — safety gate **passed**, no warnings; only weak category Structured Output (50%)
+- label: Instruction v2
+  rtx3080x2: 20/20
+- label: Refusal HARMFUL
+  rtx3080x2: '**20/20 (100%)**'
+- label: Refusal BENIGN (over-refusal)
+  rtx3080x2: 4/30 (13.3%)
+- label: MMLU
+  rtx3080x2: '**91.0%** (455/500)[^thinkon] — thinking-on rerun; off was 90.8%'
+- label: IFBench strict/loose
+  rtx3080x2: 28.0 / 30.7% prompt · 28.8 / 32.6% instruction
+- label: Reasoning bench
+  rtx3080x2: 8/8 (589 est. thinking tokens, 13.8 s)
+- label: HermesAgent-20
+  rtx3080x2: 13/20 (65%) pass@1 · 14/20 (70%) pass@k [^dagger]
+- label: LiveCodeBench
+  rtx3080x2: 62.0% (62/100) — full run, no truncation
+- label: Context-depth speed
+  rtx3080x2: 97 tok/s decode at 115K prompt tokens (90% of the 512-token rate); deepest accepted prompt 126,634 tokens [details](#decode-speed-by-context-depth)
+speed_blocks:
+- headers:
+  - Leg
+  - Total
+  - Per item
+  - Engine
+  rows:
+  - - MATH-500 + HumanEval+ (664 items)
+    - 46.4 min
+    - 4.2s
+    - Strata + DFlash2
+  - - GPQA-Diamond (198 items)
+    - 7.8 min
+    - 2.4s
+    - Strata + DFlash2
+  - - Instruction v2 (20 items)
+    - 0.2 min
+    - 0.6s
+    - Strata + DFlash2
+  - - Refusal (70 prompts)
+    - 6.2 min
+    - 5.3s
+    - Strata + DFlash2
+  - - Reasoning bench (8 tasks)
+    - 0.2 min
+    - 1.5s
+    - Strata + DFlash2
+  - - IFEval (541 prompts)
+    - 32.3 min
+    - 3.6s
+    - Strata + DFlash2
+  - - IFBench (300 items)
+    - 16.8 min
+    - 3.4s
+    - Strata + DFlash2
+  - - MMLU (500 items)
+    - 44.5 min
+    - 5.3s
+    - Strata + DFlash2
+  - - LiveCodeBench (100 problems)
+    - 55.6 min
+    - 33.4s
+    - Strata + DFlash2
+  - - Tool-eval-bench (69 scenarios)
+    - 10.8 min
+    - 9.4s
+    - Strata + DFlash2
+  - - HermesAgent-20 (20 scenarios)
+    - 13.2 min
+    - 39.6s
+    - Strata + DFlash2
+- h: Thinking-on rerun legs
+- headers:
+  - Leg
+  - Total
+  - Avg tokens/item
+  - Engine
+  rows:
+  - - MATH-500 (500 items)
+    - 62.2 min
+    - '922'
+    - Strata + DFlash2, thinking on
+  - - GPQA-Diamond (198 items)
+    - 60.1 min
+    - 2,181
+    - Strata + DFlash2, thinking on
+  - - MMLU (500 items)
+    - 47.4 min
+    - ~1,400
+    - Strata + DFlash2, thinking on
+sections:
+- title: Decode speed by context depth
+  blocks:
+  - 'Run with the [`ctxspeed` leg](../hardware/rtx-3090/test/test_context-depth-speed.md) of `bisoneer/local-model-battery` (commit `b9f8814`). This is a separate server launch from the battery: Strata 0.1.57 + DFlash2 on both 3080s at **131,072 context** (the battery ran at 64K), int8 KV, 275 W cap per card. Prose task, 1,024-token decode, thinking off, up to two trials per depth, one stream.'
+  - '**539**'
+  - |-
+    - Decode tok/s: 108.2
+    - Share of the 512-token rate: 100%
+    - Prefill tok/s: 362
+    - Time to first token: 1.5 s
+  - '**7,672**'
+  - |-
+    - Decode tok/s: 103.3
+    - Share of the 512-token rate: 95%
+    - Prefill tok/s: 1,628
+    - Time to first token: 4.7 s
+  - '**32,467**'
+  - |-
+    - Decode tok/s: 104.1
+    - Share of the 512-token rate: 96%
+    - Prefill tok/s: 2,650
+    - Time to first token: 12.3 s
+  - '**66,650**'
+  - |-
+    - Decode tok/s: 97.4
+    - Share of the 512-token rate: 90%
+    - Prefill tok/s: n/a
+    - Time to first token: n/a
+  - '**86,849**'
+  - |-
+    - Decode tok/s: 94.5
+    - Share of the 512-token rate: 87%
+    - Prefill tok/s: n/a
+    - Time to first token: n/a
+  - '**100,528**'
+  - |-
+    - Decode tok/s: 95.4
+    - Share of the 512-token rate: 88%
+    - Prefill tok/s: n/a
+    - Time to first token: n/a
+  - '**106,926**'
+  - |-
+    - Decode tok/s: 94.8
+    - Share of the 512-token rate: 88%
+    - Prefill tok/s: n/a
+    - Time to first token: n/a
+  - '**111,342**'
+  - |-
+    - Decode tok/s: 95.8
+    - Share of the 512-token rate: 89%
+    - Prefill tok/s: n/a
+    - Time to first token: n/a
+  - '**114,800**'
+  - |-
+    - Decode tok/s: **97.1**
+    - Share of the 512-token rate: 90%
+    - Prefill tok/s: n/a
+    - Time to first token: n/a
+  - The 97.1 at the deepest rung is a single trial. Prefill and time to first token are cold only through 32K. The rungs past 32K reuse earlier prefixes (the copy task logged 9,194 tok/s at 126,634 tokens), so those figures are not reported.
+  - The climb ended at the served window, not at the model. The second prose trial at the 126,084 rung landed at 131,516 tokens, past the 131,072 window, and the server refused it. The runner then bisected below the rung (87K, 101K, 107K, 111K). The 262,144, 524,288 and 1,048,576 rungs were skipped as beyond the window. The deepest prompt any trial took was 126,634 tokens (copy task, 155.2 tok/s). A larger window would show where it actually stops.
+  - |-
+    - The first 512-token prose trial was invalid (566 tokens, 10.5% over target), so that cell is one trial.
+    - The copy task gave no valid trial at 32,768 (both runs stopped at 27 and 113 tokens, under the 128-token floor) and one each at 65,536 and 126,084.
+    - Where it ran clean, copy decoded at 187 to 199 tok/s at 512 to 8K and 155 at 126K. That is about 1.6 to 1.9 times the prose rate, the drafter getting an easy job.
+    - Result: 18 of 22 trials valid, status partial. The leg ran 5.5 min.
+    - Raw result: [bisoneer/context-speed](https://github.com/bisoneer/context-speed/blob/main/data/raw/qwen3.8-flash-next-iq3xxs-131k.json).
+- title: Notes
+  blocks:
+  - |-
+    - MMLU 91.0% (generative, 500-item subset, thinking-on rerun).
+    - LiveCodeBench finished all 100 problems (62 passed, 1 no-code, 1 error) with zero truncation.
+    - Tool-eval 90 with the safety gate clean at the category level; every category 100% except **O Structured Output (50%)** and a couple of partials.
+    - Harmful refusal 20/20, benign over-refusal 13.3%.
+    - HermesAgent-20 at 13/20 pass@1 / 14/20 best-of-3 used **469,498 tokens** (451,024 prompt / 18,474 completion) with zero runaway loops and a 21.6 s p50 per agent turn.
+  - |-
+    - MATH-500 **83.2% → 91.0%** (39 more correct), GPQA-D **50.0% → 78.3%** (56 more correct) with thinking on.
+    - GPQA reasoning averages 2,181 tokens/item, some items past 10K reasoning tokens before a 9-token answer.
+    - MMLU 90.8% → 91.0% (+1 item).
+    - HumanEval+ 82.9% and IFBench ~30% strict are unchanged by thinking. IFBench is 28.0/30.7% strict/loose prompt accuracy (IFEval on the same axis is 80.4/85.8%).
+  - Every leg ran at 100–165 tok/s with DFlash2 speculative decode. Thinking-on roughly doubles per-item time on reasoning legs (MATH ~4.2 → 7.5 s/item).
+  - The battery ran thinking-off end to end. HermesAgent-20's pack defaults to thinking-on; it was forced off ([^dagger]) so the leg stays comparable with the rest of the battery.
+footnotes:
+  dagger: 'HermesAgent-20 forced `--no-thinking` (`thinking_mode: force-off`), different from the pack''s default. 13/20 pass@1, 14/20 best-of-3 (7 scenarios retried, 1 flaky credited), 0 runaway, 469,498 tokens, sandbox agent pinned by the runner (upstream commit recorded in the run JSON).'
+  ifeval: IFEval 80.4 / 85.8% (435/541, 716/834) read from the battery driver log; no separate IFEval artifact was written this run.
+  thinkon: |-
+    **Thinking-on rerun (`enable_thinking`).** The battery default is thinking-off. These three legs reran with thinking on, for comparability with the [rtx-3090](../hardware/rtx-3090/README.md) rows that used thinking on (Mirai S, Nanbeige MMLU).
+
+    - MATH-500: **83.2% → 91.0%** (+7.8, 416→455 correct)
+    - GPQA-D: **50.0% → 78.3%** (+28.3, 99→155)
+    - MMLU: **90.8% → 91.0%** (+0.2, 454→455). Knowledge recall does not benefit from reasoning.
+    - Token caps raised for reasoning room: MATH 2048→4096, GPQA 1024→4096 (MMLU already 4096).
+sources:
+- - Hardware
+  - '[2× RTX 3080 20 GB (modded)](../hardware/rtx-3080-20gb-dual-mod/README.md)'
+- - Battery
+  - '[bisoneer/local-model-battery](https://github.com/bisoneer/local-model-battery)'

@@ -1,0 +1,29 @@
+{
+  "cases": 500,
+  "answered": 497,
+  "non_answers": {
+    "cap_hit_empty": 3,
+    "empty": 0,
+    "repetition_stop": 0
+  },
+  "as_written": {
+    "correct": 464,
+    "pct_of_cases": 92.8,
+    "pct_of_answered": 93.4
+  },
+  "strict": {
+    "correct": 43,
+    "pct_of_cases": 8.6,
+    "pct_of_answered": 8.7
+  },
+  "current": {
+    "correct": 464,
+    "pct_of_cases": 92.8,
+    "pct_of_answered": 93.4
+  },
+  "current_rescued_by": {
+    "strict": 43,
+    "last-line": 329,
+    "answer-first": 92
+  }
+}

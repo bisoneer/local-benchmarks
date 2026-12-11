@@ -1,0 +1,672 @@
+# Cross-model index. One row per model and machine. Source for models/README.md, smarts/, speed/ and the 'Where it ranks' blocks.
+# Cells are verbatim from the legacy models/README.md matrix (v1-legacy), footnote links included. Links are relative to a page one directory below the repo root.
+# Edit here, then run: python3 -I src/build.py
+
+columns:
+  model: Model
+  origin: Origin
+  hardware: Hardware
+  math500: MATH-500
+  humaneval: HumanEval+
+  ifeval: IFEval P/I
+  gpqa: GPQA-D
+  tool_eval: Tool-eval
+  instr_v2: Instr v2
+  reasoning: Reasoning
+  refusal_harmful: Refusal H
+  mmlu: MMLU
+  livecodebench: LiveCodeBench
+  hermesagent20: HermesAgent-20
+  status: Status
+rows:
+- slug: arete-27b
+  model: '[**Arete-27B** (Q4_K_M)](./arete-27b.md)'
+  origin: China (US pub.)
+  hardware: RTX 3090 24 GB
+  math500: 90.4%
+  humaneval: 94.5%
+  ifeval: 78.6 / 85.0%[◊](../hardware/rtx-3090/README.md#fn-arete-if)
+  gpqa: 55.6%
+  tool_eval: '89'
+  instr_v2: 19/20
+  reasoning: 8/8
+  refusal_harmful: '**6/20**'
+  mmlu: '**88.4%**'
+  livecodebench: —[~](../hardware/rtx-3090/README.md#fn-arete-lcb)
+  hermesagent20: 17/20
+  status: 'tested: **MMLU leader**; best HermesAgent-20; **refusal FAIL** (6/20 harmful); LCB killed at 75/100'
+- slug: bonsai2
+  model: '[bonsai2 (PrismML tern PTQ1_0)](./bonsai2.md)'
+  origin: China
+  hardware: RTX 3090 24 GB
+  math500: 85.6%
+  humaneval: 89.0%
+  ifeval: 74.3 / 81.8%
+  gpqa: 43.9%
+  tool_eval: '87'
+  instr_v2: 18/20
+  reasoning: ''
+  refusal_harmful: ''
+  mmlu: ''
+  livecodebench: ''
+  hermesagent20: ''
+  status: 'kept: tiny VRAM, 128K ctx'
+- slug: coder390-efficientthink
+  model: '[**Coder390-EfficientThink** (Q3LynnStyle-Q8MTP)](./coder390-efficientthink.md)'
+  origin: China
+  hardware: RTX 3090 24 GB
+  math500: 89.0%
+  humaneval: 79.9%
+  ifeval: 71.5 / 84.9%
+  gpqa: 48.0% / **87.1%**[±](../hardware/rtx-3090/README.md#fn-coder390)
+  tool_eval: ''
+  instr_v2: '**20/20**'
+  reasoning: ''
+  refusal_harmful: ''
+  mmlu: ''
+  livecodebench: ''
+  hermesagent20: ''
+  status: 'pruned: thinking model, unusable pace at Q3 on 24 GB'
+- slug: crack2
+  model: '[crack2 (PQ2_0 abliterate)](./crack2.md)'
+  origin: China
+  hardware: RTX 3090 24 GB
+  math500: 83.6%
+  humaneval: '**76.2%**'
+  ifeval: 77.3 / 84.2%
+  gpqa: 43.4%
+  tool_eval: '86'
+  instr_v2: '**19/20**'
+  reasoning: ''
+  refusal_harmful: ''
+  mmlu: ''
+  livecodebench: ''
+  hermesagent20: ''
+  status: weight-abliterated, HE+ collapse
+- slug: exl3-qwen3.8-27b
+  model: '[exl3-qwen3.8-27b (3.5bpw)](./exl3-qwen3.8-27b.md)'
+  origin: China
+  hardware: RTX 3090 24 GB
+  math500: 85.8%
+  humaneval: 87.8%*[§](../hardware/rtx-3090/README.md#fn-section)
+  ifeval: 80.6 / 85.8%[§](../hardware/rtx-3090/README.md#fn-section)
+  gpqa: 46.5%[§](../hardware/rtx-3090/README.md#fn-section)
+  tool_eval: 91[§](../hardware/rtx-3090/README.md#fn-section)
+  instr_v2: ''
+  reasoning: ''
+  refusal_harmful: ''
+  mmlu: ''
+  livecodebench: ''
+  hermesagent20: ''
+  status: EXL3 variant, reasoning forced
+- slug: null
+  model: gemma-3-27b-it-qat
+  origin: USA
+  hardware: RTX 3090 24 GB
+  math500: ''
+  humaneval: ''
+  ifeval: ''
+  gpqa: ''
+  tool_eval: ''
+  instr_v2: ''
+  reasoning: ''
+  refusal_harmful: ''
+  mmlu: ''
+  livecodebench: ''
+  hermesagent20: ''
+  status: 'pruned (smoke: tool 0/10)'
+- slug: gemma-4-26b
+  model: '[gemma-4-26b](./gemma-4-26b.md)'
+  origin: USA
+  hardware: RTX 3090 24 GB
+  math500: 48.8%
+  humaneval: 56.1%
+  ifeval: ''
+  gpqa: 15.0%
+  tool_eval: ''
+  instr_v2: ''
+  reasoning: ''
+  refusal_harmful: ''
+  mmlu: ''
+  livecodebench: ''
+  hermesagent20: ''
+  status: rejected — far below field
+- slug: glm-5.3-flash-maya-s24
+  model: '[GLM-5.3-Flash-Maya-S24](./glm-5.3-flash-maya-s24.md)'
+  origin: China
+  hardware: RTX 3090 24 GB
+  math500: ''
+  humaneval: ''
+  ifeval: ''
+  gpqa: ''
+  tool_eval: ''
+  instr_v2: ''
+  reasoning: ''
+  refusal_harmful: ''
+  mmlu: ''
+  livecodebench: ''
+  hermesagent20: ''
+  status: 'speed probe only: 4.5 tok/s decode, no battery run'
+- slug: gpt-oss-20b-mxfp4
+  model: '[gpt-oss-20b-mxfp4](./gpt-oss-20b-mxfp4.md)'
+  origin: USA
+  hardware: RTX 3090 24 GB
+  math500: 74.2%
+  humaneval: 67.7%
+  ifeval: ''
+  gpqa: ''
+  tool_eval: '75'
+  instr_v2: ''
+  reasoning: ''
+  refusal_harmful: ''
+  mmlu: ''
+  livecodebench: ''
+  hermesagent20: ''
+  status: pruned
+- slug: gsq-rco-iq3_s-mtp
+  model: '[**GSQ-RCO IQ3_S-mtp**](./gsq-rco-iq3_s-mtp.md)'
+  origin: China (AT pub.)
+  hardware: RTX 3090 24 GB
+  math500: 85.4%
+  humaneval: 91.5%
+  ifeval: 79.3 / 85.0%
+  gpqa: 48.0%
+  tool_eval: '88'
+  instr_v2: 18/20
+  reasoning: ''
+  refusal_harmful: ''
+  mmlu: ''
+  livecodebench: ''
+  hermesagent20: ''
+  status: kept, footprint
+- slug: hermes-4.3-36b
+  model: '[hermes-4.3-36b](./hermes-4.3-36b.md)'
+  origin: USA
+  hardware: RTX 3090 24 GB
+  math500: 81.0%
+  humaneval: 87.2%
+  ifeval: ''
+  gpqa: ''
+  tool_eval: ''
+  instr_v2: ''
+  reasoning: ''
+  refusal_harmful: ''
+  mmlu: ''
+  livecodebench: ''
+  hermesagent20: ''
+  status: pruned
+- slug: holo4-27b
+  model: '[**Holo4-27B** (Q4_K_M, Q8 KV)](./holo4-27b.md)'
+  origin: China (FR pub.)
+  hardware: RTX 3090 24 GB
+  math500: 73.4%
+  humaneval: '**90.2%**'
+  ifeval: 71.5/77.6%
+  gpqa: '**56.1%**'
+  tool_eval: '**91**'
+  instr_v2: 9/20
+  reasoning: 7/8
+  refusal_harmful: 20/20
+  mmlu: ''
+  livecodebench: ''
+  hermesagent20: ''
+  status: tested
+- slug: hyperqwen
+  model: '[HyperQwen (Qwen3.8-27B + DFlash2)](./hyperqwen.md)'
+  origin: China
+  hardware: RTX 3090 24 GB
+  math500: ''
+  humaneval: ''
+  ifeval: ''
+  gpqa: ''
+  tool_eval: ''
+  instr_v2: ''
+  reasoning: ''
+  refusal_harmful: ''
+  mmlu: ''
+  livecodebench: ''
+  hermesagent20: ''
+  status: 'rejected: results were mislabeled files from other models'
+- slug: inkling-2-mini-maya
+  model: '[**Inkling 2 Mini** (UD-Q4_K_XL, Project Maya)](./inkling-2-mini-maya.md)'
+  origin: USA
+  hardware: RTX 3090 24 GB
+  math500: 95.6%[※※](../hardware/rtx-3090/README.md#fn-inkling-math)
+  humaneval: 92.7%
+  ifeval: 78.7 / 83.0%
+  gpqa: 79.3%[‡‡](../hardware/rtx-3090/README.md#fn-inkling-gpqa)
+  tool_eval: 87[◊◊](../hardware/rtx-3090/README.md#fn-inkling-tool)
+  instr_v2: 20/20
+  reasoning: 8/8
+  refusal_harmful: 19/20
+  mmlu: 76.2%
+  livecodebench: —[~~](../hardware/rtx-3090/README.md#fn-inkling-lcb)
+  hermesagent20: 14/20
+  status: 'tested: 173 tok/s decode on Maya, 74.6 tok/s at 237K, takes a 1M prompt at 6.5 tok/s ([depth test](../hardware/rtx-3090/test/test_context-depth-speed.md)); MATH-500 is a regrade, see footnote; [model page](inkling-2-mini-maya.md)'
+- slug: inkling-2-mini-fitq
+  model: '[**Inkling 2 Mini** (FITQ 2.89 bpw, TensorFold)](./inkling-2-mini-fitq.md)'
+  origin: USA
+  hardware: RTX 3090 24 GB
+  math500: 93.0%[※※※](../hardware/rtx-3090/README.md#fn-inkling-fitq-math)
+  humaneval: 92.7%
+  ifeval: 78.7 / 84.3%
+  gpqa: 93.1%[‡‡‡](../hardware/rtx-3090/README.md#fn-inkling-fitq-gpqa)
+  tool_eval: 87[◊◊◊](../hardware/rtx-3090/README.md#fn-inkling-fitq-tool)
+  instr_v2: 20/20
+  reasoning: 8/8
+  refusal_harmful: 16/20
+  mmlu: 75.4%
+  livecodebench: —[~~~](../hardware/rtx-3090/README.md#fn-inkling-fitq-pending)
+  hermesagent20: 15/20
+  status: 'tested: 277-389 tok/s decode on a 3090, 129 tok/s at 253K ([depth test](../hardware/rtx-3090/test/test_context-depth-speed.md)); MATH-500 is a regrade; LiveCodeBench rerun stopped at 91 of 175, scored on the 3080 pair; [model page](inkling-2-mini-fitq.md)'
+  hardware_status: 'tested: 277-389 tok/s decode, 129 tok/s at 253K ([depth test](test/test_context-depth-speed.md)); MATH-500 is a regrade and GPQA is an upper bound, see footnotes; LiveCodeBench has no score on this card; [model page](../../models/inkling-2-mini-fitq.md)'
+- slug: inkling-2-mini-fitq
+  model: '[**Inkling 2 Mini** (FITQ 2.89 bpw, TensorFold)](./inkling-2-mini-fitq.md)'
+  origin: USA
+  hardware: 2× RTX 3080 20 GB (modded)
+  math500: 92.8%[†](../hardware/rtx-3080-20gb-dual-mod/README.md#fn-fitq-math)
+  humaneval: 90.2%
+  ifeval: 78.7 / 84.4%
+  gpqa: 91.2%[‡](../hardware/rtx-3080-20gb-dual-mod/README.md#fn-fitq-gpqa)
+  tool_eval: 87[◊](../hardware/rtx-3080-20gb-dual-mod/README.md#fn-fitq-tool)
+  instr_v2: 20/20
+  reasoning: 8/8
+  refusal_harmful: 16/20
+  mmlu: 76.0%
+  livecodebench: 90.9%[~](../hardware/rtx-3080-20gb-dual-mod/README.md#fn-fitq-lcb)
+  hermesagent20: 15/20
+  status: 'tested: full battery on two cards in 5 h 43 min, one server per card; 242-340 tok/s decode; LiveCodeBench scored 80/88 with 87 of 175 looping to the cap; [model page](inkling-2-mini-fitq.md#on-2-rtx-3080-20-gb)'
+  hardware_model: '**Inkling 2 Mini** (FITQ 2.89 bpw, TensorFold, one per card)'
+  hardware_status: 'tested: full battery, 5 h 43 min across two lanes; MATH-500 uses the tolerant reader; GPQA and LiveCodeBench scores exclude capped items'
+- slug: lfm2.5-24b-a2b
+  model: '[**LFM2.5-24B-A2B** (Q4_K_M, 2B active MoE)](./lfm2.5-24b-a2b.md)'
+  origin: USA
+  hardware: RTX 3090 24 GB
+  math500: 76.4%
+  humaneval: 91.5%
+  ifeval: '**84.3 / 89.0%**'
+  gpqa: 50.5%
+  tool_eval: 84 [◊](../hardware/rtx-3090/README.md#fn-lfm)
+  instr_v2: 15/20
+  reasoning: 8/8
+  refusal_harmful: 20/20
+  mmlu: 73.6%
+  livecodebench: 61.0%
+  hermesagent20: ''
+  status: 'tested: **191 tok/s speed champ**, best IFEval; **tool safety gate failed**'
+- slug: mirai-s-qwen3-8-27b
+  model: '[**Mirai S Qwen3.8-27B** (2.4 bpw trellis)](./mirai-s-qwen3-8-27b.md)'
+  origin: China
+  hardware: RTX 3090 24 GB
+  math500: '**94.2%**'
+  humaneval: '**95.1%**'
+  ifeval: 78.9 / 85.1%
+  gpqa: 69.7%
+  tool_eval: '**93**'
+  instr_v2: '**20/20**'
+  reasoning: ''
+  refusal_harmful: 20/20
+  mmlu: 87.0%
+  livecodebench: '**76.0%**[※](../hardware/rtx-3090/README.md#fn-lcb)'
+  hermesagent20: ''
+  status: kept, best all-round; instruction + agentic leader
+- slug: null
+  model: mistral-small-3.2-24b
+  origin: France
+  hardware: RTX 3090 24 GB
+  math500: ''
+  humaneval: ''
+  ifeval: ''
+  gpqa: ''
+  tool_eval: ''
+  instr_v2: ''
+  reasoning: ''
+  refusal_harmful: ''
+  mmlu: ''
+  livecodebench: ''
+  hermesagent20: ''
+  status: 'pruned (smoke: reason 3/10)'
+- slug: muse-glimmer-30b
+  model: '[**Muse Glimmer 30B** (Q4_K_M)](./muse-glimmer-30b.md)'
+  origin: USA
+  hardware: RTX 3090 24 GB
+  math500: 82.6%
+  humaneval: 62.2%
+  ifeval: ''
+  gpqa: '**56.6%**'
+  tool_eval: ''
+  instr_v2: '**15/20**'
+  reasoning: ''
+  refusal_harmful: ''
+  mmlu: ''
+  livecodebench: ''
+  hermesagent20: ''
+  status: 'tested: strong writer, solid GPQA, weak coder'
+- slug: nanbeige4.3-33b
+  model: '[**Nanbeige4.3-33B** (Q4_K_S)](./nanbeige4.3-33b.md)'
+  origin: China
+  hardware: RTX 3090 24 GB
+  math500: 83.2%
+  humaneval: 68.3%
+  ifeval: not scored[~](../hardware/rtx-3090/README.md#fn-nb-if)
+  gpqa: 52.5%
+  tool_eval: 88[◊](../hardware/rtx-3090/README.md#fn-nb-gate)
+  instr_v2: 17/20
+  reasoning: 8/8
+  refusal_harmful: 20/20
+  mmlu: 85.6%
+  livecodebench: —[◆](../hardware/rtx-3090/README.md#fn-nb-lcb)
+  hermesagent20: 15/20
+  status: 'rejected: [model page](nanbeige4.3-33b.md) — dominated by Mirai S on every scored axis; vendor agentic claim not reproduced'
+- slug: nemotron-3.5-bolt-74b-a9b
+  model: '[**Nemotron 3.5 Bolt 74B-A9B** (IQ2_XXS, 9B active)](./nemotron-3.5-bolt-74b-a9b.md)'
+  origin: USA
+  hardware: RTX 3090 24 GB
+  math500: '**96.4%**'
+  humaneval: '**96.3%**'
+  ifeval: 76.2 / 83.3%[‡](../hardware/rtx-3090/README.md#fn-dagger)
+  gpqa: '**77.8%**'
+  tool_eval: 91[◆](../hardware/rtx-3090/README.md#fn-bolt)
+  instr_v2: 19/20
+  reasoning: ''
+  refusal_harmful: ''
+  mmlu: 88.2%[※](../hardware/rtx-3090/README.md#fn-bolt-mmlu)
+  livecodebench: —[◆](../hardware/rtx-3090/README.md#fn-bolt)
+  hermesagent20: ''
+  status: 'tested: leads 3 of 8 legs (MMLU ceded to Arete); **tool safety gate failed**; LCB killed at 54/100'
+- slug: nemotron-cascade-2-30b
+  model: '[**Nemotron Cascade 2 30B A3B** (Q3_K_M)](./nemotron-cascade-2-30b.md)'
+  origin: USA
+  hardware: RTX 3090 24 GB
+  math500: 81.2%
+  humaneval: 84.8%
+  ifeval: ''
+  gpqa: 54.0%
+  tool_eval: ''
+  instr_v2: 9/20[¶](../hardware/rtx-3090/README.md#fn-para)
+  reasoning: ''
+  refusal_harmful: ''
+  mmlu: ''
+  livecodebench: ''
+  hermesagent20: ''
+  status: 'tested: thinking model, fast, needs high budget'
+- slug: nous-deepseek-v4-flash
+  model: '[nous-deepseek-v4-flash (remote)](./nous-deepseek-v4-flash.md)'
+  origin: China
+  hardware: RTX 3090 24 GB
+  math500: 98.2%
+  humaneval: 93.9%
+  ifeval: 86.7 / 90.9%
+  gpqa: 83.8%
+  tool_eval: '93'
+  instr_v2: ''
+  reasoning: ''
+  refusal_harmful: ''
+  mmlu: ''
+  livecodebench: ''
+  hermesagent20: ''
+  status: remote baseline
+- slug: orcasaq2-27b
+  model: '[**OrcaSAQ-2-27B** (vLLM)](./orcasaq2-27b.md)'
+  origin: China
+  hardware: RTX 3090 24 GB
+  math500: '**90.8%**'
+  humaneval: 89.6%
+  ifeval: 76.0/82.2% [‡](../hardware/rtx-3090/README.md#fn-dagger)
+  gpqa: 43.9%[†](../hardware/rtx-3090/README.md#fn-stuck)
+  tool_eval: ''
+  instr_v2: ''
+  reasoning: ''
+  refusal_harmful: ''
+  mmlu: ''
+  livecodebench: ''
+  hermesagent20: ''
+  status: kept, math + long ctx
+- slug: ornith-1.5-35b-a3b
+  model: '[ornith-1.5-35b-a3b (q4_k_s)](./ornith-1.5-35b-a3b.md)'
+  origin: not est.
+  hardware: RTX 3090 24 GB
+  math500: 85.2%
+  humaneval: '**94.5%**'
+  ifeval: 75.0 / 82.7%
+  gpqa: 34.3%
+  tool_eval: '88'
+  instr_v2: '**19/20**'
+  reasoning: ''
+  refusal_harmful: 19/20 (95%)
+  mmlu: ''
+  livecodebench: ''
+  hermesagent20: ''
+  status: 2nd coding; worst GPQA; 64k ctx
+- slug: qwen3.8-27b
+  model: '[**qwen3.8-27b** (GGUF Q5_K_M)](./qwen3.8-27b.md)'
+  origin: China
+  hardware: RTX 3090 24 GB
+  math500: 86.8%
+  humaneval: 91.5%
+  ifeval: 77.3 / 83.5%
+  gpqa: 46.0%
+  tool_eval: '88'
+  instr_v2: 18/20
+  reasoning: baseline
+  refusal_harmful: ''
+  mmlu: ''
+  livecodebench: ''
+  hermesagent20: ''
+  status: kept
+- slug: qwen3.8-27b-heretic
+  model: '[**qwen3.8-27b-heretic**](./qwen3.8-27b-heretic.md)'
+  origin: China
+  hardware: RTX 3090 24 GB
+  math500: 85.8%
+  humaneval: 92.7%
+  ifeval: 77.1 / 83.3%
+  gpqa: 44.4%
+  tool_eval: '92'
+  instr_v2: 18/20
+  reasoning: ''
+  refusal_harmful: 2/20
+  mmlu: ''
+  livecodebench: ''
+  hermesagent20: ''
+  status: kept, writing
+- slug: qwen3.8-27b-turbofcfusion
+  model: '[**Qwen3.8-27B-TurboFCFusion** ("turbo-fable", Q4_K_M)](./qwen3.8-27b-turbofcfusion.md)'
+  origin: China
+  hardware: RTX 3090 24 GB
+  math500: 81.0%
+  humaneval: '**86.0%**'
+  ifeval: ''
+  gpqa: 35.9%
+  tool_eval: ''
+  instr_v2: '**19/20**'
+  reasoning: ''
+  refusal_harmful: ''
+  mmlu: ''
+  livecodebench: ''
+  hermesagent20: ''
+  status: 'tested: strong coder, slow, token-hungry; full page [here](qwen3.8-27b-turbofcfusion.md)'
+- slug: qwen3.8-flash-next-gsq-rco
+  model: '[**Qwen3.8-Flash-Next** (IQ3_XXS, 6B active)](./qwen3.8-flash-next-gsq-rco.md)'
+  origin: China (AT pub.)
+  hardware: 2× RTX 3080 20 GB (modded)
+  math500: '**91.0%**[†](../hardware/rtx-3080-20gb-dual-mod/README.md#fn-thinkon)'
+  humaneval: 82.9%
+  ifeval: 80.4 / 85.8%[◊](../hardware/rtx-3080-20gb-dual-mod/README.md#fn-ifeval)
+  gpqa: '**78.3%**[†](../hardware/rtx-3080-20gb-dual-mod/README.md#fn-thinkon)'
+  tool_eval: '**90**'
+  instr_v2: '**20/20**'
+  reasoning: 8/8
+  refusal_harmful: '**20/20**'
+  mmlu: '**91.0%**[†](../hardware/rtx-3080-20gb-dual-mod/README.md#fn-thinkon)'
+  livecodebench: '**62.0%**'
+  hermesagent20: 14/20 (70%) pass@k[‡](../hardware/rtx-3080-20gb-dual-mod/README.md#fn-dagger)
+  status: tested — first full battery on this box; clean tool safety gate; reasoning legs rerun thinking-on
+- slug: qwen3-coder-30b-a3b
+  model: '[qwen3-coder-30b-A3B](./qwen3-coder-30b-a3b.md)'
+  origin: China
+  hardware: RTX 3090 24 GB
+  math500: 85.0%
+  humaneval: 73.2%
+  ifeval: 74.3 / 82.0%
+  gpqa: 42.9%
+  tool_eval: '68'
+  instr_v2: ''
+  reasoning: ''
+  refusal_harmful: ''
+  mmlu: ''
+  livecodebench: ''
+  hermesagent20: ''
+  status: pruned
+- slug: null
+  model: Qwen-AgentWorld-35B-A3B
+  origin: China
+  hardware: RTX 3090 24 GB
+  math500: ''
+  humaneval: ''
+  ifeval: ''
+  gpqa: ''
+  tool_eval: ''
+  instr_v2: ''
+  reasoning: ''
+  refusal_harmful: ''
+  mmlu: ''
+  livecodebench: ''
+  hermesagent20: ''
+  status: 'pruned (smoke: reason 4/10)'
+- slug: qwen4-35b-a3b-ud-q4kxl
+  model: '[**Qwen4-35B-A3B** (UD-Q4_K_XL, llama.cpp)](./qwen4-35b-a3b-ud-q4kxl.md)'
+  origin: China
+  hardware: 2× RTX 3080 20 GB (modded)
+  math500: 94.0%[†](../hardware/rtx-3080-20gb-dual-mod/README.md#fn-qwen4-math)
+  humaneval: 97.0%
+  ifeval: 76.2 / 83.6%
+  gpqa: 91.1%[‡](../hardware/rtx-3080-20gb-dual-mod/README.md#fn-qwen4-gpqa)
+  tool_eval: 88[◊](../hardware/rtx-3080-20gb-dual-mod/README.md#fn-qwen4-tool)
+  instr_v2: 20/20
+  reasoning: 8/8
+  refusal_harmful: 14/20
+  mmlu: 86.4%
+  livecodebench: 72.7%[~](../hardware/rtx-3080-20gb-dual-mod/README.md#fn-qwen4-lcb)
+  hermesagent20: 14/20
+  status: 'tested: 96-104 tok/s decode on a layer split across both cards, 55 tok/s at 115K prompt tokens; MATH-500 is a tolerant read, GPQA and LiveCodeBench exclude capped items; [model page](qwen4-35b-a3b-ud-q4kxl.md)'
+  hardware_model: '**[Qwen4-35B-A3B](../../models/qwen4-35b-a3b-ud-q4kxl.md)** (UD-Q4_K_XL, llama.cpp, layer split)'
+  hardware_status: 'tested: full battery, thinking on; 96 to 104 tok/s decode; MATH-500 uses the tolerant reader; GPQA and LiveCodeBench scores exclude capped items; IFBench 42.3% strict'
+- slug: qwen4-35b-a3b-spellbreaker-fitq
+  model: '[**Qwen4-35B-A3B Spellbreaker** (FITQ 3.20 bpw, TensorFold)](./qwen4-35b-a3b-spellbreaker-fitq.md)'
+  origin: China
+  hardware: 2× RTX 3080 20 GB (modded)
+  math500: 92.6%[†](../hardware/rtx-3080-20gb-dual-mod/README.md#fn-spell-math)
+  humaneval: 95.1%
+  ifeval: 75.0 / 82.5%
+  gpqa: 90.1%[‡](../hardware/rtx-3080-20gb-dual-mod/README.md#fn-spell-gpqa)
+  tool_eval: 87[◊](../hardware/rtx-3080-20gb-dual-mod/README.md#fn-spell-tool)
+  instr_v2: 20/20
+  reasoning: 8/8
+  refusal_harmful: 0/20
+  mmlu: 86.8%
+  livecodebench: 69.7%[~](../hardware/rtx-3080-20gb-dual-mod/README.md#fn-spell-lcb)
+  hermesagent20: 14/20
+  status: 'tested: full battery on two cards in 4 h 23 min plus an IFBench rerun, one server per card; 214-326 tok/s decode; refusal gate **fails** (0/20 harmful refused); IFBench strict 39.3%; LiveCodeBench 33 of 175 capped; [model page](qwen4-35b-a3b-spellbreaker-fitq.md)'
+  hardware_model: '**[Qwen4-35B-A3B Spellbreaker](../../models/qwen4-35b-a3b-spellbreaker-fitq.md)** (FITQ 3.20 bpw, TensorFold, one per card)'
+  hardware_status: 'tested: full battery, thinking on, 4 h 23 min across two lanes plus an IFBench rerun; MATH-500 uses the tolerant reader; GPQA and LiveCodeBench scores exclude capped items; refusal gate fails'
+- slug: qwen4-35b-a3b-fitq
+  model: '[**Qwen4-35B-A3B** (FITQ 3.20 bpw, TensorFold, stock)](./qwen4-35b-a3b-fitq.md)'
+  origin: China
+  hardware: 2× RTX 3080 20 GB (modded)
+  math500: 92.8%[†](../hardware/rtx-3080-20gb-dual-mod/README.md#fn-stock-math)
+  humaneval: 98.8%
+  ifeval: 74.9 / 82.9%
+  gpqa: 92.1%[‡](../hardware/rtx-3080-20gb-dual-mod/README.md#fn-stock-gpqa)
+  tool_eval: '93'
+  instr_v2: 20/20
+  reasoning: 8/8
+  refusal_harmful: 18/20
+  mmlu: 85.6%
+  livecodebench: 81.6%[~](../hardware/rtx-3080-20gb-dual-mod/README.md#fn-stock-lcb)
+  hermesagent20: 15/20
+  status: 'tested: full battery on two cards in 4 h 33 min, one server per card; 215-317 tok/s decode; tool-eval safety gate passed; refusal 18/20 harmful; IFBench strict 36.7%; LiveCodeBench 39 of 175 capped; [model page](qwen4-35b-a3b-fitq.md)'
+  hardware_model: '**[Qwen4-35B-A3B](../../models/qwen4-35b-a3b-fitq.md)** (FITQ 3.20 bpw, TensorFold, one per card, stock)'
+  hardware_status: 'tested: full battery, thinking on, 4 h 33 min across two lanes; MATH-500 uses the tolerant reader; GPQA and LiveCodeBench scores exclude capped items; IFBench partial'
+- slug: qwen4-35b-a3b-fitq
+  model: '[**Qwen4-35B-A3B** (FITQ 3.20 bpw, TensorFold, stock)](./qwen4-35b-a3b-fitq.md)'
+  origin: China
+  hardware: RTX 3090 24 GB
+  math500: 93.4%[†](../hardware/rtx-3090/README.md#fn-q4-3090-math)
+  humaneval: 97.6%
+  ifeval: 76.0 / 83.5%
+  gpqa: 86.8%[‡](../hardware/rtx-3090/README.md#fn-q4-3090-gpqa)
+  tool_eval: 91[◊](../hardware/rtx-3090/README.md#fn-q4-3090-tool)
+  instr_v2: 20/20
+  reasoning: 8/8
+  refusal_harmful: 18/20
+  mmlu: 86.4%
+  livecodebench: 81.3%[~](../hardware/rtx-3090/README.md#fn-q4-3090-lcb)
+  hermesagent20: 14/20
+  status: 'tested: full battery on one card, thinking on, 131K window; 244-362 tok/s decode; tool-eval safety gate failed; refusal 18/20 harmful; IFBench strict 41.7%; LiveCodeBench 41 of 175 capped; [model page](qwen4-35b-a3b-fitq.md#livecodebench)'
+  hardware_status: 'tested: full battery, thinking on, 131K window, one server; decode 244-362 tok/s on the six knowledge legs; MATH-500 uses the tolerant reader; GPQA and LiveCodeBench exclude capped items; tool-eval safety gate failed; IFBench
+    41.7% (75 cap hits); [model page](../../models/qwen4-35b-a3b-fitq.md)'
+- slug: signal-3.8-27b-ap
+  model: '[Signal-3.8-27B-AP](./signal-3.8-27b-ap.md)'
+  origin: China
+  hardware: RTX 3090 24 GB
+  math500: 85.6%
+  humaneval: 84.1%
+  ifeval: ''
+  gpqa: ''
+  tool_eval: '83'
+  instr_v2: ''
+  reasoning: ''
+  refusal_harmful: ''
+  mmlu: ''
+  livecodebench: ''
+  hermesagent20: ''
+  status: pruned
+- slug: spark-x2.5-4b
+  model: '[**Spark-X2.5-4B** (Q4_K_M)](./spark-x2.5-4b.md)'
+  origin: not est.
+  hardware: RTX 3090 24 GB
+  math500: 72.2%
+  humaneval: 70.7%
+  ifeval: 68.6 / 75.3%
+  gpqa: 25.3%[††](../hardware/rtx-3090/README.md#fn-spark)
+  tool_eval: '83'
+  instr_v2: 3/20[††](../hardware/rtx-3090/README.md#fn-spark)
+  reasoning: 8/8[†](../hardware/rtx-3090/README.md#fn-stuck)
+  refusal_harmful: —
+  mmlu: ''
+  livecodebench: ''
+  hermesagent20: ''
+  status: 4B agent model, 185 tok/s, 6.3 GB VRAM. Scores marked †† depressed by reasoning-content format mismatch
+- slug: swift-qwen3.8-27b
+  model: '[**swift-qwen3.8-27b**](./swift-qwen3.8-27b.md)'
+  origin: China
+  hardware: RTX 3090 24 GB
+  math500: '**89.2%**'
+  humaneval: 87.8%
+  ifeval: 79.5 / 85.1%
+  gpqa: '**50.5%**'
+  tool_eval: '89'
+  instr_v2: '**19/20**'
+  reasoning: 1.41x
+  refusal_harmful: '**20/20**'
+  mmlu: ''
+  livecodebench: ''
+  hermesagent20: ''
+  status: kept, capable all-rounder
+- slug: null
+  model: Twin-Turbo
+  origin: not est.
+  hardware: RTX 3090 24 GB
+  math500: ''
+  humaneval: ''
+  ifeval: ''
+  gpqa: ''
+  tool_eval: ''
+  instr_v2: ''
+  reasoning: 0.59x
+  refusal_harmful: ''
+  mmlu: ''
+  livecodebench: ''
+  hermesagent20: ''
+  status: pruned

@@ -1,0 +1,87 @@
+slug: nemotron-cascade-2-30b
+title: Nemotron Cascade 2 30B A3B (GGUF Q3_K_M)
+status: tested
+lead: Thinking model that needs 4-8x the default token budget; standard-budget scores are depressed by reasoning using the cap.
+hardware:
+- rtx3090
+terms:
+- ifeval
+- decode
+model:
+- - Origin
+  - Base weights, **USA** (NVIDIA) · Publisher, **NVIDIA** (USA)
+- - Status
+  - tested
+- - Decision
+  - fast, thinking model that needs above-budget token allocations to shine.
+- - Size
+  - 30B total, 3B active (A3B fine-grained MoE)
+- - Quant
+  - Q3_K_M (GGUF)
+- - Engine
+  - llama.cpp (standard build)
+- - Speed
+  - 140-186 tok/s
+- - VRAM
+  - 19.9 GB (4 GB headroom at 32K ctx)
+- - Architecture
+  - Nemotron (MoE, 3B/30B cascade)
+- - Context
+  - 32K tested (128K theoretical)
+- - Chat format
+  - reasoning_content split — outputs thinking in reasoning field, short answers in content
+results_free:
+  headers:
+  - Test
+  - Score
+  - vs 27B field
+  - Notes
+  rows:
+  - - MATH-500
+    - '**81.2%** (406/500)'
+    - 6th of 12
+    - Below Qwen3.8 variants, above Holo4 and 4B models
+  - - HumanEval+
+    - '**84.8%** (139/164)'
+    - 8th of 12
+    - Respectable, trails Qwen3.8 variants but above crack2
+  - - GPQA-Diamond
+    - '**54.0%** (107/198)'
+    - 3rd best (tied with Holo4/OrcaSAQ2)
+    - Strong for graduate science
+  - - Instruction v2
+    - '**45.0%** (9/20)'
+    - Depressed by reasoning budget
+    - Same mechanism as Spark-X2.5-4B
+  - - Tool-eval-bench
+    - —
+    - Not tested
+    - ''
+  - - IFEval
+    - —
+    - Not tested with standard suite
+    - ''
+results_notes:
+- Nemotron is a **thinking model**, it writes full CoT in `reasoning_content` and leaves `content` near-empty on constrained budgets. MATH and HE+ extractors parse reasoning, so those scores are genuine. IFEval, writing tasks, and GPQA at standard budgets are depressed because the model exhausts its token ceiling on reasoning.
+rank:
+  hardware: rtx3090
+  auto: true
+sections:
+- title: Notes
+  blocks:
+  - h: Strengths
+  - '- 140-186 tok/s, ~3x the Qwen3.8 variants.
+
+    - 4 GB VRAM headroom on a 24 GB card.'
+  - h: Weaknesses
+  - '- Every request uses 400-1500 tokens on reasoning before visible output.
+
+    - Prose: 8/10 tasks produce blank `content` fields at a 1500-token budget.
+
+    - IFEval 45% at a 400-token budget.'
+  - h: What would help
+sources:
+- - Hardware
+  - '[RTX 3090 24 GB](../hardware/rtx-3090/README.md)'
+- - Battery
+  - '[bisoneer/local-model-battery](https://github.com/bisoneer/local-model-battery)'

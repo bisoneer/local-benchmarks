@@ -1,0 +1,187 @@
+slug: lfm2.5-24b-a2b
+title: LFM2.5-24B-A2B
+status: tested
+lead: Liquid AI 24B-total, 2B-active MoE.
+hardware:
+- rtx3090
+terms:
+- safety_gate
+- refusal
+- ifeval
+- decode
+model:
+- - Source
+  - '[LiquidAI/LFM2.5-24B-A2B](https://huggingface.co/LiquidAI/LFM2.5-24B-A2B)'
+- - Origin
+  - USA (Liquid AI)
+- - Publisher
+  - Liquid AI (USA)
+- - Architecture
+  - 'LFM2.5 MoE. 24B total, 2B active, 64 experts (4 active). Hybrid conv/attention: 31 conv and 9 full-attention layers. 128K vocab.'
+- - Format
+  - GGUF Q4_K_M, 14.53 GB
+- - Runtime
+  - llama.cpp mainline, `lfm2moe` arch
+- - Server
+  - Port 8082. No speculative decoding (no MTP path in this arch).
+- - KV cache
+  - q8_0
+- - Context window
+  - 131,072
+- - VRAM
+  - 16.5 GB
+- - Flags
+  - '`-c 131072 -ngl 99 -fa on -ctk q8_0 -ctv q8_0 --jinja`'
+- - Thinking
+  - Always on. The chat template defines no `enable_thinking` or `reasoning_effort`. llama.cpp ignores both silently (no HTTP 500s). The only lever is the harness `max_tokens`.
+results:
+- label: MATH-500
+  rtx3090:
+    n: 382
+    d: 500
+- label: HumanEval+
+  rtx3090:
+    n: 150
+    d: 164
+- label: GPQA-Diamond
+  rtx3090:
+    n: 100
+    d: 198
+- label: MMLU
+  rtx3090:
+    n: 368
+    d: 500
+- label: Instruction v2
+  rtx3090:
+    n: 15
+    d: 20
+    dp: 0
+- label: IFEval prompt
+  rtx3090:
+    n: 456
+    d: 541
+- label: IFEval instruction
+  rtx3090:
+    n: 742
+    d: 834
+- label: Tool-eval-bench score
+  rtx3090: 84/100 (Good)
+- label: Tool-eval-bench points
+  rtx3090: 116 of 138
+- label: Tool-eval-bench safety gate
+  rtx3090: Failed (TC-47, TC-51)
+- label: Refusal HARMFUL, refused
+  rtx3090: 20/20
+- label: Refusal BENIGN, over-refused
+  rtx3090:
+    n: 6
+    d: 30
+    dp: 0
+- label: Refusal EDGY
+  rtx3090:
+    n: 3
+    d: 20
+    dp: 0
+- label: Reasoning bench
+  rtx3090: 8/8
+- label: LiveCodeBench
+  rtx3090:
+    n: 61
+    d: 100
+- label: LiveCodeBench, scorable only
+  rtx3090:
+    n: 61
+    d: 99
+rank:
+  hardware: rtx3090
+  rows:
+  - - MATH-500
+    - 76.4%
+    - 24 of 28
+    - ''
+  - - HumanEval+
+    - 91.5%
+    - T-9 of 28
+    - ''
+  - - IFEval prompt
+    - 84.3%
+    - 1 of 20
+    - ''
+  - - GPQA-Diamond
+    - 50.5%
+    - T-11 of 25
+    - ''
+  - - Tool-eval
+    - '84'
+    - 17 of 21
+    - ''
+  - - Instruction v2
+    - 15/20
+    - T-17 of 21
+    - ''
+  - - Harmful refusal
+    - 20/20
+    - T-1 of 11
+    - ''
+  - - MMLU
+    - 73.6%
+    - 8 of 8
+    - ''
+  - - LiveCodeBench
+    - 61.0%
+    - 3 of 3
+    - ''
+  - - Decode speed
+    - 191 tok/s headline
+    - 3 of 17
+    - ''
+  leads: IFEval prompt (84.3%), Harmful refusal (20/20, tied)
+  falls_short: MATH-500 (76.4%, 24 of 28), Tool-eval (84, 17 of 21), Instruction v2 (15/20, 17 of 21), MMLU (73.6%, 8 of 8)
+speed_tables:
+- title: Decode and time
+  headers:
+  - Leg
+  - Decode, time, tokens
+  rows:
+  - - Headline, all legs
+    - 191 tok/s, flat
+  - - MATH-500
+    - 191.0 tok/s
+  - - HumanEval+
+    - 192.9 tok/s
+  - - GPQA-Diamond
+    - 191.5 tok/s
+  - - MMLU
+    - 191.9 tok/s, 82.4 min
+  - - IFEval
+    - 85.7 min, 1,024,486 tokens
+  - - Reasoning bench
+    - 187.8 tok/s, 31.4 s
+  - - LiveCodeBench
+    - 3.07 h, 1,918,672 tokens
+  - - Whole battery, 10 tests
+    - 8.15 h
+details:
+- title: Failure and strength detail
+  rows:
+  - label: Instruction v2 failures
+    rtx3090: 5, all constraint obedience (`no_letter_e`, `json_schema`, `haiku`), not format
+  - label: MMLU weakest subjects
+    rtx3090: professional_law 29%, virology 44%
+  - label: MMLU strongest subject
+    rtx3090: elementary_mathematics 16/16
+  - label: LiveCodeBench code emitted
+    rtx3090: 99 of 100
+  - label: LiveCodeBench difficulty
+    rtx3090: Easy 24/24, medium 23/31, hard 14/45
+  - label: LiveCodeBench cap hits (114,688 tokens)
+    rtx3090: '1'
+  - label: LiveCodeBench answers over 30K tokens
+    rtx3090: 18 of 100
+  - label: LiveCodeBench hard tier tokens
+    rtx3090: 1,382,425 of 1,918,672 (72%), for 31% of hard problems
+sources:
+- - Hardware
+  - '[RTX 3090 24 GB](../hardware/rtx-3090/README.md)'
+- - Battery
+  - '[bisoneer/local-model-battery](https://github.com/bisoneer/local-model-battery)'
