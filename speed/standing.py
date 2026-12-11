@@ -131,6 +131,8 @@ def render(slug, table, speeds, total_speed):
 
 def insert(text, block):
     if START in text:
+        if re.search(r'^## Results on ', text[:text.index(START)], flags=re.M):
+            block = block.replace('\n## Where it ranks', '\n### Where it ranks', 1)
         return re.sub(re.escape(START) + r'.*?' + re.escape(END), lambda m: block, text, flags=re.S)
     lines = text.split('\n')
     heads = [n for n, line in enumerate(lines) if line.startswith('## ')]
