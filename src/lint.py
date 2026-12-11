@@ -28,9 +28,8 @@ def main():
     text = {p: p.read_text(encoding="utf-8") for p in PAGES}
     for p, t in text.items():
         rel = p.relative_to(ROOT)
-        nocode = re.sub(r"```.*?```", lambda m: re.sub(r"[^\n]", " ", m.group(0)), t, flags=re.S)
         for name, rx in RULES:
-            for m in rx.finditer(nocode if name == "storage detail" else t):
+            for m in rx.finditer(t):
                 if name == "malformed link" and "](" in t[max(0, m.start() - 1):m.end()]:
                     continue
                 line = t.count("\n", 0, m.start()) + 1

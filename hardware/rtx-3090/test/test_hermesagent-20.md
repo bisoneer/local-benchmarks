@@ -82,7 +82,7 @@ Prerequisites on Badger-001, already satisfied:
 
 ```bash
 # benchlocal-cli with the sandbox extra
-/mnt/data/benchmark-venv/bin/benchlocal-cli --version
+$VENV/bin/benchlocal-cli --version
 # sandbox image, Hermes agent baked at commit 44cdf55
 docker images benchlocal-sandbox-hermes:latest
 ```
@@ -92,7 +92,7 @@ Run against any OpenAI-compatible endpoint:
 ```bash
 curl -X POST http://127.0.0.1:8188/free -d '{"unload_models":true,"free_memory":true}'
 
-/mnt/data/benchmark-venv/bin/benchlocal-cli run \
+$VENV/bin/benchlocal-cli run \
   --pack hermesagent-20 --enable-sandboxed-packs \
   --endpoint http://127.0.0.1:11434/v1 --model <model-id> \
   --timeout-per-case 600 --incremental \

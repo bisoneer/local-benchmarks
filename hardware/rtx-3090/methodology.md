@@ -200,7 +200,7 @@ Some architectures (`muse_glimmer`, others with per-layer gating or custom atten
 The Hermes agent runtime injects its own Python site-packages before the benchmark venv's. When the benchmark venv uses Python 3.12 and Hermes uses 3.14, the 3.14 numpy C extensions cause `ModuleNotFoundError` or `ImportError` under 3.12. The fix:
 
 ```bash
-PYTHONPATH= /mnt/data/benchmark-venv/bin/python bench_gpqa.py ...
+PYTHONPATH= $VENV/bin/python bench_gpqa.py ...
 ```
 
 Clearing `PYTHONPATH` before invoking the benchmark venv python is mandatory for any script that imports numpy, datasets, or other C-extension-heavy packages.
@@ -210,7 +210,7 @@ Clearing `PYTHONPATH` before invoking the benchmark venv python is mandatory for
 Hermes restarts (from updates, context compaction, error recovery) send SIGHUP/SIGTERM to child processes. A benchmark running for 6 hours can't be a child of the agent's shell session. **All long-running battery processes must use `setsid`:**
 
 ```bash
-PYTHONPATH= setsid /mnt/data/benchmark-venv/bin/python bench_full.py --model x --out /mnt/data/benchmark-results
+PYTHONPATH= setsid $VENV/bin/python bench_full.py --model x --out $OUT
 ```
 
 `setsid` creates a new session group, isolating the process from the agent's SIGHUP propagation. Without it, Hermes restarts kill the benchmark silently.
