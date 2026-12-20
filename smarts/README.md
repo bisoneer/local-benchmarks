@@ -113,7 +113,7 @@ MMLU, the broad multiple-choice knowledge suite.
 
 ## Science (top: GPQA-D)
 
-GPQA-Diamond, graduate-level science. Inkling rows are upper bounds (cap hits).
+GPQA-Diamond, graduate-level science. Inkling rows and the Muse-Glimmer 1.5 row are upper bounds (cap hits). Muse-Glimmer 1.5 scores the 154 of 198 items that returned an answer, and 44 hit the cap (144/198 = 72.7% if those count wrong).
 
 | # | Model | Score | Hardware, build, speed |
 |---|---|---|---|
@@ -239,7 +239,7 @@ HermesAgent-20, live agent tasks through a real harness.
 
 ## LiveCodeBench (top: LiveCodeBench)
 
-LiveCodeBench pass@1, on unbounded-reasoning runs. The Inkling 2 Mini row is an upper bound: it scores the 88 of 175 problems that produced code, and 87 hit the token cap with no code (80/175 = 45.7% if those count wrong).
+LiveCodeBench pass@1, on unbounded-reasoning runs. The Inkling 2 Mini row is an upper bound: it scores the 88 of 175 problems that produced code, and 87 hit the token cap with no code (80/175 = 45.7% if those count wrong). The Muse-Glimmer 1.5 row is also scored-only: 153 of the 172 problems that returned code, 3 hit the cap with no code (153/175 = 87.4% if those count wrong).
 
 | # | Model | Score | Hardware, build, speed |
 |---|---|---|---|

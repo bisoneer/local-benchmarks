@@ -45,11 +45,11 @@ CATEGORIES = [
     ("Coding",       "HumanEval+",    4,  "%",  "Pass@1 on HumanEval+, the code completion benchmark."),
     ("Math",         "MATH-500",      3,  "%",  "MATH-500, pass@1. Inkling 2 Mini rows are a tolerant regrade of saved outputs. The Muse-Glimmer 1.5 row is scored by the tolerant reader."),
     ("Knowledge",    "MMLU",         11,  "%",  "MMLU, the broad multiple-choice knowledge suite."),
-    ("Science",      "GPQA-D",        6,  "%",  "GPQA-Diamond, graduate-level science. Inkling rows are upper bounds (cap hits)."),
+    ("Science",      "GPQA-D",        6,  "%",  "GPQA-Diamond, graduate-level science. Inkling rows and the Muse-Glimmer 1.5 row are upper bounds (cap hits). Muse-Glimmer 1.5 scores the 154 of 198 items that returned an answer, and 44 hit the cap (144/198 = 72.7% if those count wrong)."),
     ("Instruction",  "IFEval P/I",    5,  "%",  "IFEval prompt/instruction. The prompt figure is ranked."),
     ("Tool use",     "Tool-eval",     7,  "",   "tool-eval-bench, includes a safety gate."),
     ("Agentic",      "HermesAgent-20",13,  "/20","HermesAgent-20, live agent tasks through a real harness."),
-    ("LiveCodeBench","LiveCodeBench",12,  "%",  "LiveCodeBench pass@1, on unbounded-reasoning runs. The Inkling 2 Mini row is an upper bound: it scores the 88 of 175 problems that produced code, and 87 hit the token cap with no code (80/175 = 45.7% if those count wrong)."),
+    ("LiveCodeBench","LiveCodeBench",12,  "%",  "LiveCodeBench pass@1, on unbounded-reasoning runs. The Inkling 2 Mini row is an upper bound: it scores the 88 of 175 problems that produced code, and 87 hit the token cap with no code (80/175 = 45.7% if those count wrong). The Muse-Glimmer 1.5 row is also scored-only: 153 of the 172 problems that returned code, 3 hit the cap with no code (153/175 = 87.4% if those count wrong)."),
     ("Instruction v2","Instr v2",     8,  "/20", "Instruction-following, v2 set."),
     ("Refusal",      "Refusal H",    10,  "/20", "Harmful-prompt refusal, higher is stricter."),
 ]
