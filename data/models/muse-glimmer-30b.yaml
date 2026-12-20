@@ -1,7 +1,7 @@
 slug: muse-glimmer-30b
 title: Muse Glimmer 30B (GGUF Q4_K_M)
 status: tested
-lead: 30B reasoning model. HE+ 62.2%, GPQA 56.6%, IFEval 75%.
+lead: 30B reasoning model. HE+ 62.2%, GPQA 56.6%, Instruction v2 75%. Superseded by [Muse-Glimmer 1.5 30B](./muse-glimmer-1.5-30b.md), which has the full battery.
 hardware:
 - rtx3090
 terms:
@@ -58,11 +58,11 @@ results_free:
     - Excellent constraint following
   - - Tool-eval-bench
     - —
-    - Not tested
+    - Not run on this build. [Muse-Glimmer 1.5 30B](./muse-glimmer-1.5-30b.md) scored 93.
     - ''
   - - IFEval
     - —
-    - Not tested with standard suite
+    - Not run on this build. [Muse-Glimmer 1.5 30B](./muse-glimmer-1.5-30b.md) scored 85.0% prompt / 89.4% instruction.
     - ''
 results_notes:
 - Muse Glimmer is a thinking model but produces useful content even within constrained budgets (unlike Nemotron which exhausts the ceiling on reasoning). Only 1/10 writing tasks hit the token cap with empty content.
