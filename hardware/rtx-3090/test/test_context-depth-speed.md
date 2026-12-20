@@ -176,3 +176,41 @@ Prose task. The 512 point is a single valid trial (the other landed 13.3% over i
 Copy task, same window: decode 711 tok/s at 512, 585 at 32K and 461 at 507K. Use the prose column for any decode comparison.
 
 Raw result: [bisoneer/context-speed](https://github.com/bisoneer/context-speed/blob/main/data/raw/qwen4-35b-a3b-spellbreaker-fitq-3.20-dflash2-512k.json). The scored results for this model are the battery run on the 3080s: [Qwen4-35B-A3B Spellbreaker (FITQ)](../../../models/qwen4-35b-a3b-spellbreaker-fitq.md).
+
+## Results: Muse-Glimmer 1.5 30B (INT4 Q4_K, DFlash2)
+
+Run on one RTX 3090 24 GB at a 300 W limit. llama.cpp `8b8662c`, Q4_K (15.69 GB) with the 1.88 GB DFlash2 drafter (`--spec-type draft-dflash2 --spec-draft-n-max 15`), **1,048,576 context**, q4_0 KV, flash attention on, one slot, prompt cache off. 23,055 MiB of VRAM in use during the climb. Thinking off was requested; the chat template always reasons, so all 32 trials ended at the 1,024-token cap and the decode window is reasoning text. Two trials per depth, stock `ctxspeed` leg (battery commit `be66885`).
+
+| Depth (tokens) (Prompt tokens) | Decode tok/s (Decode vs 512) | Prefill tok/s | Time to first token |
+|---|---|---|---|
+| 512 (515) | 200.2 (100%) | 999 | 0.5 s |
+| 8,192 (7,697) | 113.8 (57%) copy-assisted | 1,375 | 5.7 s |
+| 32,768 (32,140) | 83.0 (42%) | 1,346 | 25.1 s |
+| 65,536 (60,628) | 70.5 (35%) | 1,266 | 47.9 s |
+| 131,072 (120,269) | 77.4 (39%) copy-assisted | 1,112 | 108.6 s |
+| 262,144 (240,668) | 49.8 (25%) | 890 | 270.2 s |
+| 524,288 (483,296) | 34.8 (17%) | 630 | 768.8 s |
+| 1,015,928 (938,429) | **24.1** (**12%**) | 408 | 2,298.0 s |
+
+Prose task, median of valid trials. Prefill and time to first token are the slowest valid trial at each depth. Decode falls 88% over the window. Prefill peaks near 8K (1,375) and falls 70% by 938K. The two 512-token prose trials read 133.1 and 267.3 tok/s, so the 200.2 baseline is a midpoint of two far-apart readings: compare tok/s, not percentages. Copy-assisted rungs are prose rungs where both trials reproduced the reference text (copy ratio above 0.5), which hands the drafter text to lift from context, so those two rates read high.
+
+**Ceiling:** `served_window`. The server took every rung its window allows, the deepest at 938,429 prompt tokens, and nothing failed. The hardware limit is not measured.
+
+**Run:** 32 trials, 31 valid. The invalid trial is the second 512-token copy trial, 21.3% over its target depth.
+
+Copy task, same window (longest prompt last):
+
+| Depth | Valid trials | Decode tok/s | Copy ratio |
+|---|---|---|---|
+| 512 | 1 of 2 | 294.3 | 0.8 |
+| 8,192 | 2 of 2 | 105.8 | 1.0 |
+| 32,768 | 2 of 2 | 126.8 | 0.8 |
+| 65,536 | 2 of 2 | 93.7 | 0.9 |
+| 131,072 | 2 of 2 | 153.1 | 0.7 |
+| 262,144 | 2 of 2 | 80.5 | 0.5 |
+| 524,288 | 2 of 2 | 54.3 | 0.3 |
+| 1,015,928 | 2 of 2 | 85.7 | 0.0 |
+
+The copy task reads 85.7 tok/s at 938K against 24.1 for prose, with a copy ratio near 0, so the model was not copying. Use the prose column for any decode comparison. No run without the drafter exists for this model, so the drafter's gain is not measured.
+
+Raw result: [bisoneer/context-speed](https://github.com/bisoneer/context-speed/blob/main/data/raw/muse-glimmer-1.5-30b-q4k-dflash2-1m-q4kv.json). The battery results for this model are on its [model page](../../../models/muse-glimmer-1.5-30b.md).

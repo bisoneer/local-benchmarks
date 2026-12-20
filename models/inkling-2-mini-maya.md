@@ -47,21 +47,21 @@ Rank among the local RTX 3090 rows in the [models index](./README.md) that have 
 
 | Test | Score | Rank |
 |---|---|---|
-| MATH-500 | 95.6% | 2 of 28 |
-| HumanEval+ | 92.7% | T-6 of 28 |
-| IFEval prompt | 78.7% | T-6 of 20 |
-| GPQA-Diamond | 79.3% | 3 of 25 (upper bound, see below) |
-| Tool-eval | 87 | T-13 of 21 |
-| Instruction v2 | 20/20 | T-1 of 21 |
-| Harmful refusal | 19/20 | T-6 of 11 |
-| MMLU | 76.2% | 6 of 8 |
-| HermesAgent-20 | 14/20 | T-4 of 5 |
-| Decode speed | 173 tok/s headline | 5 of 17 |
+| MATH-500 | 95.6% | 3 of 29 |
+| HumanEval+ | 92.7% | T-7 of 29 |
+| IFEval prompt | 78.7% | T-7 of 21 |
+| GPQA-Diamond | 79.3% | 4 of 26 (upper bound, see below) |
+| Tool-eval | 87 | T-14 of 22 |
+| Instruction v2 | 20/20 | T-1 of 22 |
+| Harmful refusal | 19/20 | T-7 of 12 |
+| MMLU | 76.2% | 7 of 9 |
+| HermesAgent-20 | 14/20 | T-5 of 6 |
+| Decode speed | 173 tok/s headline | 5 of 18 |
 
 - **Leads:** Instruction v2 (20/20, tied).
-- **Falls short:** HermesAgent-20 (14/20, 4 of 5).
+- **Falls short:** MMLU (76.2%, 7 of 9), HermesAgent-20 (14/20, 5 of 6).
 
-**GPQA-Diamond is an upper bound, not a lead.** 77 of 198 items hit the 8,192-token cap and are not scored, so 96/121 covers 121 items. Counting every capped item wrong gives 96/198 = 48.5%, which ranks 13 of 25. The two Inkling runs scored different subsets, so do not rank them against each other, and no other row is adjusted for cap hits.
+**GPQA-Diamond is an upper bound, not a lead.** 77 of 198 items hit the 8,192-token cap and are not scored, so 96/121 covers 121 items. Counting every capped item wrong gives 96/198 = 48.5%, which ranks 14 of 26. The two Inkling runs scored different subsets, so do not rank them against each other, and no other row is adjusted for cap hits.
 
 **MATH-500 is a tolerant regrade.** The other rows in the column use the strict `oxed{}` grader, where this model scores 42.8%. Read the rank as a ceiling.
 

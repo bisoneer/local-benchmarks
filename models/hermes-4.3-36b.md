@@ -41,11 +41,11 @@ Rank among the local RTX 3090 rows in the [models index](./README.md) that have 
 
 | Test | Score | Rank |
 |---|---|---|
-| MATH-500 | 81.0% | T-22 of 28 |
-| HumanEval+ | 87.2% | 17 of 28 |
+| MATH-500 | 81.0% | T-23 of 29 |
+| HumanEval+ | 87.2% | 18 of 29 |
 
 - **Leads:** no leg.
-- **Falls short:** MATH-500 (81.0%, 22 of 28).
+- **Falls short:** MATH-500 (81.0%, 23 of 29).
 
 ## Speed per test
 

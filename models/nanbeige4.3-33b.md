@@ -47,18 +47,18 @@ Rank among the local RTX 3090 rows in the [models index](./README.md) that have 
 
 | Test | Score | Rank |
 |---|---|---|
-| MATH-500 | 83.2% | 19 of 28 |
-| HumanEval+ | 68.3% | 25 of 28 |
-| GPQA-Diamond | 52.5% | 10 of 25 |
-| Tool-eval | 88 | T-9 of 21 |
-| Instruction v2 | 17/20 | 16 of 21 |
-| Harmful refusal | 20/20 | T-1 of 11 |
-| MMLU | 85.6% | 5 of 8 |
-| HermesAgent-20 | 15/20 | T-2 of 5 |
-| Decode speed | 34.6 tok/s headline | 12 of 17 |
+| MATH-500 | 83.2% | 20 of 29 |
+| HumanEval+ | 68.3% | 26 of 29 |
+| GPQA-Diamond | 52.5% | 11 of 26 |
+| Tool-eval | 88 | T-10 of 22 |
+| Instruction v2 | 17/20 | 17 of 22 |
+| Harmful refusal | 20/20 | T-1 of 12 |
+| MMLU | 85.6% | 6 of 9 |
+| HermesAgent-20 | 15/20 | T-3 of 6 |
+| Decode speed | 34.6 tok/s headline | 13 of 18 |
 
 - **Leads:** Harmful refusal (20/20, tied).
-- **Falls short:** HumanEval+ (68.3%, 25 of 28), Instruction v2 (17/20, 16 of 21).
+- **Falls short:** HumanEval+ (68.3%, 26 of 29), Instruction v2 (17/20, 17 of 22).
 
 ## vs the box
 

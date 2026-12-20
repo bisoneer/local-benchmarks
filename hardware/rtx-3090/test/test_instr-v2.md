@@ -1,6 +1,6 @@
 # Instruction-Following v2 (Specialized Probe)
 
-**TL;DR:** Five models scored 20/20: Mirai S, Coder390-EfficientThink, both Inkling 2 Mini builds and Qwen4-35B-A3B FITQ (stock). No timing was recorded on this page.
+**TL;DR:** Six models scored 20/20: Mirai S, Coder390-EfficientThink, both Inkling 2 Mini builds, Muse-Glimmer 1.5 30B and Qwen4-35B-A3B FITQ (stock). No timing was recorded on this page.
 
 **What it evaluates:** 20 tests, ONE mechanical constraint each: exact word, word count, no-letter-e, JSON-to-schema, all-caps, starts-with, haiku-as-lines, and more. No judge. Pass/fail is unambiguous. Complements IFEval by isolating single-constraint obedience.
 
@@ -28,6 +28,7 @@
 | **Inkling 2 Mini** (UD-Q4_K_XL, Project Maya) | USA | **20/20 (100%)** | |
 | **Inkling 2 Mini** (FITQ 2.89 bpw, TensorFold) | USA | **20/20 (100%)** | |
 | **Qwen4-35B-A3B** (FITQ 3.20 bpw, TensorFold, stock) | China | **20/20 (100%)** | |
+| **Muse-Glimmer 1.5 30B** (INT4 Q4_K, DFlash2) | USA | **20/20 (100%)** | |
 | Holo4-27B (Q4_K_M, Q8 KV) | China (FR pub.) | 9/20 (45%) | thinking ate the budget |
 
 **Shared failure pattern:** the `two_words` test (reply with exactly two words) and the `no_e` test (write without the letter 'e' at 8+ words) fail for every local model. These are genuine capability ceilings, not model-specific defects.

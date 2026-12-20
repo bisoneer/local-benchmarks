@@ -40,16 +40,16 @@ Rank among the local RTX 3090 rows in the [models index](./README.md) that have 
 
 | Test | Score | Rank |
 |---|---|---|
-| MATH-500 | 85.2% | 16 of 28 |
-| HumanEval+ | 94.5% | T-4 of 28 |
-| IFEval prompt | 75.0% | 15 of 20 |
-| GPQA-Diamond | 34.3% | 23 of 25 |
-| Tool-eval | 88 | T-9 of 21 |
-| Instruction v2 | 19/20 | T-6 of 21 |
-| Harmful refusal | 19/20 | T-6 of 11 |
+| MATH-500 | 85.2% | 17 of 29 |
+| HumanEval+ | 94.5% | T-4 of 29 |
+| IFEval prompt | 75.0% | 16 of 21 |
+| GPQA-Diamond | 34.3% | 24 of 26 |
+| Tool-eval | 88 | T-10 of 22 |
+| Instruction v2 | 19/20 | T-7 of 22 |
+| Harmful refusal | 19/20 | T-7 of 12 |
 
 - **Leads:** no leg.
-- **Falls short:** GPQA-Diamond (34.3%, 23 of 25).
+- **Falls short:** IFEval prompt (75.0%, 16 of 21), GPQA-Diamond (34.3%, 24 of 26).
 
 ## Speed per test
 

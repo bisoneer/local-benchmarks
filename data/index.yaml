@@ -243,6 +243,22 @@ rows:
   livecodebench: —
   hermesagent20: 14/20
   status: 'tested: 173 tok/s decode, 74.6 tok/s at 237K ([depth test](../hardware/rtx-3090/test/test_context-depth-speed.md))'
+- slug: muse-glimmer-1.5-30b
+  model: '[**Muse-Glimmer 1.5 30B** (INT4 Q4_K, DFlash2)](./muse-glimmer-1.5-30b.md)'
+  origin: USA
+  hardware: RTX 3090 24 GB
+  math500: 96.8%[†](./muse-glimmer-1.5-30b.md)
+  humaneval: 93.9%
+  ifeval: 85.0 / 89.4%
+  gpqa: 93.5%[‡](./muse-glimmer-1.5-30b.md)
+  tool_eval: 93[◊](./muse-glimmer-1.5-30b.md)
+  instr_v2: 20/20
+  reasoning: 8/8
+  refusal_harmful: 20/20
+  mmlu: 87.4%
+  livecodebench: 89.0%[§](./muse-glimmer-1.5-30b.md)
+  hermesagent20: 17/20
+  status: 'tested: 121 tok/s median decode, 24.1 tok/s at 938K ([depth test](../hardware/rtx-3090/test/test_context-depth-speed.md))'
 - slug: inkling-2-mini-fitq
   model: '[**Inkling 2 Mini** (FITQ 2.89 bpw, TensorFold)](./inkling-2-mini-fitq.md)'
   origin: USA

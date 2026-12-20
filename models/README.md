@@ -4,7 +4,7 @@ Every model tested, grouped by hardware. The RTX 3090 is first because it is the
 
 Scores by category are in [smarts/](../smarts/README.md). Speed is in [speed/](../speed/README.md). Each model page has its full results, run details and caveats. Hardware setup: [rtx-3090](../hardware/rtx-3090/README.md), [rtx-3080-20gb-dual-mod](../hardware/rtx-3080-20gb-dual-mod/README.md).
 
-## RTX 3090 24 GB (35 models)
+## RTX 3090 24 GB (36 models)
 
 | Model | Origin | Status |
 |---|---|---|
@@ -22,6 +22,7 @@ Scores by category are in [smarts/](../smarts/README.md). Speed is in [speed/](.
 | [**Holo4-27B** (Q4_K_M, Q8 KV)](./holo4-27b.md) | China (FR pub.) | tested |
 | [HyperQwen (Qwen3.8-27B + DFlash2)](./hyperqwen.md) | China | rejected: results were mislabeled files from other models |
 | [**Inkling 2 Mini** (UD-Q4_K_XL, Project Maya)](./inkling-2-mini-maya.md) | USA | tested: 173 tok/s decode, 74.6 tok/s at 237K ([depth test](../hardware/rtx-3090/test/test_context-depth-speed.md)) |
+| [**Muse-Glimmer 1.5 30B** (INT4 Q4_K, DFlash2)](./muse-glimmer-1.5-30b.md) | USA | tested: 121 tok/s median decode, 24.1 tok/s at 938K ([depth test](../hardware/rtx-3090/test/test_context-depth-speed.md)) |
 | [**Inkling 2 Mini** (FITQ 2.89 bpw, TensorFold)](./inkling-2-mini-fitq.md) | USA | tested: 277-389 tok/s decode, 129 tok/s at 253K ([depth test](../hardware/rtx-3090/test/test_context-depth-speed.md)); LiveCodeBench has no score |
 | [**LFM2.5-24B-A2B** (Q4_K_M, 2B active MoE)](./lfm2.5-24b-a2b.md) | USA | tested: **191 tok/s speed champ**, best IFEval; **tool safety gate failed** |
 | [**Mirai S Qwen3.8-27B** (2.4 bpw trellis)](./mirai-s-qwen3-8-27b.md) | China | kept, best all-round; instruction + agentic leader |

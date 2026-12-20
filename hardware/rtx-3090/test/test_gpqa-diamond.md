@@ -19,6 +19,7 @@
 | **Inkling 2 Mini** (UD-Q4_K_XL, Project Maya) | USA | 79.3%[‡](../../../models/inkling-2-mini-maya.md) | **96/121 scored.** 77 of 198 items (39%) hit the 8,192 cap and are not scored. 94.1 min |
 | **Inkling 2 Mini** (FITQ 2.89 bpw, TensorFold) | USA | 93.1%[‡‡‡](../../../models/inkling-2-mini-fitq.md) | **94/101 scored.** 97 of 198 items (49%) hit the 8,192 cap and are not scored. 64.1 min |
 | **Qwen4-35B-A3B** (FITQ 3.20 bpw, TensorFold, stock) | China | 86.8%[‡](../../../models/qwen4-35b-a3b-fitq.md) | **138/159 scored.** 39 of 198 items (20%) hit the 8,192 cap and are not scored. 29.0 min, 270.9 tok/s |
+| **Muse-Glimmer 1.5 30B** (INT4 Q4_K, DFlash2) | USA | 93.5%[‡](../../../models/muse-glimmer-1.5-30b.md) | **144/154 scored.** 44 of 198 items (22%) hit the 8,192 cap and are not scored. 118.7 min |
 | OrcaSAQ-2-27B (vLLM) [†](#fn-stuck) | China | ~55.0%\* | stopped at 20/198 — stuck-loop from reasoning; 71% null responses on first pass |
 | **Nanbeige4.3-33B** (Q4_K_S) | China | 52.5% | 35.1 min |
 | **Nemotron Cascade 2 30B A3B** (Q3_K_M) | USA | 54.0% | |

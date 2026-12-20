@@ -43,7 +43,7 @@ STATUS_COL = 14
 # category -> (header label, index column, unit, short note)
 CATEGORIES = [
     ("Coding",       "HumanEval+",    4,  "%",  "Pass@1 on HumanEval+, the code completion benchmark."),
-    ("Math",         "MATH-500",      3,  "%",  "MATH-500, pass@1. Inkling 2 Mini rows are a tolerant regrade of saved outputs."),
+    ("Math",         "MATH-500",      3,  "%",  "MATH-500, pass@1. Inkling 2 Mini rows are a tolerant regrade of saved outputs. The Muse-Glimmer 1.5 row is scored by the tolerant reader."),
     ("Knowledge",    "MMLU",         11,  "%",  "MMLU, the broad multiple-choice knowledge suite."),
     ("Science",      "GPQA-D",        6,  "%",  "GPQA-Diamond, graduate-level science. Inkling rows are upper bounds (cap hits)."),
     ("Instruction",  "IFEval P/I",    5,  "%",  "IFEval prompt/instruction. The prompt figure is ranked."),

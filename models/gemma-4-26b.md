@@ -42,12 +42,12 @@ Rank among the local RTX 3090 rows in the [models index](./README.md) that have 
 
 | Test | Score | Rank |
 |---|---|---|
-| MATH-500 | 48.8% | 28 of 28 |
-| HumanEval+ | 56.1% | 28 of 28 |
-| GPQA-Diamond | 15.0% | 25 of 25 |
+| MATH-500 | 48.8% | 29 of 29 |
+| HumanEval+ | 56.1% | 29 of 29 |
+| GPQA-Diamond | 15.0% | 26 of 26 |
 
 - **Leads:** no leg.
-- **Falls short:** MATH-500 (48.8%, 28 of 28), HumanEval+ (56.1%, 28 of 28), GPQA-Diamond (15.0%, 25 of 25).
+- **Falls short:** MATH-500 (48.8%, 29 of 29), HumanEval+ (56.1%, 29 of 29), GPQA-Diamond (15.0%, 26 of 26).
 
 ## Definitions
 

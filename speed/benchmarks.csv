@@ -15,6 +15,14 @@ inkling-2-mini-maya,Inkling 2 Mini,Maya,rtx-3090,IFBench,159.6,models/inkling-2-
 inkling-2-mini-maya,Inkling 2 Mini,Maya,rtx-3090,MMLU,160.9,models/inkling-2-mini-maya.md,79.0 min for 500 items
 inkling-2-mini-maya,Inkling 2 Mini,Maya,rtx-3090,Refusal,130.7,models/inkling-2-mini-maya.md,5.6 min for 70 items
 inkling-2-mini-maya,Inkling 2 Mini,Maya,rtx-3090,HermesAgent-20,60.6,models/inkling-2-mini-maya.md,7.4 min for 20 items; agent turns with tool calls
+muse-glimmer-1.5-30b,Muse-Glimmer 1.5 30B,Q4_K,rtx-3090,MATH-500,151.2,models/muse-glimmer-1.5-30b.md,58.2 min for 500 items; thinking on
+muse-glimmer-1.5-30b,Muse-Glimmer 1.5 30B,Q4_K,rtx-3090,HumanEval+,130.6,models/muse-glimmer-1.5-30b.md,38.2 min for 164 items
+muse-glimmer-1.5-30b,Muse-Glimmer 1.5 30B,Q4_K,rtx-3090,GPQA-Diamond,113.9,models/muse-glimmer-1.5-30b.md,118.7 min for 198 items
+muse-glimmer-1.5-30b,Muse-Glimmer 1.5 30B,Q4_K,rtx-3090,IFEval,127.9,models/muse-glimmer-1.5-30b.md,223.9 min for 541 items
+muse-glimmer-1.5-30b,Muse-Glimmer 1.5 30B,Q4_K,rtx-3090,IFBench,112.0,models/muse-glimmer-1.5-30b.md,228.8 min for 300 items
+muse-glimmer-1.5-30b,Muse-Glimmer 1.5 30B,Q4_K,rtx-3090,MMLU,103.2,models/muse-glimmer-1.5-30b.md,142.0 min for 500 items
+muse-glimmer-1.5-30b,Muse-Glimmer 1.5 30B,Q4_K,rtx-3090,HermesAgent-20,38.2,models/muse-glimmer-1.5-30b.md,17.9 min for 20 items; agent turns with tool calls
+muse-glimmer-1.5-30b,Muse-Glimmer 1.5 30B,Q4_K,rtx-3090,LiveCodeBench,113.6,models/muse-glimmer-1.5-30b.md,6.9 h for 175 problems
 nemotron-3.5-bolt-74b-a9b,Nemotron 3.5 Bolt 74B-A9B,,rtx-3090,MATH-500,77.2,models/nemotron-3.5-bolt-74b-a9b.md,167.1 min; thinking on
 nemotron-3.5-bolt-74b-a9b,Nemotron 3.5 Bolt 74B-A9B,,rtx-3090,HumanEval+,78.3,models/nemotron-3.5-bolt-74b-a9b.md,44.9 min
 mirai-s-qwen3-8-27b,Mirai S Qwen3.8-27B,,rtx-3090,MMLU,71.1,models/mirai-s-qwen3-8-27b.md,83.6 min for 500 items

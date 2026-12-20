@@ -58,6 +58,7 @@ Scores by category: [smarts/](../../smarts/README.md). Speed: [speed/](../../spe
 | [**Holo4-27B** (Q4_K_M, Q8 KV)](../../models/holo4-27b.md) | China (FR pub.) | tested |
 | [HyperQwen (Qwen3.8-27B + DFlash2)](../../models/hyperqwen.md) | China | rejected: results were mislabeled files from other models |
 | [**Inkling 2 Mini** (UD-Q4_K_XL, Project Maya)](../../models/inkling-2-mini-maya.md) | USA | tested: 173 tok/s decode, 74.6 tok/s at 237K ([depth test](../../hardware/rtx-3090/test/test_context-depth-speed.md)) |
+| [**Muse-Glimmer 1.5 30B** (INT4 Q4_K, DFlash2)](../../models/muse-glimmer-1.5-30b.md) | USA | tested: 121 tok/s median decode, 24.1 tok/s at 938K ([depth test](../../hardware/rtx-3090/test/test_context-depth-speed.md)) |
 | [**Inkling 2 Mini** (FITQ 2.89 bpw, TensorFold)](../../models/inkling-2-mini-fitq.md) | USA | tested: 277-389 tok/s decode, 129 tok/s at 253K ([depth test](test/test_context-depth-speed.md)); LiveCodeBench has no score |
 | [**LFM2.5-24B-A2B** (Q4_K_M, 2B active MoE)](../../models/lfm2.5-24b-a2b.md) | USA | tested: **191 tok/s speed champ**, best IFEval; **tool safety gate failed** |
 | [**Mirai S Qwen3.8-27B** (2.4 bpw trellis)](../../models/mirai-s-qwen3-8-27b.md) | China | kept, best all-round; instruction + agentic leader |

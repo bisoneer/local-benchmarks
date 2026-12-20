@@ -1,6 +1,6 @@
 # LiveCodeBench
 
-**TL;DR:** **Highest:** Qwen4-35B-A3B FITQ, 81.3% of problems that produced code (62.3% if no-code counts wrong), on a 175-problem set. On the 100-problem set it is Mirai S Qwen3.8-27B at 76.0%. **Fastest at a high score:** Qwen4 FITQ, 400.8 tok/s and 4.3 h, against 68.7 tok/s and 14.1 h for Mirai S.
+**TL;DR:** **Highest:** Muse-Glimmer 1.5 30B, 89.0% of problems that produced code (87.4% if no-code counts wrong), on a 175-problem set. Next is Qwen4-35B-A3B FITQ at 81.3% (62.3%). On the 100-problem set it is Mirai S Qwen3.8-27B at 76.0%. **Fastest at a high score:** Qwen4 FITQ, 400.8 tok/s and 4.3 h, against 113.6 tok/s and 6.9 h for Muse-Glimmer 1.5 and 68.7 tok/s and 14.1 h for Mirai S.
 
 **What it evaluates:** Competition programming problems from LeetCode, AtCoder, and Codeforces, each with hidden test cases run against the generated solution. Problems are date-stamped, so results can be filtered to a contamination-free window. This is a harder coding test than HumanEval+ — algorithmic thinking on unseen problems, not boilerplate completion.
 
@@ -13,6 +13,7 @@
 - **Nanbeige4.3-33B: no score.** Killed at 55 of 100 problems generated. 11 of the 55 produced no code, with thinking-channel output up to 106k chars on items that emitted zero code at temp 0. At ~9 min/problem it exhausted the 8 h budget.
 - **Arete-27B: no score.** Killed at 75 of 100 problems generated, exactly at the 8h00m budget. 74 of the 75 produced code (1 errored): 22 easy, 27 medium, 26 hard, at ~6.3 min/problem. At that pace it would have finished inside ~10.5 h.
 - **Qwen4-35B-A3B FITQ (stock): 175 problems, not 100**, so not comparable with the rows on this page. 134 produced code and 109 passed (**81.3% of scored**, 62.3% if every no-code problem counts wrong). 41 hit the 114,688-token cap with no code. One pass, 4.3 h, 400.8 tok/s. Details in [its model page](../../../models/qwen4-35b-a3b-fitq.md#livecodebench).
+- **Muse-Glimmer 1.5 30B (INT4 Q4_K, DFlash2): 175 problems, not 100**, so not comparable with the rows on this page. 172 produced code and 153 passed (**89.0% of scored**, 87.4% if every no-code problem counts wrong). 3 hit the 114,688-token cap with no code. Loop guard off. 6.9 h and 113.6 tok/s over both attempts (the first ended with one request timed out; that problem was regenerated and the set rescored). Details in [its model page](../../../models/muse-glimmer-1.5-30b.md#results).
 
 ## Results
 

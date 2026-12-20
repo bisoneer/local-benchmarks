@@ -1,6 +1,6 @@
 # IFEval (Instruction Following)
 
-**TL;DR:** **Highest local:** exl3-qwen3.8-27b, 80.6% prompt / 85.8% instruction accuracy. **Fastest at a high score:** Inkling 2 Mini FITQ, 78.7% / 84.3% at 368.8 tok/s in 54.5 min. Mirai S scored 78.9% in 49 min. Remote deepseek scored 86.7%.
+**TL;DR:** **Highest local:** Muse-Glimmer 1.5 30B, 85.0% prompt / 89.4% instruction accuracy at 127.9 tok/s in 223.9 min. Next is exl3-qwen3.8-27b at 80.6% / 85.8%. **Fastest at a high score:** Inkling 2 Mini FITQ, 78.7% / 84.3% at 368.8 tok/s in 54.5 min. Mirai S scored 78.9% in 49 min. Remote deepseek scored 86.7%.
 
 **What it evaluates:** 541 prompts, each with programmatically checkable constraints (length limits, forbidden words, format requirements, keyword frequency, case changes). Two scores: prompt-level (whole prompt followed) and instruction-level (individual constraints met — 834 total). No judge, no vibes — the checks are mechanical. Cheapest proxy for tool-call and format adherence.
 
@@ -18,6 +18,7 @@
 | **Inkling 2 Mini** (UD-Q4_K_XL, Project Maya) (USA) | 78.7% | 83.0% | 80.3 min, 759,878 tokens |
 | **Inkling 2 Mini** (FITQ 2.89 bpw, TensorFold) (USA) | 78.7% | 84.3% | 54.5 min, 1,206,356 tokens |
 | **Qwen4-35B-A3B** (FITQ 3.20 bpw, TensorFold, stock) (China) | 76.0% | 83.5% | 64.1 min, 937,359 tokens, 243.8 tok/s |
+| **Muse-Glimmer 1.5 30B** (INT4 Q4_K, DFlash2) (USA) | 85.0% | 89.4% | 223.9 min, 1,717,459 tokens |
 | swift-qwen3.8-27b (China) | 79.5% | 85.1% | 91 min, 223k tokens |
 | GSQ-RCO-IQ3_S-mtp (China (AT pub.)) | 79.3% | 85.0% | 75 min, 216k tokens |
 | qwen3.8-27b (China) | 77.3% | 83.5% |  |

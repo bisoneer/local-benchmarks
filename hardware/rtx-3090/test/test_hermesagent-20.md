@@ -1,6 +1,6 @@
 # HermesAgent-20 (Agentic Harness Behavior)
 
-**TL;DR:** **Highest:** Arete-27B, 17/20 (85%) pass@k in 28.2 min. **Fastest at a high score:** Qwen4-35B-A3B FITQ (stock), 16/20 (80%) pass@k in 4.2 min at 80.5 tok/s. Inkling 2 Mini FITQ scored 15/20 in 8.4 min. No model had a runaway loop.
+**TL;DR:** **Highest:** Arete-27B and Muse-Glimmer 1.5 30B, 17/20 (85%) pass@k, in 28.2 and 17.9 min. **Fastest at a high score:** Qwen4-35B-A3B FITQ (stock), 16/20 (80%) pass@k in 4.2 min at 80.5 tok/s. Inkling 2 Mini FITQ scored 15/20 in 8.4 min. No model had a runaway loop.
 
 **What it evaluates:** Twenty scenarios (HA-01 … HA-20) covering memory read/write, skill creation and patching, cron scheduling, approval handling, delegation, artifact export, and context recovery. The sandbox boots a pinned Hermes Agent runtime, gives it a task, and captures what it actually wrote to disk. Scoring reads the runtime artifacts deterministically — no judge model, no LLM grading. A scenario either produced the right artifact or it didn't.
 
@@ -61,6 +61,16 @@
 - Tokens: 25,258
 - Wall: 8.4 min
 - Notes: thinking on, 80.5 tok/s; misses HA-05, HA-13, HA-16, HA-19, HA-20 failed all 3 attempts; first attempt never ran (HTTP 403 from the Docker bridge), rerun after `--allowed-host 172.17.0.1`
+
+**Muse-Glimmer 1.5 30B (INT4 Q4_K, DFlash2)**
+
+- Origin: USA
+- Score: 17/20 (85%) pass@k, 15/20 pass@1
+- Scenarios: 20
+- Runaway: 0
+- Tokens: 28,695
+- Wall: 17.9 min
+- Notes: thinking on, 38.2 tok/s over summed scenario time; HA-08 passed on attempt 2 and HA-11 on attempt 3; HA-13, HA-16, HA-20 failed all 3 attempts. [model page](../../../models/muse-glimmer-1.5-30b.md)
 
 **Qwen4-35B-A3B (FITQ 3.20 bpw, TensorFold, stock)**
 
